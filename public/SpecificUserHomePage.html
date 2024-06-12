@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gryn Wasabi Sushi Bar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet" />
+    <link href="../css/output.css" rel="stylesheet">
+    <script src="../node_modules/flowbite/dist/flowbite.min.js"></script>
+    <script src="../node_modules/kutty/dist/kutty.min.js"></script>
+    <script src="../tailwind.config.js">
+    </script>
+    <script>
+      function toggleDropdown() {
+          var dropdown = document.getElementById("mega-menu-full-image-dropdown");
+          dropdown.classList.toggle("hidden");
+          dropdown.classList.toggle("block");
+      }
+
+      function toggleDrawer() {
+          var drawer = document.getElementById("mega-menu-full-image");
+          drawer.classList.toggle("hidden");
+          drawer.classList.toggle("block");
+      }
+
+      function toggleShoppingCart() {
+            var shoppingCart = document.getElementById("shopping-cart");
+            shoppingCart.classList.toggle("hidden");
+            shoppingCart.classList.toggle("block");
+        }
+
+        function updateQuantity(itemId, delta) {
+            var quantityElement = document.getElementById(`quantity-${itemId}`);
+            var quantity = parseInt(quantityElement.innerText);
+            if (quantity + delta > 0) {
+                quantity += delta;
+                quantityElement.innerText = quantity;
+                // Update subtotal (for simplicity, assuming each item has a fixed price)
+                var price = parseFloat(document.getElementById(`price-${itemId}`).innerText.substring(1));
+                var subtotalElement = document.getElementById('subtotal');
+                var subtotal = parseFloat(subtotalElement.innerText.substring(1));
+                subtotal += delta * price;
+                subtotalElement.innerText = `$${subtotal.toFixed(2)}`;
+            }
+        }
+  </script>
+  <style>
+    .left-rotate-12:hover {
+    transform: rotate(-90deg);
+}
+
+  </style>
+</head>
+
+<header>
+  <nav class="bg-gray-200 border-gray-200 dark:border-gray-600 dark:bg-gray-900">
+      <div class="flex flex-wrap justify-between items-center mx-auto max-w-screen-xl p-4">
+          <a href="SpecificUserHomePage.html" class="flex items-center space-x-10 rtl:space-x-reverse">
+              <img src="https://e4dmf5ahtyo.exactdn.com/wp-content/uploads/2020/10/site-logo.png?strip=all&lossy=1&ssl=1" class="h-9" alt="" />
+          </a>
+          <div class="flex items-center space-x-4">
+              <!--Shopping cart button-->
+              <!-- Shopping Cart Icon -->
+              <button onclick="toggleShoppingCart()" type="button" class="text-black hover:text-yellow-500 relative">
+                  <svg class="w-8 h-8" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 4h14M11 17a1 1 0 11-2 0 1 1 0 012 0zm6 0a1 1 0 11-2 0 1 1 0 012 0z" />
+                  </svg>
+                  <span class="absolute top-0 right-0 h-3 w-3 bg-red-500 rounded-full flex items-center justify-center text-white text-xs">2</span>
+              </button>
+
+              <!-- Toggle drawer button -->
+              <button onclick="toggleDrawer()" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-black rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600" aria-controls="mega-menu-full-image" aria-expanded="false">
+                  <span class="sr-only">Open main menu</span>
+                  <span></span>
+                  <span></span>
+                  <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 17 14">
+                      <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 1h15M1 7h15M1 13h15" />
+                  </svg>
+              </button>
+          </div>
+          <div id="mega-menu-full-image" class="items-center justify-between w-full md:flex md:w-auto md:order-1">
+            <ul class="flex flex-col mt-4 font-medium md:flex-row md:mt-0 md:space-x-8 rtl:space-x-reverse">
+                <li>
+                    <a href="#" class="block py-2 px-3 text-black border-b border-gray-100 hover:bg-gray-50 md:hover:bg-transparent md:border-0 md:hover:text-yellow-500 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-yellow-500 md:dark:hover:bg-transparent dark:border-gray-700" aria-current="page">Home</a>
+                </li>
+                <li>
+                    <button id="mega-menu-full-cta-image-button" data-collapse-toggle="mega-menu-full-image-dropdown" class="flex items-center justify-between w-full py-2 px-3 font-medium text-black border-b border-gray-100 md:w-auto hover:bg-gray-50 md:hover:bg-transparent md:border-0 md:hover:text-yellow-500 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-blue-500 md:dark:hover:bg-transparent dark:border-gray-700">Menu <svg class="w-2.5 h-2.5 ms-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"/>
+  </svg></button>
+                </li>
+                <li>
+                    <a href="#" class="block py-2 px-3 text-black border-b border-gray-100 hover:bg-gray-50 md:hover:bg-transparent md:border-0 md:hover:text-yellow-500 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-yellow-500 md:dark:hover:bg-transparent dark:border-gray-700">Promos</a>
+                </li>
+                <li>
+                  <a href="#" class="block py-2 px-3 text-black border-b border-gray-100 hover:bg-gray-50 md:hover:bg-transparent md:border-0 md:hover:text-yellow-500 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-yellow-500 md:dark:hover:bg-transparent dark:border-gray-700">Branches</a>
+              </li>
+                <li>
+                  <a href="#" class="block py-2 px-3 text-black border-b border-gray-100 hover:bg-gray-50 md:hover:bg-transparent md:border-0 md:hover:text-yellow-500 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-yellow-500 md:dark:hover:bg-transparent dark:border-gray-700">Order Tracking</a>
+                </li>
+                <li>
+                  <a href="#" class="block py-2 px-3 text-black border-b border-gray-100 hover:bg-gray-50 md:hover:bg-transparent md:border-0 md:hover:text-yellow-500 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-yellow-500 md:dark:hover:bg-transparent dark:border-gray-700">Contact</a>
+                </li>
+            </ul>
+        </div>
+      </div>
+  </nav>
+  <!-- Shopping cart component code -->
+  <div id="shopping-cart" class="hidden fixed inset-0 overflow-hidden z-50">
+    <div class="absolute inset-0 overflow-hidden">
+        <!-- Background overlay -->
+        <div class="absolute inset-0 bg-transparent bg-opacity-75 transition-opacity" onclick="toggleShoppingCart()"></div>
+        <div class="fixed inset-y-0 right-0 max-w-full flex">
+            <div class="w-screen max-w-md">
+                <div class="h-full flex flex-col bg-gray-100 shadow-xl">
+                    <div class="flex-1 py-6 overflow-y-auto px-4 sm:px-6">
+                        <div class="flex items-start justify-between">
+                            <h2 class="text-lg font-medium text-gray-900">Shopping Cart</h2>
+                            <div class="ml-3 h-7 flex items-center">
+                                <button onclick="toggleShoppingCart()" class="bg-white rounded-md text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-yellow-500">
+                                    <span class="sr-only">Close panel</span>
+                                    <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="mt-8">
+                            <ul role="list" class="-my-6 divide-y divide-gray-200">
+                                <li class="py-6 flex">
+                                    <div class="h-24 w-24 flex-shrink-0 overflow-hidden rounded-md border border-gray-200">
+                                        <img src="https://via.placeholder.com/150" alt="Product Image" class="h-full w-full object-cover object-center">
+                                    </div>
+                                    <div class="ml-4 flex-1 flex flex-col">
+                                        <div>
+                                            <div class="flex justify-between text-base font-medium text-gray-900">
+                                                <h3>
+                                                    <a href="#">Product 1</a>
+                                                </h3>
+                                                <p id="price-1" class="ml-4">$10.00</p>
+                                            </div>
+                                            <p class="mt-1 text-sm text-gray-500">Description of product 1</p>
+                                        </div>
+                                        <div class="flex-1 flex items-end justify-between text-sm">
+                                            <div class="flex items-center space-x-2">
+                                                <button type="button" class="text-gray-400 hover:text-gray-500" onclick="updateQuantity(1, -1)">
+                                                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 12H6" />
+                                                    </svg>
+                                                </button>
+                                                <span id="quantity-1" class="text-gray-900">1</span>
+                                                <button type="button" class="text-gray-400 hover:text-gray-500" onclick="updateQuantity(1, 1)">
+                                                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v12m6-6H6" />
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                            <div class="flex">
+                                                <button type="button" class="font-medium text-yellow-600 hover:text-yellow-500">Remove</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                                <!-- Repeat similar structure for other products -->
+                                <li class="py-6 flex">
+                                    <div class="h-24 w-24 flex-shrink-0 overflow-hidden rounded-md border border-gray-200">
+                                        <img src="https://via.placeholder.com/150" alt="Product Image" class="h-full w-full object-cover object-center">
+                                    </div>
+                                    <div class="ml-4 flex-1 flex flex-col">
+                                        <div>
+                                            <div class="flex justify-between text-base font-medium text-gray-900">
+                                                <h3>
+                                                    <a href="#">Product 2</a>
+                                                </h3>
+                                                <p id="price-2" class="ml-4">$15.00</p>
+                                            </div>
+                                            <p class="mt-1 text-sm text-gray-500">Description of product 2</p>
+                                        </div>
+                                        <div class="flex-1 flex items-end justify-between text-sm">
+                                            <div class="flex items-center space-x-2">
+                                                <button type="button" class="text-gray-400 hover:text-gray-500" onclick="updateQuantity(2, -1)">
+                                                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 12H6" />
+                                                    </svg>
+                                                </button>
+                                                <span id="quantity-2" class="text-gray-900">1</span>
+                                                <button type="button" class="text-gray-400 hover:text-gray-500" onclick="updateQuantity(2, 1)">
+                                                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v12m6-6H6" />
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                            <div class="flex">
+                                                <button type="button" class="font-medium text-yellow-600 hover:text-yellow-500">Remove</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="py-6 flex">
+                                    <div class="h-24 w-24 flex-shrink-0 overflow-hidden rounded-md border border-gray-200">
+                                        <img src="https://via.placeholder.com/150" alt="Product Image" class="h-full w-full object-cover object-center">
+                                    </div>
+                                    <div class="ml-4 flex-1 flex flex-col">
+                                        <div>
+                                            <div class="flex justify-between text-base font-medium text-gray-900">
+                                                <h3>
+                                                    <a href="#">Product 3</a>
+                                                </h3>
+                                                <p id="price-3" class="ml-4">$20.00</p>
+                                            </div>
+                                            <p class="mt-1 text-sm text-gray-500">Description of product 3</p>
+                                        </div>
+                                        <div class="flex-1 flex items-end justify-between text-sm">
+                                            <div class="flex items-center space-x-2">
+                                                <button type="button" class="text-gray-400 hover:text-gray-500" onclick="updateQuantity(3, -1)">
+                                                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 12H6" />
+                                                    </svg>
+                                                </button>
+                                                <span id="quantity-3" class="text-gray-900">1</span>
+                                                <button type="button" class="text-gray-400 hover:text-gray-500" onclick="updateQuantity(3, 1)">
+                                                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v12m6-6H6" />
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                            <div class="flex">
+                                                <button type="button" class="font-medium text-yellow-600 hover:text-yellow-500">Remove</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="py-6 flex">
+                                  <div class="h-24 w-24 flex-shrink-0 overflow-hidden rounded-md border border-gray-200">
+                                      <img src="https://via.placeholder.com/150" alt="Product Image" class="h-full w-full object-cover object-center">
+                                  </div>
+                                  <div class="ml-4 flex-1 flex flex-col">
+                                      <div>
+                                          <div class="flex justify-between text-base font-medium text-gray-900">
+                                              <h3>
+                                                  <a href="#">Product 4</a>
+                                              </h3>
+                                              <p id="price-4" class="ml-4">$25.00</p>
+                                          </div>
+                                          <p class="mt-1 text-sm text-gray-500">Description of product 4</p>
+                                      </div>
+                                      <div class="flex-1 flex items-end justify-between text-sm">
+                                          <div class="flex items-center space-x-2">
+                                              <button type="button" class="text-gray-400 hover:text-gray-500" onclick="updateQuantity(4, -1)">
+                                                  <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 12H6" />
+                                                  </svg>
+                                              </button>
+                                              <span id="quantity-4" class="text-gray-900">1</span>
+                                              <button type="button" class="text-gray-400 hover:text-gray-500" onclick="updateQuantity(4, 1)">
+                                                  <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v12m6-6H6" />
+                                                  </svg>
+                                              </button>
+                                          </div>
+                                          <div class="flex">
+                                              <button type="button" class="font-medium text-yellow-600 hover:text-yellow-500">Remove</button>
+                                          </div>
+                                      </div>
+                                  </div>
+                              </li>
+                              <li class="py-6 flex">
+                                <div class="h-24 w-24 flex-shrink-0 overflow-hidden rounded-md border border-gray-200">
+                                    <img src="https://via.placeholder.com/150" alt="Product Image" class="h-full w-full object-cover object-center">
+                                </div>
+                                <div class="ml-4 flex-1 flex flex-col">
+                                    <div>
+                                        <div class="flex justify-between text-base font-medium text-gray-900">
+                                            <h3>
+                                                <a href="#">Product 5</a>
+                                            </h3>
+                                            <p id="price-5" class="ml-4">$30.00</p>
+                                        </div>
+                                        <p class="mt-1 text-sm text-gray-500">Description of product 5</p>
+                                    </div>
+                                    <div class="flex-1 flex items-end justify-between text-sm">
+                                        <div class="flex items-center space-x-2">
+                                            <button type="button" class="text-gray-400 hover:text-gray-500" onclick="updateQuantity(5, -1)">
+                                                <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 12H6" />
+                                                </svg>
+                                            </button>
+                                            <span id="quantity-5" class="text-gray-900">1</span>
+                                            <button type="button" class="text-gray-400 hover:text-gray-500" onclick="updateQuantity(5, 1)">
+                                                <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v12m6-6H6" />
+                                                </svg>
+                                            </button>
+                                        </div>
+                                        <div class="flex">
+                                            <button type="button" class="font-medium text-yellow-600 hover:text-yellow-500">Remove</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="py-6 flex">
+                              <div class="h-24 w-24 flex-shrink-0 overflow-hidden rounded-md border border-gray-200">
+                                  <img src="https://via.placeholder.com/150" alt="Product Image" class="h-full w-full object-cover object-center">
+                              </div>
+                              <div class="ml-4 flex-1 flex flex-col">
+                                  <div>
+                                      <div class="flex justify-between text-base font-medium text-gray-900">
+                                          <h3>
+                                              <a href="#">Product 6</a>
+                                          </h3>
+                                          <p id="price-6" class="ml-4">$35.00</p>
+                                      </div>
+                                      <p class="mt-1 text-sm text-gray-500">Description of product 6</p>
+                                  </div>
+                                  <div class="flex-1 flex items-end justify-between text-sm">
+                                      <div class="flex items-center space-x-2">
+                                          <button type="button" class="text-gray-400 hover:text-gray-500" onclick="updateQuantity(6, -1)">
+                                              <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 12H6" />
+                                              </svg>
+                                          </button>
+                                          <span id="quantity-6" class="text-gray-900">1</span>
+                                          <button type="button" class="text-gray-400 hover:text-gray-500" onclick="updateQuantity(6, 1)">
+                                              <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v12m6-6H6" />
+                                              </svg>
+                                          </button>
+                                      </div>
+                                      <div class="flex">
+                                          <button type="button" class="font-medium text-yellow-600 hover:text-yellow-500">Remove</button>
+                                      </div>
+                                  </div>
+                              </div>
+                          </li>
+                          
+                            </ul>
+                      </div>
+                    
+                    <div class="border-t border-gray-200 py-6 px-4 sm:px-6">
+                        <div class="flex justify-between text-base font-medium text-gray-900">
+                            <p>Subtotal</p>
+                            <p id="subtotal">$45.00</p>
+                        </div>
+                        <div class="mt-6">
+                          <button class="w-full bg-yellow-500 border border-transparent rounded-md shadow-sm py-3 px-4 text-base font-medium text-white hover:bg-yellow-600">Checkout</button>
+                      </div>
+                      <center>
+                          <button type="button" onclick="toggleShoppingCart()" class="mt-4 w-full bg-gray-200 border border-yellow-700 rounded-md shadow-xl py-3 px-4 font-medium text-yellow-500 hover:bg-yellow-500 hover:text-white">Continue Shopping<span aria-hidden="true"> &rarr;</span></button>
+                      </center>
+                  </div>
+                        <div class="mt-6 flex justify-center text-sm text-center text-gray-500">
+                          
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+      <div id="mega-menu-full-image-dropdown" class="hidden mt-1 bg-white border-gray-200 shadow-sm border-y dark:bg-gray-800 dark:border-gray-600">
+        <div class="grid max-w-screen-xl px-4 py-5 mx-auto text-sm text-gray-500 dark:text-gray-400 md:grid-cols-3 md:px-6">
+            <ul class="mb-4 space-y-4 md:mb-0 md:block" aria-labelledby="mega-menu-full-image-button">
+                <li>
+                    <a href="#" class="hover:underline hover:text-yellow-500 dark:hover:text-yellow-500">
+                      All
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="hover:underline hover:text-yellow-500 dark:hover:text-yellow-500">
+                      SUSHI CAKE LETTERS
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="hover:underline hover:text-yellow-500 dark:hover:text-yellow-500">
+                      SUSHI FIESTA
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="hover:underline hover:text-yellow-500 dark:hover:text-blue-500">
+                      TREATS & BUNDLES
+                    </a>
+                </li>
+                <li>
+                  <a href="#" class="hover:underline hover:text-yellow-500 dark:hover:text-blue-500">
+                    MAKI FIESTA
+                  </a>
+              </li>
+              <li>
+                <a href="#" class="hover:underline hover:text-yellow-500 dark:hover:text-blue-500">
+                  SUSHI CAKE SHAPES
+                </a>
+            </li>
+            <li>
+              <a href="#" class="hover:underline hover:text-yellow-500 dark:hover:text-blue-500">
+                MIX SUSHI
+              </a>
+          </li>
+          <li>
+            <a href="#" class="hover:underline hover:text-yellow-500 dark:hover:text-blue-500">
+              PASTA
+            </a>
+        </li>
+        <li>
+          <a href="#" class="hover:underline hover:text-yellow-500 dark:hover:text-blue-500">
+            PURE CALIFORNIA MAKI
+          </a>
+      </li>
+      <li>
+        <a href="#" class="hover:underline hover:text-yellow-500 dark:hover:text-blue-500">
+          SASHIMI
+        </a>
+    </li>
+    <li>
+      <a href="#" class="hover:underline hover:text-yellow-500 dark:hover:text-blue-500">
+        SIOMAI
+      </a>
+  </li>
+  <li>
+    <a href="#" class="hover:underline hover:text-yellow-500 dark:hover:text-blue-500">
+      SIDES & DESSERT
+    </a>
+</li>
+                
+            </ul>
+        </div>
+    </div>
+</nav>
+</header>
+<div id="default-carousel" class="relative w-full" data-carousel="slide">
+  <!-- Carousel wrapper -->
+  <div class="relative h-56 overflow-hidden rounded-lg md:h-96">
+       <!-- Item 1 -->
+      <div class="hidden duration-700 ease-in-out" data-carousel-item>
+          <img src="../sushi6.jpg" class="absolute block wp-content -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
+      </div>
+      <!-- Item 2 -->
+      <div class="hidden duration-700 ease-in-out" data-carousel-item>
+          <img src="../sushi2.jpg" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
+      </div>
+      <!-- Item 3 -->
+      <div class="hidden duration-700 ease-in-out" data-carousel-item>
+          <img src="../sushi3.jpg" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
+      </div>
+      <!-- Item 4 -->
+      <div class="hidden duration-700 ease-in-out" data-carousel-item>
+          <img src="../sushi4.png" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
+      </div>
+      <!-- Item 5 -->
+      <div class="hidden duration-700 ease-in-out" data-carousel-item>
+          <img src="../sushi5.png" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
+      </div>
+  </div>
+  <!-- Slider indicators -->
+  <div class="absolute z-30 flex -translate-x-1/2 bottom-5 left-1/2 space-x-3 rtl:space-x-reverse">
+      <button type="button" class="w-3 h-3 rounded-full" aria-current="true" aria-label="Slide 1" data-carousel-slide-to="0"></button>
+      <button type="button" class="w-3 h-3 rounded-full" aria-current="false" aria-label="Slide 2" data-carousel-slide-to="1"></button>
+      <button type="button" class="w-3 h-3 rounded-full" aria-current="false" aria-label="Slide 3" data-carousel-slide-to="2"></button>
+      <button type="button" class="w-3 h-3 rounded-full" aria-current="false" aria-label="Slide 4" data-carousel-slide-to="3"></button>
+      <button type="button" class="w-3 h-3 rounded-full" aria-current="false" aria-label="Slide 5" data-carousel-slide-to="4"></button>
+  </div>
+  <!-- Slider controls -->
+  <button type="button" class="absolute top-0 start-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none" data-carousel-prev>
+      <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/30 dark:bg-gray-800/30 group-hover:bg-white/50 dark:group-hover:bg-gray-800/60 group-focus:ring-4 group-focus:ring-white dark:group-focus:ring-gray-800/70 group-focus:outline-none">
+          <svg class="w-4 h-4 text-white dark:text-gray-800 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
+              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 1 1 5l4 4"/>
+          </svg>
+          <span class="sr-only">Previous</span>
+      </span>
+  </button>
+  <button type="button" class="absolute top-0 end-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none" data-carousel-next>
+      <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/30 dark:bg-gray-800/30 group-hover:bg-white/50 dark:group-hover:bg-gray-800/60 group-focus:ring-4 group-focus:ring-white dark:group-focus:ring-gray-800/70 group-focus:outline-none">
+          <svg class="w-4 h-4 text-white dark:text-gray-800 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
+              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 9 4-4-4-4"/>
+          </svg>
+          <span class="sr-only">Next</span>
+      </span>
+  </button>
+</div>
+
+<div class="fixed bottom-0 left-0 z-50 w-full h-16 bg-gray-300 border-t border-gray-200 dark:bg-gray-700 dark:border-gray-600">
+  <div class="grid h-full max-w-lg grid-cols-4 mx-auto font-medium">
+      <button type="button" class="inline-flex flex-col items-center justify-center px-5 hover:bg-gray-50 dark:hover:bg-gray-800 group">
+          <svg class="w-5 h-5 mb-2 text-black-500 dark:text-gray-400 group-hover:text-blue-600 dark:group-hover:text-blue-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+              <path d="m19.707 9.293-2-2-7-7a1 1 0 0 0-1.414 0l-7 7-2 2a1 1 0 0 0 1.414 1.414L2 10.414V18a2 2 0 0 0 2 2h3a1 1 0 0 0 1-1v-4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v4a1 1 0 0 0 1 1h3a2 2 0 0 0 2-2v-7.586l.293.293a1 1 0 0 0 1.414-1.414Z"/>
+          </svg>
+          <span class="text-sm text-black-500 dark:text-gray-400 group-hover:text-blue-600 dark:group-hover:text-blue-500">Home</span>
+      </button>
+      <button type="button" class="inline-flex flex-col items-center justify-center px-5 hover:bg-gray-50 dark:hover:bg-gray-800 group">
+          <svg class="w-5 h-5 mb-2 text-black-500 dark:text-gray-400 group-hover:text-blue-600 dark:group-hover:text-blue-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M11.074 4 8.442.408A.95.95 0 0 0 7.014.254L2.926 4h8.148ZM9 13v-1a4 4 0 0 1 4-4h6V6a1 1 0 0 0-1-1H1a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h17a1 1 0 0 0 1-1v-2h-6a4 4 0 0 1-4-4Z"/>
+              <path d="M19 10h-6a2 2 0 0 0-2 2v1a2 2 0 0 0 2 2h6a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1Zm-4.5 3.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2ZM12.62 4h2.78L12.539.41a1.086 1.086 0 1 0-1.7 1.352L12.62 4Z"/>
+          </svg>
+          <span class="text-sm text-black-500 dark:text-gray-400 group-hover:text-blue-600 dark:group-hover:text-blue-500">Voucher</span>
+      </button>
+      <button type="button" class="inline-flex flex-col items-center justify-center px-5 hover:bg-gray-50 dark:hover:bg-gray-800 group">
+          <svg class="w-5 h-5 mb-2 text-black-500 dark:text-gray-400 group-hover:text-blue-600 dark:group-hover:text-blue-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
+              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 12.25V1m0 11.25a2.25 2.25 0 0 0 0 4.5m0-4.5a2.25 2.25 0 0 1 0 4.5M4 19v-2.25m6-13.5V1m0 2.25a2.25 2.25 0 0 0 0 4.5m0-4.5a2.25 2.25 0 0 1 0 4.5M10 19V7.75m6 4.5V1m0 11.25a2.25 2.25 0 1 0 0 4.5 2.25 2.25 0 0 0 0-4.5ZM16 19v-2"/>
+          </svg>
+          <span class="text-sm text-black-500 dark:text-gray-400 group-hover:text-blue-600 dark:group-hover:text-blue-500">About</span>
+      </button>
+      <button type="button" class="inline-flex flex-col items-center justify-center px-5 hover:bg-gray-50 dark:hover:bg-gray-800 group">
+          <svg class="w-5 h-5 mb-2 text-black-500 dark:text-gray-400 group-hover:text-blue-600 dark:group-hover:text-blue-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M10 0a10 10 0 1 0 10 10A10.011 10.011 0 0 0 10 0Zm0 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm0 13a8.949 8.949 0 0 1-4.951-1.488A3.987 3.987 0 0 1 9 13h2a3.987 3.987 0 0 1 3.951 3.512A8.949 8.949 0 0 1 10 18Z"/>
+          </svg>
+          <span class="text-sm text-black-500 dark:text-gray-400 group-hover:text-blue-600 dark:group-hover:text-blue-500">Profile</span>
+      </button>
+  </div>
+</div>
+<br>
+<br>
+<section class="min-h-screen mx-auto w-fit p-12 flex justify-center">
+  <!-- Card 1 -->
+  <div class="w-72 group relative overflow-hidden rounded-lg shadow-lg transition-transform transform hover:scale-105 mr-4">
+    <img class="h-72 w-full object-cover" src="../sushi1.jpg" alt="Sushi">
+    <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-0 group-hover:bg-yellow-500 group-hover:bg-opacity-30 duration-300">
+      <button class="bg-yellow-500 text-white py-2 px-5 border-2 border-yellow-00 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Add to cart</button>
+    </div>
+    <div class="p-4 bg-white">
+        <h2 class="mt-3 text-xl capitalize">Sashimi</h2>
+        <del class="text-red-700 text-lg">$49</del>
+        <p class="text-xl mt-2 ml-1 inline-block">$35</p>
+    </div>
+</div>
+
+  
+  <!-- Card 2 -->
+  <div class="w-72 group relative overflow-hidden rounded-lg shadow-lg transition-transform transform hover:scale-105">
+      <img class="h-72 w-full object-cover" src="../sushi1.jpg" alt="Sushi">
+      <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-300">
+          <button class="bg-yellow-500 text-white py-2 px-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Add to cart</button>
+      </div>
+      <div class="p-4 bg-white">
+          <h2 class="mt-3 text-xl capitalize">Sushi</h2>
+          <del class="text-red-700 text-lg">$49</del>
+          <p class="text-xl mt-2 ml-1 inline-block">$35</p>
+      </div>
+  </div>
+</section>
+<div class="w-full max-w-sm bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700">
+  <a href="#">
+      <img class="p-8 rounded-t-lg" src="../sushi1.jpg" alt="product image" />
+  </a>
+  <div class="px-5 pb-5">
+      <a href="#">
+          <h5 class="text-xl font-semibold tracking-tight text-gray-900 dark:text-white">Apple Watch Series 7 GPS, Aluminium Case, Starlight Sport</h5>
+      </a>
+      <div class="flex items-center mt-2.5 mb-5">
+          <div class="flex items-center space-x-1 rtl:space-x-reverse">
+              <svg class="w-4 h-4 text-yellow-300" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 22 20">
+                  <path d="M20.924 7.625a1.523 1.523 0 0 0-1.238-1.044l-5.051-.734-2.259-4.577a1.534 1.534 0 0 0-2.752 0L7.365 5.847l-5.051.734A1.535 1.535 0 0 0 1.463 9.2l3.656 3.563-.863 5.031a1.532 1.532 0 0 0 2.226 1.616L11 17.033l4.518 2.375a1.534 1.534 0 0 0 2.226-1.617l-.863-5.03L20.537 9.2a1.523 1.523 0 0 0 .387-1.575Z"/>
+              </svg>
+              <svg class="w-4 h-4 text-yellow-300" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 22 20">
+                  <path d="M20.924 7.625a1.523 1.523 0 0 0-1.238-1.044l-5.051-.734-2.259-4.577a1.534 1.534 0 0 0-2.752 0L7.365 5.847l-5.051.734A1.535 1.535 0 0 0 1.463 9.2l3.656 3.563-.863 5.031a1.532 1.532 0 0 0 2.226 1.616L11 17.033l4.518 2.375a1.534 1.534 0 0 0 2.226-1.617l-.863-5.03L20.537 9.2a1.523 1.523 0 0 0 .387-1.575Z"/>
+              </svg>
+              <svg class="w-4 h-4 text-yellow-300" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 22 20">
+                  <path d="M20.924 7.625a1.523 1.523 0 0 0-1.238-1.044l-5.051-.734-2.259-4.577a1.534 1.534 0 0 0-2.752 0L7.365 5.847l-5.051.734A1.535 1.535 0 0 0 1.463 9.2l3.656 3.563-.863 5.031a1.532 1.532 0 0 0 2.226 1.616L11 17.033l4.518 2.375a1.534 1.534 0 0 0 2.226-1.617l-.863-5.03L20.537 9.2a1.523 1.523 0 0 0 .387-1.575Z"/>
+              </svg>
+              <svg class="w-4 h-4 text-yellow-300" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 22 20">
+                  <path d="M20.924 7.625a1.523 1.523 0 0 0-1.238-1.044l-5.051-.734-2.259-4.577a1.534 1.534 0 0 0-2.752 0L7.365 5.847l-5.051.734A1.535 1.535 0 0 0 1.463 9.2l3.656 3.563-.863 5.031a1.532 1.532 0 0 0 2.226 1.616L11 17.033l4.518 2.375a1.534 1.534 0 0 0 2.226-1.617l-.863-5.03L20.537 9.2a1.523 1.523 0 0 0 .387-1.575Z"/>
+              </svg>
+              <svg class="w-4 h-4 text-gray-200 dark:text-gray-600" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 22 20">
+                  <path d="M20.924 7.625a1.523 1.523 0 0 0-1.238-1.044l-5.051-.734-2.259-4.577a1.534 1.534 0 0 0-2.752 0L7.365 5.847l-5.051.734A1.535 1.535 0 0 0 1.463 9.2l3.656 3.563-.863 5.031a1.532 1.532 0 0 0 2.226 1.616L11 17.033l4.518 2.375a1.534 1.534 0 0 0 2.226-1.617l-.863-5.03L20.537 9.2a1.523 1.523 0 0 0 .387-1.575Z"/>
+              </svg>
+          </div>
+          <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded dark:bg-blue-200 dark:text-blue-800 ms-3">5.0</span>
+      </div>
+      <div class="flex items-center justify-between">
+          <span class="text-3xl font-bold text-gray-900 dark:text-white">$599</span>
+          <a href="#" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">Add to cart</a>
+      </div>
+  </div>
+</div>
+<div>
+  <br>
+  <br>
+  </div>
+  <br>
+  <br>
+</div>
+</body>
+</html>
