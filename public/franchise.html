@@ -5,11 +5,160 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gryn Wasabi Sushi Bar</title>
-</head>
+    <link rel="stylesheet" href="../css/output.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css">
+    <script src="../node_modules/kutty/dist/kutty.min.js"></script>
+    <script src="../tailwind.config.js"></script>
+    <script src="../node_modules/flowbite/dist/flowbite.min.js"></script>
+    <script src="../node_modules/kutty/dist/kutty.min.js"></script>
+    <script src="../tailwind.config.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
     <style>
-
+      html, body {
+      height: 100%;
+}
+      body {
+            background-color: white;
+        }
     </style>
+</head>
+
     <body>
+      <div class="flex items-center justify-center bg-gray-100">
+        <img src="https://e4dmf5ahtyo.exactdn.com/wp-content/uploads/2020/10/site-logo.png?strip=all&lossy=1&ssl=1" alt="">
+      </div>
+        <section class="bg-gray-100 py-12">
+          <div class="mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+              <h2 class="text-4xl font-extrabold text-black sm:text-5xl">
+                Franchising Details
+              </h2>
+              <p class="mt-4 text-xl text-black">
+                Simple, transparent pricing for your business needs.
+              </p>
+            </div>
         
+            <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-2">
+             
+        
+              <!-- Pro Plan -->
+              <div class="bg-gray-800 rounded-lg shadow-lg p-6 transform hover:scale-105 transition duration-300">
+                <div class="mb-8">
+                  <h3 class="text-7xl font-semibold text-white">PACKAGE A</h3>
+                  <p class="mt-4 text-gray-400">Tailored for large-scale deployments and custom needs.</p>
+                </div>
+                <div class="mb-8">
+                  <span class="text-4xl font-extrabold text-white">₱400,000</span>
+                  <span class="text-xl font-medium text-gray-400">5 year contract</span>
+                </div>
+                <ul class="mb-8 space-y-5 text-gray-400">
+                  <li class="flex items-center">
+                    <svg class="h-6 w-6 text-green-500 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>Use of brand and products (ALL)</span>
+                  </li>
+                  <li class="flex items-start">
+                    <svg class="h-6 w-6 text-green-500 mr-2 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <div>
+                        <span>At least 50% Profit Margins</span>
+                        <br />
+                        <span>7 days Post Dated Check upon pick up or delivery of Goods</span>
+                        <br />
+                        <span>43%-48% Cost of Goods</span>
+                    </div>
+                </li>
+                  <li class="flex items-center">
+                    <svg class="h-6 w-6 text-green-500 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>₱100,000 For stocks</span>
+                  </li>
+                  <li class="flex items-center">
+                    <svg class="h-6 w-6 text-green-500 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>₱500,000 Follow GW Store Set Up</span>
+                  </li>
+                  <li class="flex items-center">
+                      <svg class="h-6 w-6 text-green-500 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                      </svg>
+                      <span>₱10,000 Monthly PDC</span>
+                    </li>
+                </ul>
+                <!-- <a href="#" class="block w-full py-3 px-6 text-center rounded-md text-white font-medium bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600">
+                  Get Started
+                </a> -->
+              </div>
+        
+              <!-- Enterprise Plan -->
+              <div class="bg-gray-800 rounded-lg shadow-lg p-6 transform hover:scale-105 transition duration-300">
+                <div class="mb-8">
+                  <h3 class="text-7xl font-semibold text-white">PACKAGE B</h3>
+                  <p class="mt-4 text-gray-400">Ideal for growing businesses and enterprises.</p>
+                </div>
+                <div class="mb-8">
+                  <span class="text-4xl font-extrabold text-white">₱250,000</span>
+                  <span class="text-xl font-medium text-gray-400">5 year contract</span>
+                </div>
+                <ul class="mb-8 space-y-4 text-gray-400">
+                  <li class="flex items-center">
+                    <svg class="h-6 w-6 text-green-500 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>Use of brand and products (SUSHI and SASHIMI only)</span>
+                  </li>
+                  <li class="flex items-start">
+                    <svg class="h-6 w-6 text-green-500 mr-2 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <div>
+                        <span>At least 50% Profit Margins</span>
+                        <br />
+                        <span>7 days Post Dated Check upon pick up or delivery of Goods</span>
+                        <br />
+                        <span>43%-48% Cost of Goods</span>
+                    </div>
+                </li>
+                  <li class="flex items-center">
+                    <svg class="h-6 w-6 text-green-500 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>₱50,000.00 For stocks</span>
+                  </li>
+                  <li class="flex items-center">
+                    <svg class="h-6 w-6 text-green-500 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>₱150,000 Follow GW Store Set Up</span>
+                  </li>
+                  <li class="flex items-center">
+                    <svg class="h-6 w-6 text-green-500 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>₱10,000 Monthly PDCs</span>
+                  </li>
+                </ul>
+                <!-- <a href="#" class="block w-full py-3 px-6 text-center rounded-md text-white font-medium bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600">
+                  Contact Sales
+                </a> -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <script>
+           tailwind.config = {
+                darkMode: 'class',
+                theme: {
+                 extend: {}
+                 }
+                }
+   
+          </script>
+
     </body>
 </html>
