@@ -45,3 +45,36 @@ module.exports = {
   },
   plugins: [],
 }
+
+module.exports = {
+  theme: {
+    fontFamily: {
+      'sans': ['ui-sans-serif', 'system-ui', ...],
+      'serif': ['ui-serif', 'Georgia', ...],
+      'mono': ['ui-monospace', 'SFMono-Regular', ...],
+      'display': ['Oswald', ...],
+      'body': ['"Open Sans"', ...],
+    }
+  }
+}
+module.exports = {
+  theme: {
+    extend: {
+      animation: {
+        typing: 'typing 1s steps(10, end)',
+      },
+      keyframes: {
+        typing: {
+          '0%': { width: '0%' },
+          '100%': { width: '100%' },
+        },
+      },
+    },
+  },
+  variants: {
+    extend: {
+      animation: ['hover'], // Enable animation on hover
+    },
+  },
+  plugins: [],
+}
