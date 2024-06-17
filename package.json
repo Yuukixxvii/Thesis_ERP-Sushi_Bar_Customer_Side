@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "express": "^4.19.2",
+    "firebase": "^10.12.2",
     "flowbite": "^2.3.0",
     "kutty": "^0.6.0",
     "nodejs": "^0.0.0",

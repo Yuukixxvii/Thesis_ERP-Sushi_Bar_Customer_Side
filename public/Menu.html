@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gryn Wasabi Sushi Bar</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.15/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel/slick/slick.css"/>
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel/slick/slick-theme.css"/>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+       
+          cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+          renderCartItems();
+          updateCartCount();
+  
+          document.querySelectorAll('.add-to-cart-button').forEach(button => {
+              button.addEventListener('click', addToCart);
+          });
+      });
+  
+      let cartItems = [];
+  
+      function toggleShoppingCart() {
+          const cart = document.getElementById('shopping-cart');
+          cart.classList.toggle('hidden');
+      }
+  
+      function addToCart(event) {
+          const productCard = event.target.closest('.product-card');
+          const productName = productCard.querySelector('.product-name').textContent;
+          const productPrice = productCard.querySelector('.product-price').textContent;
+          const productImage = productCard.querySelector('.product-image').src;
+  
+          const item = {
+              name: productName,
+              price: productPrice,
+              image: productImage,
+              quantity: 1
+          };
+  
+          const existingItem = cartItems.find(cartItem => cartItem.name === item.name);
+  
+          if (existingItem) {
+              existingItem.quantity += 1;
+          } else {
+              cartItems.push(item);
+          }
+  
+          renderCartItems();
+          updateCartCount();
+          localStorage.setItem('cartItems', JSON.stringify(cartItems));
+      }
+  
+      function removeItemFromCart(index) {
+          cartItems.splice(index, 1);
+          renderCartItems();
+          updateCartCount();
+          localStorage.setItem('cartItems', JSON.stringify(cartItems));
+      }
+  
+      function updateQuantity(index, delta) {
+          cartItems[index].quantity += delta;
+          if (cartItems[index].quantity < 1) cartItems[index].quantity = 1;
+          renderCartItems();
+          localStorage.setItem('cartItems', JSON.stringify(cartItems));
+      }
+  
+      function renderCartItems() {
+          const cartList = document.getElementById('cart-list');
+          cartList.innerHTML = '';
+  
+          cartItems.forEach((item, index) => {
+              const cartItem = document.createElement('li');
+              cartItem.classList.add('py-6', 'flex');
+              cartItem.innerHTML = `
+                  <div class="h-24 w-24 flex-shrink-0 overflow-hidden rounded-md border border-gray-200">
+                      <img src="${item.image}" alt="Product Image" class="h-full w-full object-cover object-center">
+                  </div>
+                  <div class="ml-4 flex-1 flex flex-col">
+                      <div>
+                          <div class="flex justify-between text-base font-medium text-gray-900">
+                              <h3>${item.name}</h3>
+                              <p class="ml-4">${item.price}</p>
+                          </div>
+                      </div>
+                      <div class="flex-1 flex items-end justify-between text-sm">
+                          <div class="flex items-center space-x-2">
+                              <button type="button" class="text-gray-400 hover:text-gray-500" onclick="updateQuantity(${index}, -1)">
+                                  <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 12H6" />
+                                  </svg>
+                              </button>
+                              <span id="quantity-${index}" class="text-gray-900">${item.quantity}</span>
+                              <button type="button" class="text-gray-400 hover:text-gray-500" onclick="updateQuantity(${index}, 1)">
+                                  <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v12m6-6H6" />
+                                  </svg>
+                              </button>
+                          </div>
+                          <div class="flex">
+                              <button type="button" class="font-medium text-yellow-600 hover:text-yellow-500" onclick="removeItemFromCart(${index})">Remove</button>
+                          </div>
+                      </div>
+                  </div>
+              `;
+              cartList.appendChild(cartItem);
+          });
+  
+          updateSubtotal();
+          updateCartCount();
+      }
+  
+      function updateCartCount() {
+          const cartCount = cartItems.reduce((count, item) => count + item.quantity, 0);
+          const cartCountElement = document.querySelector('.absolute.top-0.right-0.h-3.w-3.bg-red-500.rounded-full.flex.items-center.justify-center.text-white.text-xs');
+          if (cartCount === 0) {
+              cartCountElement.style.display = 'none';
+          } else {
+              cartCountElement.style.display = 'flex';
+              cartCountElement.textContent = cartCount;
+          }
+      }
+  
+      function updateSubtotal() {
+          let subtotal = cartItems.reduce((sum, item) => sum + parseFloat(item.price.substring(1)) * item.quantity, 0);
+          document.getElementById('subtotal').textContent = `₱${subtotal.toFixed(2)}`;
+      }
+  </script>  
+    <style>
+        .sidebar {
+            background-color: #343a40;
+            color: #fff;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: 250px; 
+            padding-top: 20px;
+            overflow-y: auto;
+            z-index: 10;
+            transition: left 0.3s;
+        }
+        .sidebar.show {
+            left: 0; 
+        }
+        .sidebar a {
+            font-size: large;
+            display: block;
+            color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin-bottom: 5px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        .sidebar a:hover {
+            background-color: #495057;
+            text-decoration: none;
+            color:rgb(204, 153, 0);
+        }
+        .category-title {
+            color: #fff;
+            text-align: center;
+            font-style: italic;
+            font-family: serif;
+            font: bolder;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        .product-card {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        .product-image {
+            width: 100%;
+            max-height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        .product-name {
+            font-size: 1.25rem;
+            margin-bottom: 5px;
+        }
+        .product-price {
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+        .add-to-cart-button {
+            background-color: rgb(204, 153, 0);
+            color: black;
+            padding: 0.5rem 1rem;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .add-to-cart-button:hover {
+            background-color: #d4b200;
+        }
+        .add-to-cart-button::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 100%;
+            height: 4px;
+            background-color: #b8860b;
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 0.3s ease;
+        }
+        .add-to-cart-button:hover::before {
+            transform: scaleX(1);
+        }
+        .hidden {
+            display: none;
+        }
+        .slick-slide > div {
+            margin: 0 10px; 
+        }
+        .toggle-button {
+            display: none; 
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            background-color: #343a40;
+            color: #fff;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+            z-index: 30;
+            border-radius: 4px;
+            
+        }
+        .close-button {
+            display: none;
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background-color: #343a40;
+            color: #fff;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+            z-index: 30;
+            border-radius: 4px;
+        }
+        @media (max-width: 768px) {
+            .sidebar {
+                left: -100%; 
+            }
+            .sidebar.show {
+                left: 0;
+            }
+            .toggle-button {
+                display: block;
+                position: fixed;
+                top: 10px;
+                left: 10px;
+                background-color: #343a40;
+                color: #fff;
+                padding: 10px;
+                border: none;
+                cursor: pointer;
+                z-index: 30;
+                border-radius: 4px;
+            }
+            .close-button.show {
+                display: block;
+            }
+            .main-content {
+                padding-left: 0;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-500">
+    <button class="toggle-button">Menu</button>
+    <button class="close-button" aria-label="Close sidebar">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+    </button>
+
+<div class="main-content container mx-auto px-4 py-8">
+    <div class="flex flex-wrap">
+        <div class="w-full md:w-1/4">
+            <div class="sidebar p-4 rounded-lg">
+                <a href="SpecificUserHomePage.html">HOME</a>
+                <img class="w-full border-2 border-yellow-600 bg-gray-300 rounded-lg mb-2" src="https://e4dmf5ahtyo.exactdn.com/wp-content/uploads/2020/10/site-logo.png?strip=all&lossy=1&ssl=1" alt="">
+                <center><button onclick="toggleShoppingCart()" type="button" class="text-white justify-center hover:text-yellow-500 relative">
+                    <svg class="w-14 h-14" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 4h14M11 17a1 1 0 11-2 0 1 1 0 012 0zm6 0a1 1 0 11-2 0 1 1 0 012 0z" />
+                    </svg>
+                    <span class="absolute top-0 right-0 h-3 w-3 bg-red-500 rounded-full flex items-center justify-center text-white text-xs">0</span>
+                </button></center>
+                <p class="text-2xl font-extrabold font-serif text-center mb-1">MENU </p>
+                <a href="#PURE CALIFORNIA MAKI" class="category-link" data-category="PURE CALIFORNIA MAKI">PURE CALIFORNIA MAKI</a>
+                <a href="#SUSHI FIESTA" class="category-link" data-category="SUSHI FIESTA">SUSHI FIESTA</a>
+                <a href="#MAKI FIESTA" class="category-link" data-category="MAKI FIESTA">MAKI FIESTA</a>
+                <a href="#MIX SUSHI" class="category-link" data-category="MIX SUSHI">MIX SUSHI</a>
+                <a href="#PASTA" class="category-link" data-category="PASTA">PASTA</a>
+                <a href="#SIOMAI" class="category-link" data-category="SIOMAI">SIOMAI</a>
+                <a href="#SASHIMI" class="category-link" data-category="SASHIMI">SASHIMI</a>
+                <a href="#SIDES & DESSERT" class="category-link" data-category="SIDES & DESSERT">SIDES & DESSERT</a>
+            </div>
+        </div>
+
+
+        <div class="w-full md:w-3/4 px-4">
+            <div id="PURE CALIFORNIA MAKI" class="category-section hidden">
+                <h2 class="category-title">PURE CALIFORNIA MAKI</h2>
+                <div class="slick-slider">
+                <div> 
+                        <div class="product-card">
+                            <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                            <h3 class="product-name">Double Pure Cali Maki</h3>
+                            <p class="product-price">₱900</p>
+                            <button class="add-to-cart-button">Add to Cart</button>
+                        </div>
+                        </div>
+                <div>
+                    <div class="product-card">
+                        <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                        <h3 class="product-name">Extra Large Pure Cali Maki</h3>
+                        <p class="product-price">₱400</p>
+                        <button class="add-to-cart-button">Add to Cart</button>
+                    </div>
+                </div>
+                <div>
+                    <div class="product-card">
+                        <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                        <h3 class="product-name">Large Pure Cali Maki</h3>
+                        <p class="product-price">₱500</p>
+                        <button class="add-to-cart-button">Add to Cart</button>
+                    </div>
+                </div>
+                <div>
+                    <div class="product-card">
+                        <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                        <h3 class="product-name">Medium Pure Cali Maki</h3>
+                        <p class="product-price">₱580</p>
+                        <button class="add-to-cart-button">Add to Cart</button>
+                    </div>
+                </div>
+                <div>
+                    <div class="product-card">
+                        <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                        <h3 class="product-name">Small Pure Cali Maki</h3>
+                        <p class="product-price">₱300</p>
+                        <button class="add-to-cart-button">Add to Cart</button>
+                    </div>
+                </div>
+                </div>
+                    
+                </div>
+
+            <div id="SUSHI FIESTA" class="category-section hidden">
+                <h2 class="category-title">SUSHI FIESTA</h2>
+            
+                <div class="slick-slider">
+                    <div>
+                        <div class="product-card">
+                            <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                            <h3 class="product-name">Sushi Fiesta Chicken</h3>
+                            <p class="product-price">₱58</p>
+                            <button class="add-to-cart-button">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="product-card">
+                            <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                            <h3 class="product-name">Sushi Fiesta Siomai</h3>
+                            <p class="product-price">₱58</p>
+                            <button class="add-to-cart-button">Add to Cart</button>
+                        </div>
+                    </div>
+               
+                </div>
+                </div>
+
+            <div id="MAKI FIESTA" class="category-section hidden">
+                <h2 class="category-title">MAKI FIESTA</h2>
+                <div class="slick-slider">
+                    <div>
+                        <div class="product-card">
+                            <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                            <h3 class="product-name">Double Maki Fiesta</h3>
+                            <p class="product-price">₱58</p>
+                            <button class="add-to-cart-button">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="product-card">
+                            <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                            <h3 class="product-name">Extra Large Maki Fiesta</h3>
+                            <p class="product-price">₱58</p>
+                            <button class="add-to-cart-button">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="product-card">
+                            <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                            <h3 class="product-name">Large Maki Fiesta</h3>
+                            <p class="product-price">₱58</p>
+                            <button class="add-to-cart-button">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="product-card">
+                            <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                            <h3 class="product-name">Medium Maki Fiesta</h3>
+                            <p class="product-price">₱58</p>
+                            <button class="add-to-cart-button">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="product-card">
+                            <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                            <h3 class="product-name">Small Maki Fiesta</h3>
+                            <p class="product-price">₱58</p>
+                            <button class="add-to-cart-button">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="MIX SUSHI" class="category-section hidden">
+                <h2 class="category-title">MIX SUSHI</h2>
+                <div class="slick-slider">
+                    <div>
+                        <div class="product-card">
+                            <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                            <h3 class="product-name">Double Mix Sushi</h3>
+                            <p class="product-price">₱58</p>
+                            <button class="add-to-cart-button">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="product-card">
+                            <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                            <h3 class="product-name">Extra Large Mix Sushi</h3>
+                            <p class="product-price">₱58</p>
+                            <button class="add-to-cart-button">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="product-card">
+                            <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                            <h3 class="product-name">Large Mix Sushi</h3>
+                            <p class="product-price">₱58</p>
+                            <button class="add-to-cart-button">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="product-card">
+                            <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                            <h3 class="product-name">Medium Mix Sushi</h3>
+                            <p class="product-price">₱58</p>
+                            <button class="add-to-cart-button">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="product-card">
+                            <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                            <h3 class="product-name">Small Mix</h3>
+                            <h3 class="product-name -mt-1">Sushi</h3>
+                            <p class="product-price">₱58</p>
+                            <button class="add-to-cart-button">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="PASTA" class="category-section hidden">
+                <h2 class="category-title">PASTA</h2>
+                <div class="slick-slider">
+                <div>
+                        <div class="product-card">
+                            <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                            <h3 class="product-name">Fried Chicken</h3>
+                            <p class="product-price">₱58</p>
+                            <button class="add-to-cart-button">Add to Cart</button>
+                        </div>
+                        </div>
+                <div>
+                    <div class="product-card">
+                        <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                        <h3 class="product-name">Fried Chicken</h3>
+                        <p class="product-price">₱58</p>
+                        <button class="add-to-cart-button">Add to Cart</button>
+                    </div>
+                </div>
+                <div>
+                    <div class="product-card">
+                        <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                        <h3 class="product-name">Fried Chicken</h3>
+                        <p class="product-price">₱58</p>
+                        <button class="add-to-cart-button">Add to Cart</button>
+                    </div>
+                </div>
+                <div>
+                    <div class="product-card">
+                        <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                        <h3 class="product-name">Fried Chicken</h3>
+                        <p class="product-price">₱58</p>
+                        <button class="add-to-cart-button">Add to Cart</button>
+                    </div>
+                </div>
+                </div>
+                    <br>
+                    <div class="slick-slider">
+                        <div>
+                            <div class="product-card">
+                                <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                                <h3 class="product-name">Fried Chicken</h3>
+                                <p class="product-price">₱58</p>
+                                <button class="add-to-cart-button">Add to Cart</button>
+                            </div>
+                        </div>
+                    <div>
+                        <div class="product-card">
+                            <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                            <h3 class="product-name">Fried Chicken</h3>
+                            <p class="product-price">₱58</p>
+                            <button class="add-to-cart-button">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="product-card">
+                            <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                            <h3 class="product-name">Fried Chicken</h3>
+                            <p class="product-price">₱58</p>
+                            <button class="add-to-cart-button">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="product-card">
+                            <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                            <h3 class="product-name">Fried Chicken</h3>
+                            <p class="product-price">₱58</p>
+                            <button class="add-to-cart-button">Add to Cart</button>
+                        </div>
+                    </div>
+                        </div>
+                </div>
+                    <!-- More chicken dishes here -->
+                
+
+            <div id="SIOMAI" class="category-section hidden">
+                <h2 class="category-title">SIOMAI</h2>
+                <div class="slick-slider">
+                    <div>
+                        <div class="product-card">
+                            <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                            <h3 class="product-name">Fried Chicken</h3>
+                            <p class="product-price">₱58</p>
+                            <button class="add-to-cart-button">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="product-card">
+                            <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                            <h3 class="product-name">Fried Chicken</h3>
+                            <p class="product-price">₱58</p>
+                            <button class="add-to-cart-button">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="product-card">
+                            <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                            <h3 class="product-name">Fried Chicken</h3>
+                            <p class="product-price">₱58</p>
+                            <button class="add-to-cart-button">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="product-card">
+                            <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                            <h3 class="product-name">Fried Chicken</h3>
+                            <p class="product-price">₱58</p>
+                            <button class="add-to-cart-button">Add to Cart</button>
+                        </div>
+                    </div>
+                    </div>
+                    <br>
+                    <div class="slick-slider">
+                        <div>
+                            <div class="product-card">
+                                <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                                <h3 class="product-name">Fried Chicken</h3>
+                                <p class="product-price">₱58</p>
+                                <button class="add-to-cart-button">Add to Cart</button>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="product-card">
+                                <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                                <h3 class="product-name">Fried Chicken</h3>
+                                <p class="product-price">₱58</p>
+                                <button class="add-to-cart-button">Add to Cart</button>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="product-card">
+                                <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                                <h3 class="product-name">Fried Chicken</h3>
+                                <p class="product-price">₱58</p>
+                                <button class="add-to-cart-button">Add to Cart</button>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="product-card">
+                                <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                                <h3 class="product-name">Fried Chicken</h3>
+                                <p class="product-price">₱58</p>
+                                <button class="add-to-cart-button">Add to Cart</button>
+                            </div>
+                        </div>
+                        </div>
+                   
+                </div>
+
+            <div id="SASHIMI" class="category-section hidden">
+                <h2 class="category-title">SASHIMI</h2>
+                <div class="slick-slider">
+                    <div>
+                        <div class="product-card">
+                            <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                            <h3 class="product-name">Fried Chicken</h3>
+                            <p class="product-price">₱58</p>
+                            <button class="add-to-cart-button">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="product-card">
+                            <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                            <h3 class="product-name">Fried Chicken</h3>
+                            <p class="product-price">₱58</p>
+                            <button class="add-to-cart-button">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="product-card">
+                            <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                            <h3 class="product-name">Fried Chicken</h3>
+                            <p class="product-price">₱58</p>
+                            <button class="add-to-cart-button">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="product-card">
+                            <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                            <h3 class="product-name">Fried Chicken</h3>
+                            <p class="product-price">₱58</p>
+                            <button class="add-to-cart-button">Add to Cart</button>
+                        </div>
+                    </div>
+                    </div>
+                    <br>
+                    <div class="slick-slider">
+                        <div>
+                            <div class="product-card">
+                                <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                                <h3 class="product-name">Fried Chicken</h3>
+                                <p class="product-price">₱58</p>
+                                <button class="add-to-cart-button">Add to Cart</button>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="product-card">
+                                <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                                <h3 class="product-name">Fried Chicken</h3>
+                                <p class="product-price">₱58</p>
+                                <button class="add-to-cart-button">Add to Cart</button>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="product-card">
+                                <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                                <h3 class="product-name">Fried Chicken</h3>
+                                <p class="product-price">₱58</p>
+                                <button class="add-to-cart-button">Add to Cart</button>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="product-card">
+                                <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                                <h3 class="product-name">Fried Chicken</h3>
+                                <p class="product-price">₱58</p>
+                                <button class="add-to-cart-button">Add to Cart</button>
+                            </div>
+                        </div>
+                        </div>
+            </div>
+
+            <div id="SIDES & DESSERT" class="category-section hidden">
+                <h2 class="category-title">SIDES & DESSERT</h2>
+                <div class="slick-slider">
+                    <div>
+                        <div class="product-card">
+                            <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                            <h3 class="product-name">Fried Chicken</h3>
+                            <p class="product-price">₱58</p>
+                            <button class="add-to-cart-button">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="product-card">
+                            <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                            <h3 class="product-name">Fried Chicken</h3>
+                            <p class="product-price">₱58</p>
+                            <button class="add-to-cart-button">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="product-card">
+                            <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                            <h3 class="product-name">Fried Chicken</h3>
+                            <p class="product-price">₱58</p>
+                            <button class="add-to-cart-button">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="product-card">
+                            <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                            <h3 class="product-name">Fried Chicken</h3>
+                            <p class="product-price">₱58</p>
+                            <button class="add-to-cart-button">Add to Cart</button>
+                        </div>
+                    </div>
+                    </div>
+                    <br>
+                    <div class="slick-slider">
+                        <div>
+                            <div class="product-card">
+                                <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                                <h3 class="product-name">Fried Chicken</h3>
+                                <p class="product-price">₱58</p>
+                                <button class="add-to-cart-button">Add to Cart</button>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="product-card">
+                                <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                                <h3 class="product-name">Fried Chicken</h3>
+                                <p class="product-price">₱58</p>
+                                <button class="add-to-cart-button">Add to Cart</button>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="product-card">
+                                <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                                <h3 class="product-name">Fried Chicken</h3>
+                                <p class="product-price">₱58</p>
+                                <button class="add-to-cart-button">Add to Cart</button>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="product-card">
+                                <img class="product-image border-2 border-black" src="../orderMenu5.png" alt="Fried Chicken">
+                                <h3 class="product-name">Fried Chicken</h3>
+                                <p class="product-price">₱58</p>
+                                <button class="add-to-cart-button">Add to Cart</button>
+                            </div>
+                        </div>
+                        </div>
+            </div>
+        </div>
+    </div>
+ 
+    <div id="shopping-cart" class="hidden fixed inset-0 overflow-hidden z-50">
+        <div class="absolute inset-0 overflow-hidden">
+          
+            <div class="absolute inset-0 bg-black bg-opacity-50 transition-opacity" onclick="toggleShoppingCart()"></div>
+            <div class="fixed inset-y-0 right-0 max-w-full flex">
+                <div class="w-screen max-w-md">
+                    <div class="h-full flex flex-col bg-gray-100 shadow-xl">
+                        <div class="flex-1 py-6 overflow-y-auto px-4 sm:px-6">
+                            <div class="flex items-start justify-between">
+                                <h2 class="text-lg font-medium text-gray-900">Shopping Cart</h2>
+                                <div class="ml-3 h-7 flex items-center">
+                                    <button onclick="toggleShoppingCart()" class="bg-white rounded-md text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-yellow-500">
+                                        <span class="sr-only">Close panel</span>
+                                        <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="mt-8">
+                                <ul id="cart-list" role="list" class="-my-6 divide-y divide-gray-200">
+                                
+                                </ul>
+                            </div>
+                            <div class="border-t border-gray-200 py-6 px-4 sm:px-6">
+                                <div class="flex justify-between text-base font-medium text-gray-900">
+                                    <p>Subtotal</p>
+                                    <p id="subtotal">₱0.00</p>
+                                </div>
+                                <div class="mt-6">
+                                  <button class="w-full bg-yellow-500 border border-transparent rounded-md shadow-sm py-3 px-4 text-base font-medium text-white hover:bg-yellow-600" onclick="window.location.href='view-cart.html'">View Cart</button>
+
+                                </div>
+                                <center>
+                                    <button type="button" onclick="toggleShoppingCart()" class="mt-4 w-full bg-gray-200 border border-yellow-700 rounded-md shadow-xl py-3 px-4 font-medium text-yellow-500 hover:bg-yellow-500 hover:text-white">Continue Shopping<span aria-hidden="true"> &rarr;</span></button>
+                                </center>
+                            </div>
+                            <div class="mt-6 flex justify-center text-sm text-center text-gray-500">
+                             
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/slick-carousel/slick/slick.min.js"></script>
+<script>
+    $(document).ready(function () {
+        
+        $('.slick-slider').slick({
+            slidesToShow: 4,
+            slidesToScroll: 1,
+            prevArrow: '<button type="button" class="slick-prev">&#8249;</button>',
+            nextArrow: '<button type="button" class="slick-next">&#8250;</button>',
+            responsive: [
+                {
+                    breakpoint: 1024,
+                    settings: {
+                        slidesToShow: 2,
+                    }
+                },
+                {
+                    breakpoint: 768,
+                    settings: {
+                        slidesToShow: 1,
+                    }
+                }
+            ]
+        });
+
+        document.querySelectorAll('.category-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.category-section').forEach(section => {
+                    section.classList.add('hidden');
+                });
+                const targetCategory = this.dataset.category;
+                document.getElementById(targetCategory).classList.remove('hidden');
+                $('.slick-slider').slick('setPosition');
+            });
+        });
+
+     
+        $('.toggle-button').click(function () {
+            $('.sidebar').toggleClass('show');
+            $('.close-button').toggleClass('show');
+            $('.toggle-button').toggle();
+        });
+
+
+        $('.close-button').click(function () {
+            $('.sidebar').removeClass('show');
+            $('.close-button').removeClass('show');
+            $('.toggle-button').toggle(); 
+        });
+    });
+</script>
+</body>
+</html>
