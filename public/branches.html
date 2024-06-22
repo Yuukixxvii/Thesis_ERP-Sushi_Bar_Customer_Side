@@ -1,252 +1,194 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>Gryn Wasabi Sushi Bar</title>
     <link rel="stylesheet" href="../css/output.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css">
     <script src="../node_modules/kutty/dist/kutty.min.js"></script>
     <script src="../tailwind.config.js"></script>
     <script src="../node_modules/flowbite/dist/flowbite.min.js"></script>
-    <script src="../node_modules/kutty/dist/kutty.min.js"></script>
-    <script src="../tailwind.config.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous"> -->
 </head>
 
-<body style="background-color: whitesmoke;">
+<body class="bg-gray-300">
 
-    
-<div class="text-center p-10">
-    <h1 class="text-7xl font-normal text-black truncate block capitalize">OUR BRANCHES</h1>
-</div>
+    <div class="text-center py-10">
+        <h1 class="text-4xl sm:text-6xl font-normal text-black capitalize">Our Branches</h1>
+    </div>
 
-<!-- ✅ Grid Section - Starts Here 👇 -->
-<section id="Projects"
-class="w-fit mx-auto grid grid-cols-1 lg:grid-cols-5 md:grid-cols-2 justify-items-center justify-center gap-y-20 gap-x-14 mt-10 mb-5">
-<!-- <div class="col-span-full text-center">
-    <h2 class="text-2xl font-black">MANILA CENTRAL</h2>
-</div> -->
-<!--   ✅ Product card 1 - Starts Here 👇 -->
-<div class="w-72 h-72 bg-white shadow-md rounded-xl duration-500 hover:scale-105 hover:shadow-xl">
-    <a href="#">
-        <div class="px-4 py-3">
-            <span class="text-gray-400 mr-3 uppercase text-xs"></span>
-            <p class="text-lg font-bold text-black truncate block capitalize">PASIG</p>
-            <div class="flex items-center">
-                <p class="text-lg font-semibold text-black cursor-auto my-3">🔍 51 AMANG RODRIGUEZ AVE, SANTOLAN, PASIG CITY</p>
-            </div>
-            <div>
-                <p>📞 0968-881-8086 / 8638-6868</p>
-            </div>
+    <!-- Grid Section -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 p-4">
+        <!-- Branch Cards -->
+        <div class=" w-full bg-white shadow-md rounded-xl duration-500 hover:scale-105 hover:shadow-xl">
+            <a href="#">
+                <div class="p-4">
+                    <p class="text-lg font-bold text-black capitalize">Pasig</p>
+                    <div class="my-3">
+                        <p class="text-lg font-semibold text-black">🔍 51 Amang Rodriguez Ave, Santolan, Pasig City</p>
+                    </div>
+                    <p>📞 0968-881-8086 / 8638-6868</p>
+                </div>
+            </a>
         </div>
-    </a>
-</div>
-<div class="w-72 h-72 bg-white shadow-md rounded-xl duration-500 hover:scale-105 hover:shadow-xl">
-    <a href="#">
-        <div class="px-4 py-3">
-            <span class="text-gray-400 mr-3 uppercase text-xs"></span>
-            <p class="text-lg font-bold text-black truncate block capitalize">KAMIAS, QC</p>
-            <div class="flex items-center">
-                <p class="text-lg font-semibold text-black cursor-auto my-3">🔍 9C KAMIAS RD, QUEZON CITY</p>
-            </div>
-            <div>
-                <p>📞 0962-117-8157 / 0917685-6868</p>
-            </div>
+
+        <div class="w-full bg-white shadow-md rounded-xl duration-500 hover:scale-105 hover:shadow-xl">
+            <a href="#">
+                <div class="p-4">
+                    <p class="text-lg font-bold text-black capitalize">Kamias, QC</p>
+                    <div class="my-3">
+                        <p class="text-lg font-semibold text-black">🔍 9C Kamias Rd, Quezon City</p>
+                    </div>
+                    <p>📞 0962-117-8157 / 0917685-6868</p>
+                </div>
+            </a>
         </div>
-    </a>
-</div>
-<div class="w-72 h-72 bg-white shadow-md rounded-xl duration-500 hover:scale-105 hover:shadow-xl">
-    <a href="#">
-        <div class="px-4 py-3">
-            <span class="text-gray-400 mr-3 uppercase text-xs"></span>
-            <p class="text-lg font-bold text-black truncate block capitalize">MAKATI / PASAY</p>
-            <div class="flex items-center">
-                <p class="text-lg font-semibold text-black cursor-auto my-3">🔍 2118 GIL PUYAT COR LEVERIZA ST, PASAY CITY</p>
-            </div>
-            <div>
-                <p>📞 8843-6868 / 0962-173-4776 / 0917-684-7979</p>
-            </div>
+
+        <!-- Repeat for other branches -->
+        <div class="w-full bg-white shadow-md rounded-xl duration-500 hover:scale-105 hover:shadow-xl">
+            <a href="#">
+                <div class="p-4">
+                    <p class="text-lg font-bold text-black capitalize">Makati / Pasay</p>
+                    <div class="my-3">
+                        <p class="text-lg font-semibold text-black">🔍 2118 Gil Puyat Cor Leveriza St, Pasay City</p>
+                    </div>
+                    <p>📞 8843-6868 / 0962-173-4776 / 0917-684-7979</p>
+                </div>
+            </a>
         </div>
-    </a>
-</div>
-<div class="w-72 h-72 bg-white shadow-md rounded-xl duration-500 hover:scale-105 hover:shadow-xl">
-    <a href="#">
-        <div class="px-4 py-3">
-            <span class="text-gray-400 mr-3 uppercase text-xs"></span>
-            <p class="text-lg font-bold text-black truncate block capitalize">LAS PIÑAS</p>
-            <div class="flex items-center">
-                <p class="text-lg font-semibold text-black cursor-auto my-3">🔍 B9 G3 DAISY ST, GM HOMES, ALMANZA UNO, LAS PINAS CITY</p>
-            </div>
-            <div>
-                <p>📞 0968-881-8083 / 0917-132-1795</p>
-            </div>
+
+        <div class="w-full bg-white shadow-md rounded-xl duration-500 hover:scale-105 hover:shadow-xl">
+            <a href="#">
+                <div class="p-4">
+                    <p class="text-lg font-bold text-black capitalize">Las Piñas</p>
+                    <div class="my-3">
+                        <p class="text-lg font-semibold text-black">🔍 B9 G3 Daisy St, GM Homes, Almanza Uno, Las Piñas City</p>
+                    </div>
+                    <p>📞 0968-881-8083 / 0917-132-1795</p>
+                </div>
+            </a>
         </div>
-    </a>
-</div>
-<div class="w-72 h-72 bg-white shadow-md rounded-xl duration-500 hover:scale-105 hover:shadow-xl">
-    <a href="#">
-        <div class="px-4 py-3">
-            <span class="text-gray-400 mr-3 uppercase text-xs"></span>
-            <p class="text-lg font-bold text-black truncate block capitalize">VALENZUELA</p>
-            <div class="flex items-center">
-                <p class="text-lg font-semibold text-black cursor-auto my-3">🔍 17 MAGDULA BLDG, MC ARTHUR HIWAY, MARULAS, VALENZUELA</p>
-            </div>
-            <div>
-                <p>📞0968-888-2008 / 0995-835-4217 / 0960-893-8114 / 0960-893-9234</p>
-            </div>
+
+        <div class="w-full bg-white shadow-md rounded-xl duration-500 hover:scale-105 hover:shadow-xl">
+            <a href="#">
+                <div class="p-4">
+                    <p class="text-lg font-bold text-black capitalize">VALENZUELA</p>
+                    <div class="my-3">
+                        <p class="text-lg font-semibold text-black">🔍 17 MAGDULA BLDG, MC ARTHUR HIWAY, MARULAS, VALENZUELA</p>
+                    </div>
+                    <p>📞0968-888-2008 / 0995-835-4217 / 0960-893-8114 / 0960-893-9234</p>
+                </div>
+            </a>
         </div>
-    </a>
-</div>
-<div class="w-72 h-72 bg-white shadow-md rounded-xl duration-500 hover:scale-105 hover:shadow-xl">
-    <a href="#">
-        <div class="px-4 py-3">
-            <span class="text-gray-400 mr-3 uppercase text-xs"></span>
-            <p class="text-lg font-bold text-black truncate block capitalize">KAMIAS, QC</p>
-            <div class="flex items-center">
-                <p class="text-lg font-semibold text-black cursor-auto my-3">🔍 9C KAMIAS RD, QUEZON CITY</p>
-            </div>
-            <div>
-                <p>📞 0962-117-8157 / 0917685-6868</p>
-            </div>
+       
+        <div class="w-full bg-white shadow-md rounded-xl duration-500 hover:scale-105 hover:shadow-xl">
+            <a href="#">
+                <div class="p-4">
+                    <p class="text-lg font-bold text-black capitalize">MANDALUYONG</p>
+                    <div class="my-3">
+                        <p class="text-lg font-semibold text-black">🔍 508C, BONI AVE, BRGY PLAINVIEW, MANDALUYONG CITY</p>
+                    </div>
+                    <p>📞 0931-203-7493 / 0917-165-6611</p>
+                </div>
+            </a>
         </div>
-    </a>
-</div>
-<div class="w-72 h-72 bg-white shadow-md rounded-xl duration-500 hover:scale-105 hover:shadow-xl">
-    <a href="#">
-        <div class="px-4 py-3">
-            <span class="text-gray-400 mr-3 uppercase text-xs"></span>
-            <p class="text-lg font-bold text-black truncate block capitalize">TUNASAN / SAN PEDRO</p>
-            <div class="flex items-center">
-                <p class="text-lg font-semibold text-black cursor-auto my-3">🔍 9089 NATIONAL HIWAY, TUNASAN, MUNTINLUPA</p>
-            </div>
-            <div>
-                <p>📞 0925-611-6868 / 0917-183-7979</p>
-            </div>
+
+        <div class="w-full bg-white shadow-md rounded-xl duration-500 hover:scale-105 hover:shadow-xl">
+            <a href="#">
+                <div class="p-4">
+                    <p class="text-lg font-bold text-black capitalize">TUNASAN / SAN PEDRO</p>
+                    <div class="my-3">
+                        <p class="text-lg font-semibold text-black">🔍 9089 NATIONAL HIWAY, TUNASAN, MUNTINLUPA
+                        </p>
+                    </div>
+                    <p>📞 0925-611-6868 / 0917-183-7979</p>
+                </div>
+            </a>
         </div>
-    </a>
-</div>
-<div class="w-72 h-72 bg-white shadow-md rounded-xl duration-500 hover:scale-105 hover:shadow-xl">
-    <a href="#">
-        <div class="px-4 py-3">
-            <span class="text-gray-400 mr-3 uppercase text-xs"></span>
-            <p class="text-lg font-bold text-black truncate block capitalize">STA ROSA</p>
-            <div class="flex items-center">
-                <p class="text-lg font-semibold text-black cursor-auto my-3">🔍 SHOP 011 FIESTA MARKET, AYALA MALLS, SOLENAD 3, NUVALI, STA ROSA</p>
-            </div>
-            <div>
-                <p>📞 0966-588-8977 / 0917-771-7233</p>
-            </div>
+
+        <div class="w-full bg-white shadow-md rounded-xl duration-500 hover:scale-105 hover:shadow-xl">
+            <a href="#">
+                <div class="p-4">
+                    <p class="text-lg font-bold text-black capitalize">STA ROSA</p>
+                    <div class="my-3">
+                        <p class="text-lg font-semibold text-black">🔍 SHOP 011 FIESTA MARKET, AYALA MALLS, SOLENAD 3, NUVALI, STA ROSA</p>
+                    </div>
+                    <p>📞 0966-588-8977 / 0917-771-7233</p>
+                </div>
+            </a>
         </div>
-    </a>
-</div>
-<div class="w-72 h-72 bg-white shadow-md rounded-xl duration-500 hover:scale-105 hover:shadow-xl">
-    <a href="#">
-        <div class="px-4 py-3">
-            <span class="text-gray-400 mr-3 uppercase text-xs"></span>
-            <p class="text-lg font-bold text-black truncate block capitalize">CALAMBA</p>
-            <div class="flex items-center">
-                <p class="text-lg font-semibold text-black cursor-auto my-3">🔍 0110 FR UNIT E, CROSSING CALAMBA BRIDGE, CALAMBA, LAGUNA</p>
-            </div>
-            <div>
-                <p>📞 (049) 545-4884 / (049) 576-9087 / 0917-178-7878 / 0925-333-6868</p>
-            </div>
+
+        <div class="w-full bg-white shadow-md rounded-xl duration-500 hover:scale-105 hover:shadow-xl">
+            <a href="#">
+                <div class="p-4">
+                    <p class="text-lg font-bold text-black capitalize">CALAMBA</p>
+                    <div class="my-3">
+                        <p class="text-lg font-semibold text-black">🔍 0110 FR UNIT E, CROSSING CALAMBA BRIDGE, CALAMBA, LAGUNA</p>
+                    </div>
+                    <p>📞 (049) 545-4884 / (049) 576-9087 / 0917-178-7878 / 0925-333-6868</p>
+                </div>
+            </a>
         </div>
-    </a>
-</div>
-<div class="w-72 h-72 bg-white shadow-md rounded-xl duration-500 hover:scale-105 hover:shadow-xl">
-    <a href="#">
-        <div class="px-4 py-3">
-            <span class="text-gray-400 mr-3 uppercase text-xs"></span>
-            <p class="text-lg font-bold text-black truncate block capitalize">IMUS</p>
-            <div class="flex items-center">
-                <p class="text-lg font-semibold text-black cursor-auto my-3">🔍 9063 DOOR5 AGUINALDO HIWAY, PALICO IV, IMUS, CAVITE</p>
-            </div>
-            <div>
-                <p>📞0962-128-3537 / 0917-538-7979</p>
-            </div>
+
+        <div class="w-full bg-white shadow-md rounded-xl duration-500 hover:scale-105 hover:shadow-xl">
+            <a href="#">
+                <div class="p-4">
+                    <p class="text-lg font-bold text-black capitalize">IMUS</p>
+                    <div class="my-3">
+                        <p class="text-lg font-semibold text-black">🔍 9063 DOOR5 AGUINALDO HIWAY, PALICO IV, IMUS, CAVITE</p>
+                    </div>
+                    <p>📞0962-128-3537 / 0917-538-7979</p>
+                </div>
+            </a>
         </div>
-    </a>
-</div>
-<div class="w-72 h-72 bg-white shadow-md rounded-xl duration-500 hover:scale-105 hover:shadow-xl">
-    <a href="#">
-        <div class="px-4 py-3">
-            <span class="text-gray-400 mr-3 uppercase text-xs"></span>
-            <p class="text-lg font-bold text-black truncate block capitalize">DASMARIÑAS</p>
-            <div class="flex items-center">
-                <p class="text-lg font-semibold text-black cursor-auto my-3">🔍 UNIT 1, GARNET BLDG, AGUINALDO HIWAY, SAMPALOC 1, DASMARIÑAS</p>
-            </div>
-            <div>
-                <p>📞 (046) 440-5152 / 0968-881-8082 /  0995-835-4218 / 0960-893-8114 / 0960-893-9234</p>
-            </div>
+
+        <div class="w-full bg-white shadow-md rounded-xl duration-500 hover:scale-105 hover:shadow-xl">
+            <a href="#">
+                <div class="p-4">
+                    <p class="text-lg font-bold text-black capitalize">DASMARIÑAS</p>
+                    <div class="my-3">
+                        <p class="text-lg font-semibold text-black">🔍 UNIT 1, GARNET BLDG, AGUINALDO HIWAY, SAMPALOC 1, DASMARIÑAS</p>
+                    </div>
+                    <p>📞 (046) 440-5152 / 0968-881-8082 /  0995-835-4218 / 0960-893-8114 / 0960-893-9234</p>
+                </div>
+            </a>
         </div>
-    </a>
-</div>
-<div class="w-72 h-72 bg-white shadow-md rounded-xl duration-500 hover:scale-105 hover:shadow-xl">
-    <a href="#">
-        <div class="px-4 py-3">
-            <span class="text-gray-400 mr-3 uppercase text-xs"></span>
-            <p class="text-lg font-bold text-black truncate block capitalize">TAGAYTAY</p>
-            <div class="flex items-center">
-                <p class="text-lg font-semibold text-black cursor-auto my-3">🔍 UNIT 310, CITY LAND TAGAYTAY, BRGY SAN JOSE, TAGAYTAY CITY</p>
-            </div>
-            <div>
-                <p>📞 0961-637-1632 / 0917-629-1919</p>
-            </div>
+
+        <div class="w-full bg-white shadow-md rounded-xl duration-500 hover:scale-105 hover:shadow-xl">
+            <a href="#">
+                <div class="p-4">
+                    <p class="text-lg font-bold text-black capitalize">TAGAYTAY</p>
+                    <div class="my-3">
+                        <p class="text-lg font-semibold text-black">🔍 UNIT 310, CITY LAND TAGAYTAY, BRGY SAN JOSE, TAGAYTAY CITY</p>
+                    </div>
+                    <p>📞 0961-637-1632 / 0917-629-1919</p>
+                </div>
+            </a>
         </div>
-    </a>
-</div>
-<div class="w-72 h-72 bg-white shadow-md rounded-xl duration-500 hover:scale-105 hover:shadow-xl">
-    <a href="#">
-        <div class="px-4 py-3">
-            <span class="text-gray-400 mr-3 uppercase text-xs"></span>
-            <p class="text-lg font-bold text-black truncate block capitalize">ANGELES</p>
-            <div class="flex items-center">
-                <p class="text-lg font-semibold text-black cursor-auto my-3">🔍 7 MARIMAR COMMERCIAL BLDG, JAKE GONZALES BLVD, C.M. RECTO, ANGELES</p>
-            </div>
-            <div>
-                <p>📞 (045) 436-0415 / 0917-139-6868 / 0925-811-6868</p>
-            </div>
+
+        <div class="w-full bg-white shadow-md rounded-xl duration-500 hover:scale-105 hover:shadow-xl">
+            <a href="#">
+                <div class="p-4">
+                    <p class="text-lg font-bold text-black capitalize">ANGELES</p>
+                    <div class="my-3">
+                        <p class="text-lg font-semibold text-black">🔍 7 MARIMAR COMMERCIAL BLDG, JAKE GONZALES BLVD, C.M. RECTO, ANGELES</p>
+                    </div>
+                    <p>📞 (045) 436-0415 / 0917-139-6868 / 0925-811-6868</p>
+                </div>
+            </a>
         </div>
-    </a>
-</div>
-</section>
- 
-    <!--   🛑 Product card 1 - Ends Here  -->
 
+        <!-- Add remaining branch cards here... -->
+    </section>
 
+    <!-- Footer -->
+    <div class="text-center py-10">
+        <!-- Footer content can go here -->
+    </div>
 
-
-
-
-
-
-
-   
-<!-- 🛑 Grid Section - Ends Here -->
-
-
-<!-- credit -->
-<div class="text-center py-10 px-10">
-</div>
-
-
-<!-- Support Me 🙏🥰 -->
-<!-- <script src="https://storage.ko-fi.com/cdn/scripts/overlay-widget.js"></script> -->
-
-    
-    
-    <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script> -->
 </body>
-<script>
-    kofiWidgetOverlay.draw('mohamedghulam', {
-            'type': 'floating-chat',
-            'floating-chat.donateButton.text': 'Support me',
-            'floating-chat.donateButton.background-color': '#323842',
-            'floating-chat.donateButton.text-color': '#fff'
-        });
-</script>
-</html>
 
+</html>
