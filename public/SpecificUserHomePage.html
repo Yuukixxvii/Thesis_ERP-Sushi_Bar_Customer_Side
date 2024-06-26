@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet">
     <link href="../css/output.css" rel="stylesheet">
+    <link href="specificUserHomePage.css" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.4.2/cdn.min.js" defer></script>
     <script src="../node_modules/flowbite/dist/flowbite.min.js"></script>
     <script src="../node_modules/kutty/dist/kutty.min.js"></script>
@@ -202,139 +203,6 @@
     // Add event listeners, etc.
 });
 </script>
-
-
-
-
-  <style>
-    .left-rotate-12:hover {
-    transform: rotate(-90deg);
-}
-@keyframes underline-animation {
-      0% { width: 0%; }
-      50% { width: 170%; }
-      100% { width: 0%; }
-    }
-
- 
-    .underline-animation::after {
-      content: '';
-      position: absolute;
-      bottom: -4px; 
-      left: 50%;
-      transform: translateX(-50%);
-      width: 0%;
-      height: 4px; 
-      background-color: rgb(204, 153, 0); 
-      animation: underline-animation 2s infinite; 
-    }
-    .product-card {
-      width: 12rem; 
-      height: 20rem;
-      position: relative;
-      overflow: hidden;
-      border-radius: 0.5rem;
-      box-shadow: 0 6px 10px rgba(162, 170, 6, 0.7);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-    .product-image {
-      width: 80%;
-      height: 10rem; 
-      object-fit: cover;
-      border-radius: 50%; 
-    }
-    .product-overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(43, 43, 42, 0.7);
-      transform: translateY(100%);
-      transition: transform 0.3s ease;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      opacity: 0;
-    }
-    .product-card:hover .product-overlay {
-      transform: translateY(0);
-      opacity: 1;
-    }
-    .overlay-content {
-      color: white;
-    }
-    .add-to-cart-button {
-      background-color: rgba(239, 203, 0);
-      color: black; 
-      padding: 0.5rem 1rem;
-      border: none; 
-      cursor: pointer;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-      margin-top: 1rem;
-      position: relative;
-    }
-    .add-to-cart-button::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: -4px; 
-      width: 100%;
-      height: 4px;
-      background-color: #b8860b; 
-      transform: scaleX(0); 
-      transform-origin: center; 
-      transition: transform 0.3s ease; 
-    }
-    .add-to-cart-button:hover::before {
-      transform: scaleX(1); 
-    }
-    .product-card:hover .add-to-cart-button {
-      opacity: 1;
-    }
-    .custom-button {
-            position: relative;
-            display: inline-block;
-            padding: 0.75rem 1.5rem;
-            color: black;
-            background-color: 4; 
-            border: 3px solid #FBBF24;
-            border-radius: 2rem; 
-            overflow: hidden;
-            z-index: 1;
-            cursor: pointer;
-            transition: color 0.4s ease;
-        }
-
-        .custom-button::before {
-            content: "";
-            position: absolute;
-            top: 0%;
-            left: 0%;
-            width: 0%;
-            height: 0%;
-            background-color: #D97706; 
-            transition: width 0.9s;
-            border-radius: 100%;
-            z-index: -1;
-            transform: translate(-50%, -50%);
-        }
-
-        .custom-button:hover::before {
-            width: 100%;
-            height: 100%;
-            top: 50%;
-            left: 50%;
-            border-radius: 0;
-        }
-
-        .custom-button:hover {
-            color: white;
-        }
-  </style>
 </head>
 
 <header class="sticky top-0 z-50">

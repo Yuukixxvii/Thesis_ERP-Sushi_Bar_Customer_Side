@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet">
     <link href="../css/output.css" rel="stylesheet">
+    <link href="orderTracking.css" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.4.2/cdn.min.js" defer></script>
     <script src="../node_modules/flowbite/dist/flowbite.min.js"></script>
     <script src="../node_modules/kutty/dist/kutty.min.js"></script>
@@ -16,24 +17,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.4.1/glide.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.4.1/css/glide.core.min.css">
     <script src="../tailwind.config.js"></script>
-    <style>
-    
-            .custom-button:hover {
-                color: white;
-            }
-            .neon-text {
-            color: #ffcc00;
-            text-shadow: 0 0 5px #ffcc00, 0 0 10px #ffcc00, 0 0 20px #ffcc00, 0 0 40px #ffcc00, 0 0 80px #ffcc00;
-        }
-        .neon-button {
-            background: linear-gradient(90deg, #ffcc00, #ff6600);
-            box-shadow: 0 0 5px #ffcc00, 0 0 20px #ffcc00, 0 0 40px #ffcc00, 0 0 80px #ffcc00;
-        }
-        .neon-button:hover {
-            background: linear-gradient(90deg, #ffcc00, #ff6600);
-            box-shadow: 0 0 10px #ffcc00, 0 0 30px #ffcc00, 0 0 60px #ffcc00, 0 0 120px #ffcc00;
-        }
-    </style>
     <script>
         function trackOrder() {
             const orderNumber = document.getElementById('reference-number').value;

@@ -1,25 +1,21 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>McDonald's Locator</title>
+    <title>Gryn Wasabi Sushi Bar</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet">
     <link href="../css/output.css" rel="stylesheet">
+    <link href="checkout.css" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.4.2/cdn.min.js" defer></script>
     <script src="../node_modules/flowbite/dist/flowbite.min.js"></script>
     <script src="../node_modules/kutty/dist/kutty.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/datepicker.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.0.2/glide.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.4.1/glide.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.4.1/css/glide.core.min.css">
-    <style>
-        #map {
-            height: 350px;
-            margin-top: 20px;
-        }
-    </style>
 </head>
 <header class="sticky top-0 z-50">
   <nav class="bg-gray-200 border-gray-200 dark:border-gray-600 dark:bg-gray-900">
@@ -106,19 +102,19 @@
                           <h2 class="text-xl font-semibold text-gray-900 dark:text-white">Delivery Details</h2>
                           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                               <div>
-                                  <label for="firstName" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white"> First Name </label>
+                                  <label for="firstName" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white"> First Name *</label>
                                   <input type="text" id="firstName" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500" placeholder="Bonnie Green" required />
                               </div>
                               <div>
-                                  <label for="lastName" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white"> Last Name </label>
+                                  <label for="lastName" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white"> Last Name *</label>
                                   <input type="text" id="lastName" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500" placeholder="Bonnie Green" required />
                               </div>
                               <div>
-                                  <label for="email" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white">Email* </label>
+                                  <label for="email" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white">Email *</label>
                                   <input type="email" id="email" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500" placeholder="name@flowbite.com" required />
                               </div>
                               <div>
-                                  <label for="phoneNumber" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white"> Phone Number* </label>
+                                  <label for="phoneNumber" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white"> Phone Number *</label>
                                   <div class="flex items-center">
                                       <div class="relative w-full">
                                           <input type="text" id="phoneNumber" class="z-20 block w-full rounded-e-lg border border-s-0 border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:border-s-gray-700 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" placeholder="123-456-7890" required />
@@ -126,23 +122,23 @@
                                   </div>
                               </div>
                                <div>
-                                  <label for="address" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white"> Address </label>
+                                  <label for="address" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white"> Address *</label>
                                   <div class="flex items-center">
                                       <input type="text" id="address" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500" placeholder="Trece Martires City, Cavite" required />
                                       <button id="pinLocationBtn" class="ml-2 px-4 py-2 bg-blue-500 text-white rounded-md focus:outline-none">Pin Location</button>
                                   </div>
                               </div>
                               <!-- Checkbox for other address -->
-                              <div class="flex items-center">
-                                  <input type="checkbox" id="useOtherAddress" class="mr-2" />
-                                  <label for="useOtherAddress" class="text-sm font-medium text-gray-900 dark:text-white"> Use Other Address </label>
-                              </div>
+                              
                               </div>
                               <div class="border-t-2 border-black mt-4 sm:mt-4 lg:flex lg:items-start lg:gap-12 xl:gap-16">
                                   <div class="min-w-0 flex-1 space-y-8">
                                       <div class="space-y-4">
-                                          <br>
-                                          <div id="otherAddressFields" class="hidden grid grid-cols-1 gap-4 sm:grid-cols-2">
+                                        <div class="flex items-center mt-4">
+                                            <input type="checkbox" id="useOtherAddress" class="mr-2" />
+                                            <label for="useOtherAddress" class="text-sm font-medium text-gray-900 dark:text-white"> Use Other Address </label>
+                                        </div>
+                                          <div id="otherAddressFields" class="hidden grid grid-cols-1 gap-4 sm:grid-cols-2 mt-4">
                                               <!-- Additional address fields here -->
                                               <div>
                                                   <label for="streetAddress" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white"> Street Address *</label>
@@ -166,52 +162,118 @@
                               </div>
                           </div>
                       </div>
-                  <div class="mt-6 w-full space-y-6 sm:mt-8 lg:mt-0 lg:max-w-xs xl:max-w-md">
-                      <div class="flow-root">
-                          <br>
-                          <br>
-                          <div>
-                              <label for="branch" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white"> Pickup/Deliver Branch Name </label>
-                              <select id="branch" name="branch" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500">
-                                  <option value="metro manila">Las Piñas Branch</option>
-                                  <option value="cavite">Dasmariñas, Cavite Branch</option>
-                                  <option value="other provinces">Imus, Cavite Branch</option>
-                                  <option value="other provinces">Tagaytay, Cavite Branch</option>
-                                  <option value="other provinces">Calamba, Laguna Branch</option>
-                                  <option value="other provinces">Santa Rosa, Laguna Branch</option>
-                                  <option value="other provinces">Muntinlupa / San Pedro Laguna Branch</option>
-                                  <option value="other provinces">Angeles, Pampanga Branch</option>
-                                  <option value="other provinces">Mandaluyong Branch</option>
-                                  <option value="other provinces">Pasig Branch</option>
-                                  <option value="other provinces">Pasay Branch</option>
-                                  <option value="other provinces">Valenzuela Branch</option>
-                                  <option value="other provinces">Quezon City Branch</option>
-                              </select>
-                          </div>
-                          <br>
-                          <div class="-my-3 divide-y divide-gray-200 dark:divide-gray-800">
-                              <dl class="flex items-center justify-between gap-4 py-3">
-                                  <dt class="text-base font-normal text-gray-900 dark:text-gray-400">Subtotal</dt>
-                                  <dd class="text-base font-medium text-gray-900 dark:text-white" id="subtotal">₱</dd>
-                              </dl>
-                              <dl class="flex items-center justify-between gap-4 py-3">
-                                  <dt class="text-base font-normal text-gray-900 dark:text-gray-400">Delivery Fee</dt>
-                                  <dd class="text-base font-medium text-gray-900 dark:text-white" id="delivery-fee">₱</dd>
-                              </dl>
-                              <dl class="flex items-center justify-between gap-4 py-3">
-                                  <dt class="text-base font-bold text-gray-900 dark:text-white">Total</dt>
-                                  <dd class="text-base font-bold text-gray-900 dark:text-white" id="total">₱</dd>
-                              </dl>
-                          </div>
+                      <div>
+                        <div class="mt-6 w-full space-y-6 sm:mt-8 lg:mt-0 lg:max-w-xs xl:max-w-md">
+                            <div class="flow-root">
+                                <br>
+                                <br>
+                                <div>
+                                    <label for="branch" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white">Select Pickup/Delivery Branch Name</label>
+                                    <select id="branch" name="branch" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500">
+                                        <option value="metro manila">Las Piñas Branch</option>
+                                        <option value="cavite">Dasmariñas, Cavite Branch</option>
+                                        <option value="cavite">Imus, Cavite Branch</option>
+                                        <option value="cavite">Tagaytay, Cavite Branch</option>
+                                        <option value="laguna">Calamba, Laguna Branch</option>
+                                        <option value="laguna">Santa Rosa, Laguna Branch</option>
+                                        <option value="laguna">Muntinlupa / San Pedro Laguna Branch</option>
+                                        <option value="pampanga">Angeles, Pampanga Branch</option>
+                                        <option value="metro manila">Mandaluyong Branch</option>
+                                        <option value="metro manila">Pasig Branch</option>
+                                        <option value="metro manila">Pasay Branch</option>
+                                        <option value="metro manila">Valenzuela Branch</option>
+                                        <option value="metro manila">Quezon City Branch</option>
+                                    </select>
+                                </div>
+                                <br>
+                                <div>
+                                    <div class="form-control">
+                                        <label class="cursor-pointer label">
+                                            <span class="label-text mr-1 font-extrabold font-serif">Pickup</span>
+                                            <input type="checkbox" id="pickupCheckbox" class="checkbox checkbox-accent mr-8" />
+                                            <span class="label-text mr-1 font-extrabold font-serif">Delivery</span>
+                                            <input type="checkbox" id="deliveryCheckbox" class="checkbox checkbox-accent" />
+                                        </label>
+                                    </div>
+                                </div>
+                                <div id="pickupFields" class="hidden">
+                                    <br>
+                                    <label for="pickupDate" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white">Select Pickup Date:</label>
+                                    <div class="relative max-w-sm">
+                                        <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+                                            <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+                                                <path d="M20 4a2 2 0 0 0-2-2h-2V1a1 1 0 0 0-2 0v1h-3V1a1 1 0 0 0-2 0v1H6V1a1 1 0 0 0-2 0v1H2a2 2 0 0 0-2 2v2h20V4ZM0 18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8H0v10Zm5-8h10a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2Z" />
+                                            </svg>
+                                        </div>
+                                        <input datepicker datepicker-buttons datepicker-autoselect-today type="text" id="pickupDate" class="text-center bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full ps-10 p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Select Pickup Date">
+                                    </div>
+                                    <br>
+                                    <form>
+                                        <label for="pickupTime" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Select Pickup Time:</label>
+                                        <div class="relative max-w-sm">
+                                            <input type="time" id="pickupTime" class="bg-gray-50 border leading-none border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" min="09:00" max="18:00" value="00:00" required />
+                                        </div>
+                                    </form>
+                                </div>
+                                <div id="deliveryFields" class="hidden">
+                                    <br>
+                                    <label for="deliveryDate" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white">Select Delivery Date:</label>
+                                    <div class="relative max-w-sm">
+                                        <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+                                            <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+                                                <path d="M20 4a2 2 0 0 0-2-2h-2V1a1 1 0 0 0-2 0v1h-3V1a1 1 0 0 0-2 0v1H6V1a1 1 0 0 0-2 0v1H2a2 2 0 0 0-2 2v2h20V4ZM0 18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8H0v10Zm5-8h10a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2Z" />
+                                            </svg>
+                                        </div>
+                                        <input datepicker datepicker-buttons datepicker-autoselect-today type="text" id="deliveryDate" class="text-center bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full ps-10 p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Select Delivery Date">
+                                    </div>
+                                    <br>
+                                    <form>
+                                        <label for="deliveryTime" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Select Delivery Time:</label>
+                                        <div class="relative max-w-sm">
+                                            <input type="time" id="deliveryTime" class="bg-gray-50 border leading-none border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" min="09:00" max="18:00" value="00:00" required />
+                                        </div>
+                                    </form>
+                                </div>
+                                <br>
+                                <div class="space-y-4 rounded-lg border border-gray-400 bg-transparent sp-4 shadow-sm dark:border-gray-700 dark:bg-gray-800 sm:p-6">
+                                    <form class="space-y-4" id="voucher-form" onsubmit="applyVoucherCode(event)">
+                                        <div>
+                                            <label for="voucher" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white"> Do you have a voucher or gift card? </label>
+                                            <input type="text" id="voucher" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500" placeholder="Enter voucher code" required />
+                                        </div>
+                                        <button type="submit" class="flex w-full items-center justify-center rounded-lg bg-gray-200 px-5 py-2.5 text-sm font-extrabold font-serif border-2 border-b-4 border-yellow-500 text-black hover:bg-yellow-700 hover:text-white focus:outline-none focus:ring-4 focus:ring-yellow-400 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">Apply Code</button>
+                                    </form>
+                                </div>
+                                <br>
+                                <div class="-my-3 divide-y divide-gray-200 dark:divide-gray-800">
+                                    <dl class="flex items-center justify-between gap-4 py-3">
+                                        <dt class="text-base font-normal text-gray-900 dark:text-gray-400">Subtotal</dt>
+                                        <dd class="text-base font-medium text-gray-900 dark:text-white" id="subtotal">₱</dd>
+                                    </dl>
+                                    <dl class="flex items-center justify-between gap-4 py-3 hidden" id="deliveryFeeRow">
+                                        <dt class="text-base font-normal text-gray-900 dark:text-gray-400">Delivery Fee</dt>
+                                        <dd class="text-base font-medium text-gray-900 dark:text-white" id="delivery-fee">₱</dd>
+                                    </dl>
+                                    <dl class="flex items-center justify-between gap-4 py-3 hidden" id="voucherFeeRow">
+                                        <dt class="text-base font-normal text-gray-900 dark:text-gray-400">Voucher</dt>
+                                        <dd class="text-base font-medium text-gray-900 dark:text-white" id="voucher-code">₱</dd>
+                                    </dl>
+                                    <dl class="flex items-center justify-between gap-4 py-3">
+                                        <dt class="text-base font-bold text-gray-900 dark:text-white">Total</dt>
+                                        <dd class="text-base font-bold text-gray-900 dark:text-white" id="total">₱</dd>
+                                    </dl>
+                                </div>
+                            </div>
+                            <div class="space-y-3">
+                                <a href="#" class="flex w-full items-center justify-center rounded-lg bg-gray-300 px-5 py-2.5 text-sm font-extrabold font-serif border-2 border-b-4 border-yellow-500 text-black hover:bg-yellow-700 hover:text-white focus:outline-none focus:ring-4 focus:ring-yellow-400 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">Payment</a>
+                            </div>
+                        </div>
+                        
                       </div>
-                      <div class="space-y-3">
-                          <a href="#" class="flex w-full items-center justify-center rounded-lg bg-gray-300 px-5 py-2.5 text-sm font-extrabold font-serif border-2 border-b-4 border-yellow-500 text-black hover:bg-yellow-700 hover:text-white focus:outline-none focus:ring-4 focus:ring-yellow-400 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">Payment</a>
-                      </div>
-                  </div>
-              </div>
-          </form>
-          <br>
-      </section>
+                    </div>
+                </form>
+            <br>
+            </section>
     <div id="footer" class="hidden fixed bottom-0 z-50 w-full bg-gray-300 border-t border-gray-200 dark:bg-gray-700 dark:border-gray-600">
       <div class="mx-auto max-w-lg h-16">
           <div class="grid h-full grid-cols-3 font-medium">
@@ -489,54 +551,141 @@
           });
       
           document.addEventListener("DOMContentLoaded", function() {
-              const storedTotal = localStorage.getItem('cartTotal');
-              let deliveryFee = localStorage.getItem('deliveryFee');
-      
-              if (!deliveryFee) {
-                  deliveryFee = 0;
-              }
-      
-              function calculateDeliveryFee() {
-                  let addressInput = document.getElementById('address').value.toLowerCase();
-      
-                  const deliveryFeeRules = {
-                      'metro manila': 100,
-                      'cavite': 150,
-                      'other provinces': 200
-                  };
-      
-                  deliveryFee = 100;
-      
-                  Object.keys(deliveryFeeRules).forEach(rule => {
-                      if (addressInput.includes(rule)) {
-                          deliveryFee = deliveryFeeRules[rule];
-                      }
-                  });
-      
-                  localStorage.setItem('deliveryFee', deliveryFee);
-      
-                  document.getElementById('delivery-fee').textContent = `₱${deliveryFee}`;
-      
-                  return deliveryFee;
-              }
-      
-              document.getElementById('address').addEventListener('input', function() {
-                  calculateDeliveryFee();
-                  updateTotal();
-              });
-      
-              function updateTotal() {
-                  let subtotal = parseFloat(storedTotal);
-                  let total = subtotal + parseFloat(deliveryFee);
-                  document.getElementById('subtotal').textContent = `₱${subtotal.toFixed(2)}`;
-                  document.getElementById('delivery-fee').textContent = `₱${deliveryFee}`;
-                  document.getElementById('total').textContent = `₱${total.toFixed(2)}`;
-              }
-      
-              calculateDeliveryFee();
-              updateTotal();
-          });
-      
+    const storedTotal = parseFloat(localStorage.getItem('cartTotal')) || 0;
+    let deliveryFee = parseFloat(localStorage.getItem('deliveryFee')) || 0;
+    let voucherDiscount = 0; // Initialize voucher discount
+    let isPercentageDiscount = false; // Flag to determine if the discount is percentage-based
+    let voucherApplied = false; // Flag to check if a voucher has been applied
+
+    const pickupCheckbox = document.getElementById('pickupCheckbox');
+    const deliveryCheckbox = document.getElementById('deliveryCheckbox');
+    const pickupFields = document.getElementById('pickupFields');
+    const deliveryFields = document.getElementById('deliveryFields');
+    const deliveryFeeRow = document.getElementById('deliveryFeeRow');
+    const voucherFeeRow = document.getElementById('voucherFeeRow'); // Added for voucher display
+
+    function calculateDeliveryFee() {
+        const branch = document.getElementById('branch').value.toLowerCase();
+        const deliveryFeeRules = {
+            'metro manila': 100,
+            'cavite': 50,
+            'pampanga': 200,
+            'laguna': 150
+        };
+
+        deliveryFee = deliveryFeeRules[branch] || 100; // Default to 100 if branch not found
+        localStorage.setItem('deliveryFee', deliveryFee);
+        document.getElementById('delivery-fee').textContent = `₱${deliveryFee}`;
+        return deliveryFee;
+    }
+
+    function updateTotal() {
+        let total = storedTotal + (pickupCheckbox.checked ? 0 : deliveryFee);
+        
+        if (isPercentageDiscount) {
+            voucherDiscount = total * 0.20; // Apply 20% discount
+        }
+        
+        total -= voucherDiscount;
+
+        document.getElementById('subtotal').textContent = `₱${storedTotal.toFixed(2)}`;
+        document.getElementById('total').textContent = `₱${total.toFixed(2)}`;
+
+        // Display voucher row if voucher discount applied
+        if (voucherDiscount > 0) {
+            voucherFeeRow.classList.remove('hidden');
+            document.getElementById('voucher-code').textContent = `-₱${voucherDiscount.toFixed(2)}`;
+        } else {
+            voucherFeeRow.classList.add('hidden');
+        }
+    }
+
+    pickupCheckbox.addEventListener('change', function() {
+        if (pickupCheckbox.checked) {
+            deliveryCheckbox.checked = false;
+            pickupFields.classList.remove('hidden');
+            deliveryFields.classList.add('hidden');
+            deliveryFeeRow.classList.add('hidden');
+            deliveryFee = 0;
+            localStorage.setItem('deliveryFee', deliveryFee);
+            updateTotal();
+        }
+    });
+
+    deliveryCheckbox.addEventListener('change', function() {
+        if (deliveryCheckbox.checked) {
+            pickupCheckbox.checked = false;
+            deliveryFields.classList.remove('hidden');
+            pickupFields.classList.add('hidden');
+            deliveryFeeRow.classList.remove('hidden');
+            calculateDeliveryFee();
+            updateTotal();
+        }
+    });
+
+    document.getElementById('branch').addEventListener('change', function() {
+        if (deliveryCheckbox.checked) {
+            calculateDeliveryFee();
+            updateTotal();
+        }
+    });
+
+    // Initially calculate and update the total
+    calculateDeliveryFee();
+    updateTotal();
+
+    // Voucher code application logic
+    document.getElementById('voucher-form').addEventListener('submit', function(event) {
+        event.preventDefault();
+        let voucherCode = document.getElementById('voucher').value.trim();
+
+        if (voucherApplied) {
+            alert('Only one voucher is allowed per payment.');
+            document.getElementById('voucher').value = ''; // Reset the input field
+            return;
+        }
+
+        // Example voucher logic
+        if (voucherCode === 'SAVE100') {
+            voucherDiscount = 100; // Set voucher discount amount to ₱100
+            isPercentageDiscount = false;
+            voucherApplied = true;
+        } else if (voucherCode === 'SAVE20PERCENT') {
+            voucherDiscount = 0; // Reset voucher discount
+            isPercentageDiscount = true; // Set flag for percentage discount
+            voucherApplied = true;
+        } else {
+            alert('Invalid voucher code. Please try again.');
+            isPercentageDiscount = false;
+            voucherDiscount = 0;
+        }
+
+        updateTotal(); // Update total with voucher discount applied
+        document.getElementById('voucher').value = ''; // Reset the input field
+    });
+
+    // Ensure updateTotal is defined globally
+    function updateTotal() {
+        let total = storedTotal + (pickupCheckbox.checked ? 0 : deliveryFee);
+        
+        if (isPercentageDiscount) {
+            voucherDiscount = total * 0.20; // Apply 20% discount
+        }
+        
+        total -= voucherDiscount;
+
+        document.getElementById('subtotal').textContent = `₱${storedTotal.toFixed(2)}`;
+        document.getElementById('total').textContent = `₱${total.toFixed(2)}`;
+
+        // Display voucher row if voucher discount applied
+        if (voucherDiscount > 0) {
+            voucherFeeRow.classList.remove('hidden');
+            document.getElementById('voucher-code').textContent = `-₱${voucherDiscount.toFixed(2)}`;
+        } else {
+            voucherFeeRow.classList.add('hidden');
+        }
+    }
+});
           function toggleDrawer() {
               var drawer = document.getElementById("mega-menu-full-image");
               drawer.classList.toggle("hidden");

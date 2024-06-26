@@ -1,0 +1,15 @@
+.custom-button:hover {
+    color: white;
+}
+.neon-text {
+color: #ffcc00;
+text-shadow: 0 0 5px #ffcc00, 0 0 10px #ffcc00, 0 0 20px #ffcc00, 0 0 40px #ffcc00, 0 0 80px #ffcc00;
+}
+.neon-button {
+background: linear-gradient(90deg, #ffcc00, #ff6600);
+box-shadow: 0 0 5px #ffcc00, 0 0 20px #ffcc00, 0 0 40px #ffcc00, 0 0 80px #ffcc00;
+}
+.neon-button:hover {
+background: linear-gradient(90deg, #ffcc00, #ff6600);
+box-shadow: 0 0 10px #ffcc00, 0 0 30px #ffcc00, 0 0 60px #ffcc00, 0 0 120px #ffcc00;
+}
