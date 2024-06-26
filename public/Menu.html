@@ -8,194 +8,7 @@
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel/slick/slick.css"/>
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel/slick/slick-theme.css"/>
     <script src="../node_modules/flowbite/dist/flowbite.min.js"></script>
-    <script src="../tailwind.config.js"></script>
-    <script>
 
-function toggleDrawer() {
-            var drawer = document.getElementById("mega-menu-full-image");
-            drawer.classList.toggle("hidden");
-            drawer.classList.toggle("block");
-        }
-
-        function toggleShoppingCart() {
-            var shoppingCart = document.getElementById("shopping-cart");
-            shoppingCart.classList.toggle("hidden");
-            shoppingCart.classList.toggle("block");
-        }
-
-        // Success Notification function
-        function successNotif(message) {
-            const successModal = document.getElementById("successModal");
-            const successMessage = document.getElementById("successMessage");
-
-            successMessage.innerText = message;
-
-            successModal.classList.remove("hidden");
-            successModal.classList.add("flex");
-
-            setTimeout(() => {
-                successModal.classList.remove("flex");
-                successModal.classList.add("hidden");
-            }, 3000); // Hide after 3 seconds
-        }
-
-        // Initialize cart items from localStorage
-        document.addEventListener("DOMContentLoaded", function () {
-            cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
-            renderCartItems();
-            updateCartCount();
-
-            document.querySelectorAll('.add-to-cart-button').forEach(button => {
-                button.addEventListener('click', addToCart);
-            });
-        });
-
-        let cartItems = [];
-
-        function addToCart(event) {
-            const productCard = event.target.closest('li');
-            const productName = productCard.querySelector('.product-name').textContent;
-            const productPrice = productCard.querySelector('.product-price').textContent;
-            const productImage = productCard.querySelector('.product-image').src;
-
-            const item = {
-                name: productName,
-                price: productPrice,
-                image: productImage,
-                quantity: 1
-            };
-
-            const existingItem = cartItems.find(cartItem => cartItem.name === item.name);
-
-            if (existingItem) {
-                existingItem.quantity += 1;
-            } else {
-                cartItems.push(item);
-            }
-
-            renderCartItems();
-            updateCartCount();
-            localStorage.setItem('cartItems', JSON.stringify(cartItems));
-            successNotif('Item added to cart!');  // Call successNotif to show the notification
-        }
-
-        function removeItemFromCart(index) {
-            cartItems.splice(index, 1);
-            renderCartItems();
-            updateCartCount();
-            localStorage.setItem('cartItems', JSON.stringify(cartItems));
-        }
-
-        function updateQuantity(index, delta) {
-            cartItems[index].quantity += delta;
-            if (cartItems[index].quantity < 1) cartItems[index].quantity = 1;
-            renderCartItems();
-            localStorage.setItem('cartItems', JSON.stringify(cartItems));
-        }
-
-        function renderCartItems() {
-            const cartList = document.getElementById('cart-list');
-            cartList.innerHTML = '';
-
-            cartItems.forEach((item, index) => {
-                const totalItemPrice = parseFloat(item.price.replace('₱', '')) * item.quantity;
-                const cartItem = document.createElement('li');
-                cartItem.classList.add('py-6', 'flex');
-                cartItem.innerHTML = `
-                    <div class="h-24 w-24 flex-shrink-0 overflow-hidden rounded-md border border-gray-200">
-                        <img src="${item.image}" alt="Product Image" class="h-full w-full object-cover object-center">
-                    </div>
-                    <div class="ml-4 flex-1 flex flex-col">
-                        <div>
-                            <div class="flex justify-between text-base font-medium text-gray-900">
-                                <h3>${item.name}</h3>
-                                <p class="ml-4">₱${totalItemPrice.toFixed(2)}</p>
-                            </div>
-                        </div>
-                        <div class="flex-1 flex items-end justify-between text-sm">
-                            <div class="flex items-center space-x-2">
-                                <button type="button" class="text-gray-400 hover:text-gray-500" onclick="updateQuantity(${index}, -1)">
-                                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 12H6" />
-                                    </svg>
-                                </button>
-                                <span id="quantity-${index}" class="text-gray-900">${item.quantity}</span>
-                                <button type="button" class="text-gray-400 hover:text-gray-500" onclick="updateQuantity(${index}, 1)">
-                                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v12m6-6H6" />
-                                    </svg>
-                                </button>
-                            </div>
-                            <div class="flex">
-                                <button type="button" class="font-medium text-yellow-600 hover:text-yellow-500" onclick="removeItemFromCart(${index})">Remove</button>
-                            </div>
-                        </div>
-                    </div>
-                `;
-                cartList.appendChild(cartItem);
-            });
-
-            updateSubtotal();
-            updateCartCount();
-        }
-
-        function updateCartCount() {
-            const cartCount = cartItems.reduce((count, item) => count + item.quantity, 0);
-            const cartCountElement = document.getElementById('cartCount');
-            if (cartCount === 0) {
-                cartCountElement.style.display = 'none';
-            } else {
-                cartCountElement.style.display = 'flex';
-                cartCountElement.textContent = cartCount;
-            }
-        }
-
-        function updateSubtotal() {
-            let subtotal = cartItems.reduce((sum, item) => sum + parseFloat(item.price.replace('₱', '')) * item.quantity, 0);
-            document.getElementById('subtotal').textContent = `₱${subtotal.toFixed(2)}`;
-        }
-
-        function successNotif(message) {
-  const divSuccessNotif = document.getElementById("successNotif");
-  const successText = document.getElementById("successText");
-
-  if (divSuccessNotif.classList.contains("hidden")) {
-      divSuccessNotif.classList.remove("hidden");
-
-      // Add initial classes for transition
-      divSuccessNotif.classList.add("transition", "ease-in-out", "delay-150", "duration-1000", "opacity-0", "translate-y-5");
-
-      // Trigger reflow to enable the transition effect
-      void divSuccessNotif.offsetWidth;
-
-      // Add a small delay before making it visible for a smoother transition
-      setTimeout(() => {
-          divSuccessNotif.classList.remove("opacity-0", "translate-y-5");
-          divSuccessNotif.classList.add("opacity-100", "translate-y-0");
-
-          // Hide after 2 seconds
-          setTimeout(() => {
-              divSuccessNotif.classList.remove("opacity-100", "translate-y-0");
-              divSuccessNotif.classList.add("opacity-0", "translate-y-5");
-              setTimeout(() => {
-                  divSuccessNotif.classList.add("hidden");
-                  divSuccessNotif.classList.remove("transition", "ease-in-out", "delay-150", "duration-1000", "opacity-0", "translate-y-5");
-              }, 1000); // Match this duration to the Tailwind duration-1000
-          }, 2000); // 2 seconds before starting the exit transition
-      }, 150); // Delay before starting the entry transition
-  }
-  successText.innerText = message;
-}
-document.addEventListener("DOMContentLoaded", function () {
-            cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
-            renderCartItems();
-            updateCartCount();
-
-            document.querySelectorAll('.add-to-cart-button').forEach(button => {
-                button.addEventListener('click', addToCart);
-            });
-        });
-      </script>
     <style>
         .sidebar {
             background-color: #343a40;
@@ -476,7 +289,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 <p class="text-2xl font-extrabold font-serif text-center mb-1">MENU </p>
                 <a href="#ALL" class="category-link" data-category="ALL">COMPLETE MENU</a>
                 <a href="#PURE CALIFORNIA MAKI" class="category-link" data-category="PURE CALIFORNIA MAKI">PURE CALIFORNIA MAKI</a>
-                <a href="#SUSHI FIESTA" class="category-link" data-category="SUSHI FIESTA">SUSHI FIESTA</a>
+                <a href="#SUSHI FIESTA" class="category-link" data-category="SUSHI FIESTA" id = "sushiFiestaBtn">SUSHI FIESTA</a>
                 <a href="#MAKI FIESTA" class="category-link" data-category="MAKI FIESTA">MAKI FIESTA</a>
                 <a href="#MIX SUSHI" class="category-link" data-category="MIX SUSHI">MIX SUSHI</a>
                 <a href="#PASTA" class="category-link" data-category="PASTA">PASTA</a>
@@ -2280,48 +2093,15 @@ document.addEventListener("DOMContentLoaded", function () {
                 <h2 class="category-title">SUSHI FIESTA</h2>
                 <section>
                   <div class="lg:col-span-12">
-                    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" id = "Sushi Fiesta">
                         <!-- Product cards -->
-                        <li class="group mt-2">
-                            <div class="overflow-hidden border-2 border-yellow-500 shadow-md transition duration-300 transform-gpu hover:shadow-lg hover:scale-105">
-                              <img src="../orderMenu5.png" alt="Product Image" class="product-image w-full h-auto transition-transform duration-500 transform-gpu">
-                              <div class="absolute inset-0 bg-black bg-opacity-50 opacity-0 flex items-center justify-center transition-opacity duration-300 group-hover:opacity-100">
-                                <button class="add-to-cart-button bg-white px-4 py-2 rounded-md text-sm font-medium text-black hover:bg-green-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-600 relative overflow-hidden">
-                                  Add to Cart
-                                </button>
-                              </div>
-                            <div class="relative bg-yellow-500 font-extrabold font-serif pt-3 transition-all duration-300 border border-gray-200">
-                              <h3 class="product-name ml-2 text-sm text-black group-hover:text-black group-hover:underline group-hover:underline-offset-4 cursor-pointer">Sushi Fiesta Chicken</h3>
-                              <p class="mt-6">
-                                <span class="sr-only">Regular Price</span>
-                                <span class="product-price ml-2 tracking-wider text-black">₱1500.00</span>
-                              </p>
-                            </div>
-                            </div>
-                          </li>
-                          <!-- Repeat similar structure for additional product cards, with unique IDs -->
-                          <li class="group mt-2">
-                            <div class="overflow-hidden border-2 border-yellow-500 shadow-md transition duration-300 transform-gpu hover:shadow-lg hover:scale-105">
-                              <img src="../orderMenu5.png" alt="Product Image" class="product-image w-full h-auto transition-transform duration-500 transform-gpu">
-                              <div class="absolute inset-0 bg-black bg-opacity-50 opacity-0 flex items-center justify-center transition-opacity duration-300 group-hover:opacity-100">
-                                <button class="add-to-cart-button bg-white px-4 py-2 rounded-md text-sm font-medium text-black hover:bg-green-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-600 relative overflow-hidden">
-                                  Add to Cart
-                                </button>
-                              </div>
-                            <div class="relative bg-yellow-500 font-extrabold font-serif pt-3 transition-all duration-300 border border-gray-200">
-                              <h3 class="product-name ml-2 text-sm text-black group-hover:text-black group-hover:underline group-hover:underline-offset-4 cursor-pointer">Sushi Fiesta Siomai</h3>
-                              <p class="mt-6">
-                                <span class="sr-only">Regular Price</span>
-                                <span class="product-price ml-2 tracking-wider text-black">₱1500.00</span>
-                              </p>
-                            </div>
-                            </div>
-                          </li>
+                     
                         <!-- Repeat product cards structure as needed -->
                       </ul>
                     </div>
                 </section>
             </div>
+
             <div id="MAKI FIESTA" class="category-section hidden">
                 <h2 class="category-title">MAKI FIESTA</h2>
                 <section>
@@ -3918,113 +3698,123 @@ document.addEventListener("DOMContentLoaded", function () {
             </div>
         </div>
     </div>
+    
+<!-- <script type="module" src="../js/generateMenu/generateMenu.js" defer></script> -->
+
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/slick-carousel/slick/slick.min.js"></script>
+
+
 <script>
-    $(document).ready(function () {
-        
-        $('.slick-slider').slick({
-            slidesToShow: 4,
-            slidesToScroll: 1,
-            prevArrow: '<button type="button" class="slick-prev">&#8249;</button>',
-            nextArrow: '<button type="button" class="slick-next">&#8250;</button>',
-            responsive: [
-                {
-                    breakpoint: 1024,
-                    settings: {
-                        slidesToShow: 2,
-                    }
-                },
-                {
-                    breakpoint: 768,
-                    settings: {
-                        slidesToShow: 1,
-                    }
-                }
-            ]
-        });
 
-        document.querySelectorAll('.category-link').forEach(link => {
-            link.addEventListener('click', function(e) {
-                e.preventDefault();
-                document.querySelectorAll('.category-section').forEach(section => {
-                    section.classList.add('hidden');
-                });
-                const targetCategory = this.dataset.category;
-                document.getElementById(targetCategory).classList.remove('hidden');
-                $('.slick-slider').slick('setPosition');
-            });
-        });
+  $(document).ready(function () {
+          
+          $('.slick-slider').slick({
+              slidesToShow: 4,
+              slidesToScroll: 1,
+              prevArrow: '<button type="button" class="slick-prev">&#8249;</button>',
+              nextArrow: '<button type="button" class="slick-next">&#8250;</button>',
+              responsive: [
+                  {
+                      breakpoint: 1024,
+                      settings: {
+                          slidesToShow: 2,
+                      }
+                  },
+                  {
+                      breakpoint: 768,
+                      settings: {
+                          slidesToShow: 1,
+                      }
+                  }
+              ]
+          });
+  
+          document.querySelectorAll('.category-link').forEach(link => {
+              link.addEventListener('click', function(e) {
+                  e.preventDefault();
+                  document.querySelectorAll('.category-section').forEach(section => {
+                      section.classList.add('hidden');
+                  });
+                  const targetCategory = this.dataset.category;
+                  document.getElementById(targetCategory).classList.remove('hidden');
+                  $('.slick-slider').slick('setPosition');
+              });
+          });
+  
+       
+          $('.toggle-button').click(function () {
+              $('.sidebar').toggleClass('show');
+              $('.close-button').toggleClass('show');
+              $('.toggle-button').toggle();
+          });
+  
+  
+          $('.close-button').click(function () {
+              $('.sidebar').removeClass('show');
+              $('.close-button').removeClass('show');
+              $('.toggle-button').toggle(); 
+          });
+      });
+  
+       // Get elements
+       const openDialogButton = document.querySelector('[data-dialog-target="dialog-sm"]');
+          const dialogBackdrop = document.querySelector('[data-dialog-backdrop="dialog-sm"]');
+          const closeDialogButtons = document.querySelectorAll('[data-dialog-close="true"]');
+  
+          // Open dialog function
+          openDialogButton.addEventListener('click', () => {
+              dialogBackdrop.classList.remove('hidden');
+              setTimeout(() => {
+                  dialogBackdrop.classList.remove('opacity-0', 'pointer-events-none');
+              }, 10); // Allows for transition effect
+          });
+  
+          // Close dialog function
+          closeDialogButtons.forEach(button => {
+              button.addEventListener('click', () => {
+                  dialogBackdrop.classList.add('opacity-0', 'pointer-events-none');
+                  setTimeout(() => {
+                      dialogBackdrop.classList.add('hidden');
+                  }, 300); // Wait for transition to finish before hiding
+              });
+          });
+  
+          // Close dialog when clicking on the backdrop
+          dialogBackdrop.addEventListener('click', (event) => {
+              if (event.target === dialogBackdrop) {
+                  dialogBackdrop.classList.add('opacity-0', 'pointer-events-none');
+                  setTimeout(() => {
+                      dialogBackdrop.classList.add('hidden');
+                  }, 300); // Wait for transition to finish before hiding
+              }
+          });
+  </script>
 
-     
-        $('.toggle-button').click(function () {
-            $('.sidebar').toggleClass('show');
-            $('.close-button').toggleClass('show');
-            $('.toggle-button').toggle();
-        });
+<script src="../js/addToCart/cartFunctions.js" defer></script>
+<script type = "module" src="../js/addToCart/domcontentrender.js"></script>
 
 
-        $('.close-button').click(function () {
-            $('.sidebar').removeClass('show');
-            $('.close-button').removeClass('show');
-            $('.toggle-button').toggle(); 
-        });
-    });
 
-     // Get elements
-     const openDialogButton = document.querySelector('[data-dialog-target="dialog-sm"]');
-        const dialogBackdrop = document.querySelector('[data-dialog-backdrop="dialog-sm"]');
-        const closeDialogButtons = document.querySelectorAll('[data-dialog-close="true"]');
 
-        // Open dialog function
-        openDialogButton.addEventListener('click', () => {
-            dialogBackdrop.classList.remove('hidden');
-            setTimeout(() => {
-                dialogBackdrop.classList.remove('opacity-0', 'pointer-events-none');
-            }, 10); // Allows for transition effect
-        });
 
-        // Close dialog function
-        closeDialogButtons.forEach(button => {
-            button.addEventListener('click', () => {
-                dialogBackdrop.classList.add('opacity-0', 'pointer-events-none');
-                setTimeout(() => {
-                    dialogBackdrop.classList.add('hidden');
-                }, 300); // Wait for transition to finish before hiding
-            });
-        });
+  
+   <!-- <a href="#ALL" class="category-link" data-category="ALL">COMPLETE MENU</a>
+                <a href="#PURE CALIFORNIA MAKI" class="category-link" data-category="PURE CALIFORNIA MAKI">PURE CALIFORNIA MAKI</a>
+                <a href="#SUSHI FIESTA" class="category-link" data-category="SUSHI FIESTA" id = "sushiFiestaBtn">SUSHI FIESTA</a>
+                <a href="#MAKI FIESTA" class="category-link" data-category="MAKI FIESTA">MAKI FIESTA</a>
+                <a href="#MIX SUSHI" class="category-link" data-category="MIX SUSHI">MIX SUSHI</a>
+                <a href="#PASTA" class="category-link" data-category="PASTA">PASTA</a>
+                <a href="#SIOMAI" class="category-link" data-category="SIOMAI">SIOMAI</a>
+                <a href="#SASHIMI" class="category-link" data-category="SASHIMI">SASHIMI</a>
+                <a href="#SIDES & DESSERT" class="category-link" data-category="SIDES & DESSERT">SIDES & DESSERT</a>
+                <a href="#SUSHI CAKE LETTERS" class="category-link" data-category="SUSHI CAKE LETTERS">SUSHI CAKE LETTERS</a>
+                <a href="#SUSHI CAKE NUMBERS" class="category-link" data-category="SUSHI CAKE NUMBERS">SUSHI CAKE NUMBERS</a>
+                <a href="#SUSHI CAKE SHAPES" class="category-link" data-category="SUSHI CAKE SHAPES">SUSHI CAKE SHAPES</a>
+    -->
 
-        // Close dialog when clicking on the backdrop
-        dialogBackdrop.addEventListener('click', (event) => {
-            if (event.target === dialogBackdrop) {
-                dialogBackdrop.classList.add('opacity-0', 'pointer-events-none');
-                setTimeout(() => {
-                    dialogBackdrop.classList.add('hidden');
-                }, 300); // Wait for transition to finish before hiding
-            }
-        });
-        // script.js
-document.addEventListener('DOMContentLoaded', function() {
-  const openDialogSmButtons = document.querySelectorAll('[data-dialog-target="dialog-sm"]');
-  const closeDialogSmButtons = document.querySelectorAll('[data-dialog-close="true"]');
-  const modalBackdropSm = document.querySelector('[data-dialog-backdrop="dialog-sm"]');
 
-  // Open dialog event listener
-  openDialogSmButtons.forEach(button => {
-    button.addEventListener('click', function() {
-      modalBackdropSm.classList.add('active');
-    });
-  });
 
-  // Close dialog event listener
-  closeDialogSmButtons.forEach(button => {
-    button.addEventListener('click', function() {
-      modalBackdropSm.classList.remove('active');
-    });
-  });
-});
-
-</script>
 </body>
 </html>
 

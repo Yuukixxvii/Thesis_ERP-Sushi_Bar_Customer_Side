@@ -1,0 +1,47 @@
+import { generateListItems } from '../generateMenu/generateMenu.js';
+
+document.addEventListener("DOMContentLoaded", function () {
+    let listOfCategory = {
+        sushiFiesta: 'Sushi Fiesta',
+        pureCaliforniaMaki: 'Pure California Maki',
+        makiFiesta: 'Maki Fiesta',
+        mixSushi: 'Mix Sushi',
+        pasta: 'Pasta',
+        siomai: 'Siomai',
+        sashimi: 'Sashimi',
+        sidesAndDesserts: 'Sides & Desserts',
+        sushiCakeLetters: 'Sushi Cake Letters',
+        sushiCakeNumbers: 'Sushi Cake Numbers',
+        sushiCakeShapes: 'Sushi Cake Shapes',
+    }
+
+    // List of category Buttons
+    let sushiFiesta = document.getElementById("sushiFiestaBtn");
+
+    sushiFiesta.addEventListener('click', () => {
+        generateListItems(listOfCategory.sushiFiesta);
+    });
+
+    cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+    renderCartItems();
+    updateCartCount();
+
+    // Click events when category buttons are clicked
+    const openDialogSmButtons = document.querySelectorAll('[data-dialog-target="dialog-sm"]');
+    const closeDialogSmButtons = document.querySelectorAll('[data-dialog-close="true"]');
+    const modalBackdropSm = document.querySelector('[data-dialog-backdrop="dialog-sm"]');
+
+    // Open dialog event listener
+    openDialogSmButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            modalBackdropSm.classList.add('active');
+        });
+    });
+
+    // Close dialog event listener
+    closeDialogSmButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            modalBackdropSm.classList.remove('active');
+        });
+    });
+});
