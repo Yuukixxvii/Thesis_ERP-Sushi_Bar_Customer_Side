@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gryn Wasabi Sushi Bar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css">
+    <link rel="stylesheet" href="../css/output.css">
+    <script src="../node_modules/kutty/dist/kutty.min.js"></script>
+</head>
+    <body class="bg-gray-500" >
+        <section class="flex items-center justify-center min-h-screen">
+            <div class="px-4 py-10 mx-auto wp-content sm:w-10/12 md:w-8/12 lg:w-6/12 xl:w-5/12 2xl:w-4/12">
+                <div class="w-full px-4 pt-5 pb-6 bg-white rounded-lg shadow-xl sm:px-6">
+                    <center><img src="https://e4dmf5ahtyo.exactdn.com/wp-content/uploads/2020/10/site-logo.png?strip=all&lossy=1&ssl=1" alt=""></center>
+                    <h1 class="mb-4 mt-4 text-2xl font-extrabold leading-snug tracking-tight text-center text-black-500 md:text-5xl">Account Change Password</h1>
+                    <form id="ConfirmForm" action="changepass.html" method="POST" class="mb-8 space-y-4">
+                        <label class="block">
+                            <span class="block mb-1 text-xs font-medium text-gray-700">New Password</span>
+                            <input id="newPassword" class="form-input w-full border border-gray-300 rounded p-2" type="password" placeholder="••••••••" required />
+                        </label>
+                        <label class="block">
+                            <span class="block mb-1 text-xs font-medium text-gray-700">Confirm New Password</span>
+                            <input id="confirmPassword" class="form-input w-full border border-gray-300 rounded p-2" type="password" placeholder="••••••••" required />
+                        </label>
+                        <input type="submit" id="ConfirmButton" class="block w-full py-3 mt-1 bg-blue-700 text-white rounded text-center hover:bg-blue-800" value="Confirm" />
+                        <div class="pt-6 mt-6 text-m font-medium text-black border-t border-gray-200">
+                            Done Changing Password?
+                            <a href="homepage.html" class="text-blue-500 hover:text-blue-700">Go back to Login in</a>
+                        </div>
+                    </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                const ConfirmForm = document.getElementById('ConfirmForm');
+                const newPasswordInput = document.getElementById('newPassword');
+                const confirmPasswordInput = document.getElementById('confirmPassword');
+    
+                ConfirmForm.addEventListener('submit', function(event) {
+                    // Prevent the default form submission behavior
+                    event.preventDefault();
+    
+                    // Check if the passwords match
+                    if (newPasswordInput.value !== confirmPasswordInput.value) {
+                        // If passwords don't match, display an error message
+                        alert('Passwords do not match. Please make sure the passwords match before proceeding.');
+                    } else {
+                        // If passwords match, display a success message and redirect to the next page
+                        alert('Password successfully changed!');
+                        // Navigate to the next page
+                        window.location.href = 'changepass.html';
+                    }
+                });
+            });
+        </script>
+    </body>
+</html>
