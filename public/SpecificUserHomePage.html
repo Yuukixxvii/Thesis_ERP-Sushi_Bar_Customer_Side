@@ -16,7 +16,6 @@
     <script src="../tailwind.config.js"></script>
     </script>
     <script>
-     
 
       function toggleDrawer() {
           var drawer = document.getElementById("mega-menu-full-image");
@@ -67,7 +66,146 @@
         new Carousel(carousel);
       }
     });
+    
   </script>
+<script>
+  let cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+  let discount = 0;
+
+  function renderCartItems() {
+      const cartListView = document.getElementById('cart-list-view');
+      cartListView.innerHTML = '';
+
+      cartItems.forEach((item, index) => {
+          const cartItem = document.createElement('div');
+          cartItem.classList.add('rounded-lg', 'border', 'border-gray-200', 'bg-white', 'p-4', 'shadow-sm', 'dark:border-gray-700', 'dark:bg-gray-800', 'md:p-6');
+          cartItem.innerHTML = `
+              <div class="space-y-4 md:flex md:items-center md:justify-between md:gap-6 md:space-y-0">
+                  <a href="#" class="shrink-0 md:order-1">
+                      <img class="h-20 w-20 dark:hidden" src="${item.image}" alt="Product Image" />
+                      <img class="hidden h-20 w-20 dark:block" src="${item.image}" alt="Product Image" />
+                  </a>
+
+                  <label for="counter-input-${index}" class="sr-only">Choose quantity:</label>
+                  <div class="flex items-center justify-between md:order-3 md:justify-end">
+                      <div class="flex items-center">
+                          <button type="button" id="decrement-button-${index}" class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-gray-300 bg-gray-100 hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-gray-100 dark:border-gray-600 dark:bg-gray-700 dark:hover:bg-gray-600 dark:focus:ring-gray-700" onclick="updateQuantity(${index}, -1)">
+                              <svg class="h-2.5 w-2.5 text-gray-900 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 2">
+                                  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 1h16" />
+                              </svg>
+                          </button>
+                          <input type="text" id="counter-input-${index}" class="w-10 shrink-0 border-0 bg-transparent text-center text-sm font-medium text-gray-900 focus:outline-none focus:ring-0 dark:text-white" value="${item.quantity}" onchange="updateCartItemQuantity(${index}, this.value)" required />
+                          <button type="button" id="increment-button-${index}" class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-gray-300 bg-gray-100 hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-gray-100 dark:border-gray-600 dark:bg-gray-700 dark:hover:bg-gray-600 dark:focus:ring-gray-700" onclick="updateQuantity(${index}, 1)">
+                              <svg class="h-2.5 w-2.5 text-gray-900 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 18">
+                                  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 1v16M1 9h16" />
+                              </svg>
+                          </button>
+                      </div>
+                      <div class="text-end md:order-4 md:w-32">
+                          <p id="item-total-${index}" class="text-base font-bold text-gray-900 dark:text-white">${calculateItemTotal(item)}</p>
+                      </div>
+                  </div>
+
+                  <div class="w-full min-w-0 flex-1 space-y-4 md:order-2 md:max-w-md">
+                      <a href="#" class="text-base font-medium text-gray-900 hover:underline dark:text-white">${item.name}</a>
+
+                      <div class="flex items-center gap-4">
+                          <button type="button" class="inline-flex items-center text-sm font-medium text-red-600 hover:underline dark:text-red-500" onclick="removeItemFromCart(${index})">
+                              <svg class="me-1.5 h-5 w-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6" />
+                              </svg>
+                              Remove
+                          </button>
+                      </div>
+                  </div>
+              </div>
+          `;
+          cartListView.appendChild(cartItem);
+      });
+
+      updateSubtotal();
+  }
+
+  function updateCartCount() {
+    const cartCount = cartItems.reduce((count, item) => count + item.quantity, 0);
+    const cartCountElement = document.getElementById('cartCount');
+    if (cartCount === 0) {
+        cartCountElement.style.display = 'none';
+    } else {
+        cartCountElement.style.display = 'flex';
+        cartCountElement.textContent = cartCount;
+    }
+}
+
+
+  function updateCartItemQuantity(index, quantity) {
+      cartItems[index].quantity = parseInt(quantity);
+      renderCartItems();
+      updateCartCount();
+      localStorage.setItem('cartItems', JSON.stringify(cartItems));
+  }
+
+  function calculateItemTotal(item) {
+      let totalPrice = parseFloat(item.price.substring(1)) * item.quantity;
+      return `₱${totalPrice.toFixed(2)}`;
+  }
+
+  function updateQuantity(index, delta) {
+      cartItems[index].quantity += delta;
+      if (cartItems[index].quantity < 1) cartItems[index].quantity = 1;
+      renderCartItems();
+      updateCartCount();
+      localStorage.setItem('cartItems', JSON.stringify(cartItems));
+  }
+
+  function removeItemFromCart(index) {
+      cartItems.splice(index, 1);
+      renderCartItems();
+      updateCartCount();
+      localStorage.setItem('cartItems', JSON.stringify(cartItems));
+  }
+
+  function updateSubtotal() {
+      let subtotal = cartItems.reduce((sum, item) => sum + parseFloat(item.price.substring(1)) * item.quantity, 0);
+      document.getElementById('subtotal').textContent = `₱${subtotal.toFixed(2)}`;
+
+      updateTotal(subtotal);
+  }
+
+  function updateTotal(subtotal) {
+      let total = subtotal - discount;
+      document.getElementById('total').textContent = `₱${total.toFixed(2)}`;
+      localStorage.setItem('cartTotal', total.toFixed(2));
+  }
+
+  function applyVoucherCode(event) {
+      event.preventDefault();
+      let voucherCode = document.getElementById('voucher').value;
+
+      if (voucherCode === 'SAVE20') {
+          discount = 20;
+          updateTotal();
+      } else {
+          alert('Invalid voucher code. Please try again.');
+      }
+
+      document.getElementById('voucher').value = ''; // Reset the input field
+  }
+
+  document.addEventListener('DOMContentLoaded', renderCartItems);
+
+  document.addEventListener("DOMContentLoaded", function () {
+    cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+    renderCartItems();
+    updateCartCount();
+
+    // Add event listeners, etc.
+});
+</script>
+
+
+
+
   <style>
     .left-rotate-12:hover {
     transform: rotate(-90deg);
@@ -199,7 +337,7 @@
   </style>
 </head>
 
-<header>
+<header class="sticky top-0 z-50">
   <nav class="bg-gray-200 border-gray-200 dark:border-gray-600 dark:bg-gray-900">
       <div class="flex flex-wrap justify-between items-center mx-auto max-w-screen-xl p-4">
           <a href="SpecificUserHomePage.html" class="flex items-center space-x-10 rtl:space-x-reverse">
@@ -207,12 +345,65 @@
           </a>
           <div class="flex items-center space-x-4">
               
-              <button onclick="toggleShoppingCart()" type="button" class="text-black hover:text-yellow-500 relative">
-                  <svg class="w-8 h-8" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                      <path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 4h14M11 17a1 1 0 11-2 0 1 1 0 012 0zm6 0a1 1 0 11-2 0 1 1 0 012 0z" />
-                  </svg>
-                  <span class="absolute top-0 right-0 h-3 w-3 bg-red-500 rounded-full flex items-center justify-center text-white text-xs">2</span>
-              </button>
+            <!-- Shopping cart button with item count -->
+            <button onclick="toggleShoppingCart()" type="button" class="text-black justify-center hover:text-yellow-500 relative">
+              <svg class="w-10 h-10" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 4h14M11 17a1 1 0 11-2 0 1 1 0 012 0zm6 0a1 1 0 11-2 0 1 1 0 012 0z" />
+              </svg>
+              <span id="cartCount" class="absolute -top-2 -right-3 h-6 w-6 bg-red-500 rounded-full flex items-center justify-center text-white text-lg">0</span>
+          </button>
+          
+
+<!-- Shopping cart panel -->
+<div id="shopping-cart" class="hidden fixed inset-0 overflow-hidden z-50">
+  <div class="absolute inset-0 overflow-hidden">
+      <div class="absolute inset-0 bg-black bg-opacity-50 transition-opacity" onclick="toggleShoppingCart()"></div>
+      <div class="fixed inset-y-0 right-0 max-w-full flex">
+          <div class="w-screen max-w-md">
+              <div class="h-full flex flex-col bg-gray-100 shadow-xl">
+                  <div class="flex-1 py-6 overflow-y-auto px-4 sm:px-6">
+                      <div class="flex items-start justify-between">
+                          <h2 class="text-lg font-medium text-gray-900">Shopping Cart</h2>
+                          <div class="ml-3 h-7 flex items-center">
+                              <button onclick="toggleShoppingCart()" class="bg-white rounded-md text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-yellow-500">
+                                  <span class="sr-only">Close panel</span>
+                                  <svg class="h-10 w-10" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                  </svg>
+                              </button>
+                          </div>
+                      </div>
+                      <div class="mt-8">
+                        <ul id="cart-list" class="divide-y divide-gray-200">
+                          <!-- Cart items will be dynamically generated here -->
+                      </ul>
+                      
+                      <div id="cart-list-view" class="text-center mt-4">0</div>
+                      
+                      <div class="mt-4 flex justify-between text-base font-medium text-gray-900">
+                          Subtotal: <span id="subtotal">₱0.00</span>
+                      </div>
+                      
+                      <!-- Optional total display -->
+                      <div class="hidden">
+                          Total: <span id="total">₱0.00</span>
+                      </div>
+                          <div class="mt-6">
+                              <button class="w-full bg-yellow-500 border border-transparent rounded-md shadow-sm py-3 px-4 text-base font-medium text-white hover:bg-yellow-600" onclick="window.location.href='view-cart.html'">View Cart</button>
+                          </div>
+                          <center>
+                              <button type="button" onclick="toggleShoppingCart()" class="mt-4 w-full bg-gray-200 border border-yellow-700 rounded-md shadow-xl py-3 px-4 font-medium text-yellow-500 hover:bg-yellow-500 hover:text-white">Continue Shopping<span aria-hidden="true"> &rarr;</span></button>
+                          </center>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+</div>
+
+          
+          
 
    
               <button onclick="toggleDrawer()" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-black rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600" aria-controls="mega-menu-full-image" aria-expanded="false">
@@ -236,13 +427,13 @@
                     <a href="#" class="block py-2 px-3 text-black border-b border-yellow-500 hover:bg-gray-50 md:hover:bg-transparent md:border-0 md:hover:text-yellow-500 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-yellow-500 md:dark:hover:bg-transparent dark:border-gray-700">Promos</a>
                 </li>
                 <li>
-                  <a href="#" class="block py-2 px-3 text-black border-b border-yellow-500 hover:bg-gray-50 md:hover:bg-transparent md:border-0 md:hover:text-yellow-500 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-yellow-500 md:dark:hover:bg-transparent dark:border-gray-700">Branches</a>
+                  <a href="branches.html" class="block py-2 px-3 text-black border-b border-yellow-500 hover:bg-gray-50 md:hover:bg-transparent md:border-0 md:hover:text-yellow-500 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-yellow-500 md:dark:hover:bg-transparent dark:border-gray-700">Branches</a>
               </li>
               <li>
-                <a href="#" class="block py-2 px-3 text-black border-b border-yellow-500 hover:bg-gray-50 md:hover:bg-transparent md:border-0 md:hover:text-yellow-500 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-yellow-500 md:dark:hover:bg-transparent dark:border-gray-700">Franchise</a>
+                <a href="franchise.html" class="block py-2 px-3 text-black border-b border-yellow-500 hover:bg-gray-50 md:hover:bg-transparent md:border-0 md:hover:text-yellow-500 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-yellow-500 md:dark:hover:bg-transparent dark:border-gray-700">Franchise</a>
               </li>
                 <li>
-                  <a href="#" class="block py-2 px-3 text-black border-b border-yellow-500 hover:bg-gray-50 md:hover:bg-transparent md:border-0 md:hover:text-yellow-500 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-yellow-500 md:dark:hover:bg-transparent dark:border-gray-700">Order Tracking</a>
+                  <a href="orderTracking.html" class="block py-2 px-3 text-black border-b border-yellow-500 hover:bg-gray-50 md:hover:bg-transparent md:border-0 md:hover:text-yellow-500 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-yellow-500 md:dark:hover:bg-transparent dark:border-gray-700">Order Tracking</a>
                 </li>
                 <li>
                   <a href="#" class="block py-2 px-3 text-black border-b border-yellow-500 hover:bg-gray-50 md:hover:bg-transparent md:border-0 md:hover:text-yellow-500 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-yellow-500 md:dark:hover:bg-transparent dark:border-gray-700">Contact</a>
@@ -251,255 +442,14 @@
         </div>
       </div>
   </nav>
-  <div id="shopping-cart" class="hidden fixed inset-0 overflow-hidden z-50">
-    <div class="absolute inset-0 overflow-hidden">
-        <div class="absolute inset-0 bg-black bg-opacity-50 transition-opacity" onclick="toggleShoppingCart()"></div>
-        <div class="fixed inset-y-0 right-0 max-w-full flex">
-            <div class="w-screen max-w-md">
-                <div class="h-full flex flex-col bg-gray-100 shadow-xl">
-                    <div class="flex-1 py-6 overflow-y-auto px-4 sm:px-6">
-                        <div class="flex items-start justify-between">
-                            <h2 class="text-lg font-medium text-gray-900">Shopping Cart</h2>
-                            <div class="ml-3 h-7 flex items-center">
-                                <button onclick="toggleShoppingCart()" class="bg-white rounded-md text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-yellow-500">
-                                    <span class="sr-only">Close panel</span>
-                                    <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                                    </svg>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="mt-8">
-                            <ul role="list" class="-my-6 divide-y divide-gray-200">
-                                <li class="py-6 flex">
-                                    <div class="h-24 w-24 flex-shrink-0 overflow-hidden rounded-md border border-gray-200">
-                                        <img src="https://via.placeholder.com/150" alt="Product Image" class="h-full w-full object-cover object-center">
-                                    </div>
-                                    <div class="ml-4 flex-1 flex flex-col">
-                                        <div>
-                                            <div class="flex justify-between text-base font-medium text-gray-900">
-                                                <h3>
-                                                    <a href="#">Product 1</a>
-                                                </h3>
-                                                <p id="price-1" class="ml-4">$10.00</p>
-                                            </div>
-                                            <p class="mt-1 text-sm text-gray-500">Description of product 1</p>
-                                        </div>
-                                        <div class="flex-1 flex items-end justify-between text-sm">
-                                            <div class="flex items-center space-x-2">
-                                                <button type="button" class="text-gray-400 hover:text-gray-500" onclick="updateQuantity(1, -1)">
-                                                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 12H6" />
-                                                    </svg>
-                                                </button>
-                                                <span id="quantity-1" class="text-gray-900">1</span>
-                                                <button type="button" class="text-gray-400 hover:text-gray-500" onclick="updateQuantity(1, 1)">
-                                                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v12m6-6H6" />
-                                                    </svg>
-                                                </button>
-                                            </div>
-                                            <div class="flex">
-                                                <button type="button" class="font-medium text-yellow-600 hover:text-yellow-500">Remove</button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li class="py-6 flex">
-                                    <div class="h-24 w-24 flex-shrink-0 overflow-hidden rounded-md border border-gray-200">
-                                        <img src="https://via.placeholder.com/150" alt="Product Image" class="h-full w-full object-cover object-center">
-                                    </div>
-                                    <div class="ml-4 flex-1 flex flex-col">
-                                        <div>
-                                            <div class="flex justify-between text-base font-medium text-gray-900">
-                                                <h3>
-                                                    <a href="#">Product 2</a>
-                                                </h3>
-                                                <p id="price-2" class="ml-4">$15.00</p>
-                                            </div>
-                                            <p class="mt-1 text-sm text-gray-500">Description of product 2</p>
-                                        </div>
-                                        <div class="flex-1 flex items-end justify-between text-sm">
-                                            <div class="flex items-center space-x-2">
-                                                <button type="button" class="text-gray-400 hover:text-gray-500" onclick="updateQuantity(2, -1)">
-                                                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 12H6" />
-                                                    </svg>
-                                                </button>
-                                                <span id="quantity-2" class="text-gray-900">1</span>
-                                                <button type="button" class="text-gray-400 hover:text-gray-500" onclick="updateQuantity(2, 1)">
-                                                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v12m6-6H6" />
-                                                    </svg>
-                                                </button>
-                                            </div>
-                                            <div class="flex">
-                                                <button type="button" class="font-medium text-yellow-600 hover:text-yellow-500">Remove</button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li class="py-6 flex">
-                                    <div class="h-24 w-24 flex-shrink-0 overflow-hidden rounded-md border border-gray-200">
-                                        <img src="https://via.placeholder.com/150" alt="Product Image" class="h-full w-full object-cover object-center">
-                                    </div>
-                                    <div class="ml-4 flex-1 flex flex-col">
-                                        <div>
-                                            <div class="flex justify-between text-base font-medium text-gray-900">
-                                                <h3>
-                                                    <a href="#">Product 3</a>
-                                                </h3>
-                                                <p id="price-3" class="ml-4">$20.00</p>
-                                            </div>
-                                            <p class="mt-1 text-sm text-gray-500">Description of product 3</p>
-                                        </div>
-                                        <div class="flex-1 flex items-end justify-between text-sm">
-                                            <div class="flex items-center space-x-2">
-                                                <button type="button" class="text-gray-400 hover:text-gray-500" onclick="updateQuantity(3, -1)">
-                                                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 12H6" />
-                                                    </svg>
-                                                </button>
-                                                <span id="quantity-3" class="text-gray-900">1</span>
-                                                <button type="button" class="text-gray-400 hover:text-gray-500" onclick="updateQuantity(3, 1)">
-                                                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v12m6-6H6" />
-                                                    </svg>
-                                                </button>
-                                            </div>
-                                            <div class="flex">
-                                                <button type="button" class="font-medium text-yellow-600 hover:text-yellow-500">Remove</button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li class="py-6 flex">
-                                  <div class="h-24 w-24 flex-shrink-0 overflow-hidden rounded-md border border-gray-200">
-                                      <img src="https://via.placeholder.com/150" alt="Product Image" class="h-full w-full object-cover object-center">
-                                  </div>
-                                  <div class="ml-4 flex-1 flex flex-col">
-                                      <div>
-                                          <div class="flex justify-between text-base font-medium text-gray-900">
-                                              <h3>
-                                                  <a href="#">Product 4</a>
-                                              </h3>
-                                              <p id="price-4" class="ml-4">$25.00</p>
-                                          </div>
-                                          <p class="mt-1 text-sm text-gray-500">Description of product 4</p>
-                                      </div>
-                                      <div class="flex-1 flex items-end justify-between text-sm">
-                                          <div class="flex items-center space-x-2">
-                                              <button type="button" class="text-gray-400 hover:text-gray-500" onclick="updateQuantity(4, -1)">
-                                                  <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 12H6" />
-                                                  </svg>
-                                              </button>
-                                              <span id="quantity-4" class="text-gray-900">1</span>
-                                              <button type="button" class="text-gray-400 hover:text-gray-500" onclick="updateQuantity(4, 1)">
-                                                  <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v12m6-6H6" />
-                                                  </svg>
-                                              </button>
-                                          </div>
-                                          <div class="flex">
-                                              <button type="button" class="font-medium text-yellow-600 hover:text-yellow-500">Remove</button>
-                                          </div>
-                                      </div>
-                                  </div>
-                              </li>
-                              <li class="py-6 flex">
-                                <div class="h-24 w-24 flex-shrink-0 overflow-hidden rounded-md border border-gray-200">
-                                    <img src="https://via.placeholder.com/150" alt="Product Image" class="h-full w-full object-cover object-center">
-                                </div>
-                                <div class="ml-4 flex-1 flex flex-col">
-                                    <div>
-                                        <div class="flex justify-between text-base font-medium text-gray-900">
-                                            <h3>
-                                                <a href="#">Product 5</a>
-                                            </h3>
-                                            <p id="price-5" class="ml-4">$30.00</p>
-                                        </div>
-                                        <p class="mt-1 text-sm text-gray-500">Description of product 5</p>
-                                    </div>
-                                    <div class="flex-1 flex items-end justify-between text-sm">
-                                        <div class="flex items-center space-x-2">
-                                            <button type="button" class="text-gray-400 hover:text-gray-500" onclick="updateQuantity(5, -1)">
-                                                <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 12H6" />
-                                                </svg>
-                                            </button>
-                                            <span id="quantity-5" class="text-gray-900">1</span>
-                                            <button type="button" class="text-gray-400 hover:text-gray-500" onclick="updateQuantity(5, 1)">
-                                                <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v12m6-6H6" />
-                                                </svg>
-                                            </button>
-                                        </div>
-                                        <div class="flex">
-                                            <button type="button" class="font-medium text-yellow-600 hover:text-yellow-500">Remove</button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="py-6 flex">
-                              <div class="h-24 w-24 flex-shrink-0 overflow-hidden rounded-md border border-gray-200">
-                                  <img src="https://via.placeholder.com/150" alt="Product Image" class="h-full w-full object-cover object-center">
-                              </div>
-                              <div class="ml-4 flex-1 flex flex-col">
-                                  <div>
-                                      <div class="flex justify-between text-base font-medium text-gray-900">
-                                          <h3>
-                                              <a href="#">Product 6</a>
-                                          </h3>
-                                          <p id="price-6" class="ml-4">$35.00</p>
-                                      </div>
-                                      <p class="mt-1 text-sm text-gray-500">Description of product 6</p>
-                                  </div>
-                                  <div class="flex-1 flex items-end justify-between text-sm">
-                                      <div class="flex items-center space-x-2">
-                                          <button type="button" class="text-gray-400 hover:text-gray-500" onclick="updateQuantity(6, -1)">
-                                              <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 12H6" />
-                                              </svg>
-                                          </button>
-                                          <span id="quantity-6" class="text-gray-900">1</span>
-                                          <button type="button" class="text-gray-400 hover:text-gray-500" onclick="updateQuantity(6, 1)">
-                                              <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v12m6-6H6" />
-                                              </svg>
-                                          </button>
-                                      </div>
-                                      <div class="flex">
-                                          <button type="button" class="font-medium text-yellow-600 hover:text-yellow-500">Remove</button>
-                                      </div>
-                                  </div>
-                              </div>
-                          </li>
-                          
-                            </ul>
-                      </div>
-                    
-                    <div class="border-t border-gray-200 py-6 px-4 sm:px-6">
-                        <div class="flex justify-between text-base font-medium text-gray-900">
-                            <p>Subtotal</p>
-                            <p id="subtotal">$45.00</p>
-                        </div>
-                        <div class="mt-6">
-                          <button class="w-full bg-yellow-500 border border-transparent rounded-md shadow-sm py-3 px-4 text-base font-medium text-white hover:bg-yellow-600">Checkout</button>
-                      </div>
-                      <center>
-                          <button type="button" onclick="toggleShoppingCart()" class="mt-4 w-full bg-gray-200 border border-yellow-700 rounded-md shadow-xl py-3 px-4 font-medium text-yellow-500 hover:bg-yellow-500 hover:text-white">Continue Shopping<span aria-hidden="true"> &rarr;</span></button>
-                      </center>
-                  </div>
-                        <div class="mt-6 flex justify-center text-sm text-center text-gray-500">
-                          
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+  <!-- Shopping cart count display -->
+<!-- Shopping cart count display -->
+
+
+
+
+
+
 </header>
 <body class="bg-gray-300">
   
@@ -863,7 +813,7 @@
   </button>
 </div>
 <div id="footer" class="fixed bottom-0 left-0 z-50 w-full h-16 bg-gray-300 border-t border-gray-200 dark:bg-gray-700 dark:border-gray-600 hidden">
-  <div class="grid h-full max-w-lg grid-cols-4 mx-auto font-medium">
+  <div class="grid h-full max-w-lg grid-cols-3 mx-auto font-medium">
       <button type="button" class="inline-flex flex-col items-center justify-center px-5 hover:bg-gray-50 dark:hover:bg-gray-800 group">
           <svg class="w-5 h-5 mb-2 text-black-500 dark:text-gray-400 group-hover:text-blue-600 dark:group-hover:text-blue-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
               <path d="m19.707 9.293-2-2-7-7a1 1 0 0 0-1.414 0l-7 7-2 2a1 1 0 0 0 1.414 1.414L2 10.414V18a2 2 0 0 0 2 2h3a1 1 0 0 0 1-1v-4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v4a1 1 0 0 0 1 1h3a2 2 0 0 0 2-2v-7.586l.293.293a1 1 0 0 0 1.414-1.414Z"/>
@@ -876,12 +826,6 @@
               <path d="M19 10h-6a2 2 0 0 0-2 2v1a2 2 0 0 0 2 2h6a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1Zm-4.5 3.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2ZM12.62 4h2.78L12.539.41a1.086 1.086 0 1 0-1.7 1.352L12.62 4Z"/>
           </svg>
           <span class="text-sm text-black-500 dark:text-gray-400 group-hover:text-blue-600 dark:group-hover:text-blue-500">Voucher</span>
-      </button>
-      <button type="button" class="inline-flex flex-col items-center justify-center px-5 hover:bg-gray-50 dark:hover:bg-gray-800 group">
-          <svg class="w-5 h-5 mb-2 text-black-500 dark:text-gray-400 group-hover:text-blue-600 dark:group-hover:text-blue-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
-              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 12.25V1m0 11.25a2.25 2.25 0 0 0 0 4.5m0-4.5a2.25 2.25 0 0 1 0 4.5M4 19v-2.25m6-13.5V1m0 2.25a2.25 2.25 0 0 0 0 4.5m0-4.5a2.25 2.25 0 0 1 0 4.5M10 19V7.75m6 4.5V1m0 11.25a2.25 2.25 0 1 0 0 4.5 2.25 2.25 0 0 0 0-4.5ZM16 19v-2"/>
-          </svg>
-          <span class="text-sm text-black-500 dark:text-gray-400 group-hover:text-blue-600 dark:group-hover:text-blue-500">About</span>
       </button>
       <button type="button" class="inline-flex flex-col items-center justify-center px-5 hover:bg-gray-50 dark:hover:bg-gray-800 group">
           <svg class="w-5 h-5 mb-2 text-black-500 dark:text-gray-400 group-hover:text-blue-600 dark:group-hover:text-blue-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
