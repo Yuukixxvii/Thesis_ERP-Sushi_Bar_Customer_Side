@@ -30,8 +30,6 @@ function toggleDrawer() {
 
   let cartItems = [];
 
-
-
   function removeItemFromCart(index) {
       cartItems.splice(index, 1);
       renderCartItems();
@@ -47,50 +45,51 @@ function toggleDrawer() {
   }
 
   function renderCartItems() {
-      const cartList = document.getElementById('cart-list');
-      cartList.innerHTML = '';
+    const cartList = document.getElementById('cart-list');
+    cartList.innerHTML = '';
 
-      cartItems.forEach((item, index) => {
-          const totalItemPrice = parseFloat(item.price.replace('₱', '')) * item.quantity;
-          const cartItem = document.createElement('li');
-          cartItem.classList.add('py-6', 'flex');
-          cartItem.innerHTML = `
-              <div class="h-24 w-24 flex-shrink-0 overflow-hidden rounded-md border border-gray-200">
-                  <img src="${item.image}" alt="Product Image" class="h-full w-full object-cover object-center">
-              </div>
-              <div class="ml-4 flex-1 flex flex-col">
-                  <div>
-                      <div class="flex justify-between text-base font-medium text-gray-900">
-                          <h3>${item.name}</h3>
-                          <p class="ml-4">₱${totalItemPrice.toFixed(2)}</p>
-                      </div>
-                  </div>
-                  <div class="flex-1 flex items-end justify-between text-sm">
-                      <div class="flex items-center space-x-2">
-                          <button type="button" class="text-gray-400 hover:text-gray-500" onclick="updateQuantity(${index}, -1)">
-                              <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 12H6" />
-                              </svg>
-                          </button>
-                          <span id="quantity-${index}" class="text-gray-900">${item.quantity}</span>
-                          <button type="button" class="text-gray-400 hover:text-gray-500" onclick="updateQuantity(${index}, 1)">
-                              <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v12m6-6H6" />
-                              </svg>
-                          </button>
-                      </div>
-                      <div class="flex">
-                          <button type="button" class="font-medium text-yellow-600 hover:text-yellow-500" onclick="removeItemFromCart(${index})">Remove</button>
-                      </div>
-                  </div>
-              </div>
-          `;
-          cartList.appendChild(cartItem);
-      });
+    cartItems.forEach((item, index) => {
+        const totalItemPrice = parseFloat(item.price.replace('₱', '')) * item.quantity;
+        const cartItem = document.createElement('li');
+        cartItem.classList.add('py-6', 'flex');
+        cartItem.innerHTML = `
+            <div class="h-24 w-24 flex-shrink-0 overflow-hidden rounded-md border border-gray-200">
+                <img src="${item.image}" alt="Product Image" class="h-full w-full object-cover object-center">
+            </div>
+            <div class="ml-4 flex-1 flex flex-col">
+                <div>
+                    <div class="flex justify-between text-base font-medium text-gray-900">
+                        <h3>${item.name}</h3>
+                        <p class="ml-4">₱${totalItemPrice.toFixed(2)}</p>
+                    </div>
+                </div>
+                <div class="flex-1 flex items-end justify-between text-sm">
+                    <div class="flex items-center space-x-2">
+                        <button type="button" class="text-gray-400 hover:text-gray-500" onclick="updateQuantity(${index}, -1)">
+                            <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 12H6" />
+                            </svg>
+                        </button>
+                        <span id="quantity-${index}" class="text-gray-900">${item.quantity}</span>
+                        <button type="button" class="text-gray-400 hover:text-gray-500" onclick="updateQuantity(${index}, 1)">
+                            <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v12m6-6H6" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="flex">
+                        <button type="button" class="font-medium text-yellow-600 hover:text-yellow-500" onclick="removeItemFromCart(${index})">Remove</button>
+                    </div>
+                </div>
+            </div>
+        `;
+        cartList.appendChild(cartItem);
+    });
 
-      updateSubtotal();
-      updateCartCount();
-  }
+    updateSubtotal();
+    updateCartCount(); // Ensure cart count is updated
+}
+
 
   function updateCartCount() {
       const cartCount = cartItems.reduce((count, item) => count + item.quantity, 0);
@@ -104,9 +103,18 @@ function toggleDrawer() {
   }
 
   function updateSubtotal() {
-      let subtotal = cartItems.reduce((sum, item) => sum + parseFloat(item.price.replace('₱', '')) * item.quantity, 0);
-      document.getElementById('subtotal').textContent = `₱${subtotal.toFixed(2)}`;
-  }
+    let subtotal = cartItems.reduce((sum, item) => sum + parseFloat(item.price.replace('₱', '')) * item.quantity, 0);
+    document.getElementById('subtotal').textContent = `₱${subtotal.toFixed(2)}`;
+    localStorage.setItem('cartTotal', subtotal.toFixed(2)); // Update cartTotal in localStorage
+    updateTotal(subtotal);
+    }
+
+    function updateTotal(subtotal) {
+        let total = subtotal;
+        document.getElementById('total').textContent = `₱${total.toFixed(2)}`;
+        localStorage.setItem('cartTotal', total.toFixed(2));
+    }
+
 
   function successNotif(message) {
 const divSuccessNotif = document.getElementById("successNotif");

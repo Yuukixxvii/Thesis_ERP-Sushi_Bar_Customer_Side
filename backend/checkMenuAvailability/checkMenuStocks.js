@@ -60,7 +60,7 @@ router.post("/", async (req, res) => {
             }
 
             const remainingAmount = availableAmount - requiredAmount;
-            console.log(`Ingredient: ${ingredient.ingredientsName}, Required: ${requiredAmount}, Available: ${availableAmount}, Remaining: ${remainingAmount}`);
+            // console.log(`Ingredient: ${ingredient.ingredientsName}, Required: ${requiredAmount}, Available: ${availableAmount}, Remaining: ${remainingAmount}`);
 
             if (remainingAmount < 0) {
                 return res.status(200).json({ status: 'out_of_stock', message: `${menuData.menuName} is out of stock` });

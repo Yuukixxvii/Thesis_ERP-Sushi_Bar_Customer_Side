@@ -10,6 +10,9 @@ app.use(express.urlencoded({ extended: true }));
 // Import routes
 const checkIfMenuAvailable = require('./checkMenuAvailability/checkMenuStocks');
 app.use('/checkIfMenuAvailable', checkIfMenuAvailable);
+// checkout session
+const createCheckoutSession = require('./processPayment/checkoutSession');
+app.use('/createCheckoutSession', createCheckoutSession);
 
 
 // Serve static files

@@ -1,0 +1,69 @@
+
+
+function submitForm() {
+    const form = document.querySelector("form");
+    form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        
+        // Form fields
+        const firstName = document.getElementById("firstName").value;
+        const lastName = document.getElementById("lastName").value;
+        const email = document.getElementById("email").value;
+        const phoneNumber = document.getElementById("phoneNumber").value;
+        const fullAddress = document.getElementById("fullAddress").value;
+        const pinAddress = document.getElementById("pinAddress").value;
+
+        // selected branch
+        const selectBranch = document.getElementById('branch');
+        const selectedBranch = selectBranch.value;
+        console.log(selectedBranch);
+
+
+        // GET THE CART ITEMS FROM LOCAL STORAGE
+        const deliveryFee = localStorage.getItem("deliveryFee");
+        // Full total of order
+
+        // get the cart items (json format)
+        const cartItemsJSON = localStorage.getItem("cartItems");
+        // Convert to an object
+        const cartItemsConverted = JSON.parse(cartItemsJSON);
+
+        cartItemsConverted.forEach((item) => {
+            // Change the price to be converted as peso since the default value in paymongo is centavos.
+            item.price *= 100;
+        });
+
+
+        fetch("/createCheckoutSession", {
+            method: "POST",
+            body: JSON.stringify({
+                // Pass over the values
+                firstName,
+                lastName,
+                email,
+                phoneNumber,
+                fullAddress,
+                pinAddress,
+                selectedBranch,
+                deliveryFee,
+                cartItemsConverted,
+            }),
+            headers: {
+                "Content-Type": "application/json",
+            }
+        })
+        .then(response => response.json())
+        .then((response) => {
+            localStorage.setItem('paymentIntentID', response.paymentIntentID);
+            window.location.href = response.checkout_url;
+        })
+        .catch((error) => {
+            console.log(error);
+        })
+
+
+
+    });
+}
+
+export { submitForm };

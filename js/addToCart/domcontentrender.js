@@ -24,7 +24,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
     cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
     renderCartItems();
-    updateCartCount();
+    updateCartCount(); // Ensure cart count is updated on page load
+    // Ensure the cart total is correctly initialized
+    let storedTotal = localStorage.getItem('cartTotal');
+    if (storedTotal) {
+        document.getElementById('subtotal').textContent = `₱${parseFloat(storedTotal).toFixed(2)}`;
+        updateTotal(parseFloat(storedTotal));
+    } else {
+        updateSubtotal();
+    }
 
     // Click events when category buttons are clicked
     const openDialogSmButtons = document.querySelectorAll('[data-dialog-target="dialog-sm"]');

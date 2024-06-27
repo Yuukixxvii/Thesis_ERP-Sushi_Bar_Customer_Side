@@ -55,10 +55,9 @@ export { generateListItems };
 async function addToCart(event) {
     const productCard = event.target.closest('li');
     const productName = productCard.querySelector('.product-name').textContent;
-    const productPrice = productCard.querySelector('.product-price').textContent;
+    const productPrice = productCard.querySelector('.product-price').textContent.replace('₱', '');
     const productImage = productCard.querySelector('.product-image').src;
     const menuId = productCard.dataset.menuId;
-
     // Fetch request to check stock
     try {
         const response = await fetch('/checkIfMenuAvailable', {

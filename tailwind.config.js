@@ -14,7 +14,6 @@ module.exports = {
     require('daisyui'),
     require('tailwindcss'),
     require('autoprefixer'),
-    require('windui'),
   ]
   
 }
