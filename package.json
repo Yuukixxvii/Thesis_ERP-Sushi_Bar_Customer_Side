@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "tailwind": "npx tailwindcss -i ./css/input.css -o ./css/output.css --watch"
+    "tailwind": "npx tailwindcss -i ./css/input.css -o ./css/output.css --watch",
+    "start": "node ./backend/server.js"
   },
   "keywords": [],
   "author": "",
@@ -16,8 +17,12 @@
   },
   "dependencies": {
     "@preline/dropdown": "^2.3.0",
+    "autoprefixer": "^10.4.19",
+    "axios": "^1.7.2",
+    "dotenv": "^16.4.5",
     "express": "^4.19.2",
     "firebase": "^10.12.2",
+    "firebase-admin": "^12.2.0",
     "flowbite": "^2.3.0",
     "kutty": "^0.6.0",
     "nodejs": "^0.0.0",

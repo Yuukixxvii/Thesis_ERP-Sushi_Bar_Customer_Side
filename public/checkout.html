@@ -2,6 +2,7 @@
 <html>
 <head>
     <title>Gryn Wasabi Sushi Bar</title>
+    <title>Checkout</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
@@ -71,7 +72,7 @@
                         <svg class="text-blue-600 me-2 h-10 w-10 sm:h-5 sm:w-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                             <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.5 11.5 11 14l4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                         </svg>
-                        <p class="text-3xl text-blue-600">Cart</p>
+                        <a href="./view-cart.html" class="text-3xl text-blue-600">Cart</a>
                     </span>
                 </li>
             
@@ -93,7 +94,7 @@
             </ol>
         </center>
         <section>
-          <form>
+            <form id="checkoutForm">
             <div id="map"></div>
               <div class="border-t-2 border-black mt-4 sm:mt-4 lg:flex lg:items-start lg:gap-12 xl:gap-16">
                   <div class="min-w-0 flex-1 space-y-8">
@@ -117,7 +118,7 @@
                                   <label for="phoneNumber" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white"> Phone Number *</label>
                                   <div class="flex items-center">
                                       <div class="relative w-full">
-                                          <input type="text" id="phoneNumber" class="z-20 block w-full rounded-e-lg border border-s-0 border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:border-s-gray-700 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" placeholder="123-456-7890" required />
+                                          <input type="text" id="phoneNumber" class="z-20 block w-full rounded-e-lg border border-s-0 border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:border-s-gray-700 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500" pattern="09[0-9]{9}" placeholder="123-456-7890" required />
                                       </div>
                                   </div>
                               </div>
@@ -128,6 +129,26 @@
                                       <button id="pinLocationBtn" class="ml-2 px-4 py-2 bg-blue-500 text-white rounded-md focus:outline-none">Pin Location</button>
                                   </div>
                               </div>
+                              <div>
+                                <label for="fullAddress" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white"> Full address </label>
+                                <div class="flex items-center">
+                                    <input type="text" id="fullAddress" class="block w-full h-12 rounded-lg border border-gray-300 bg-gray-50 px-4 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500" placeholder="Trece Martires City, Cavite" required />
+                                </div>
+                            </div>
+                            <div>
+                                <label for="address" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white">Pin Address </label>
+                                <div class="flex items-center">
+                                    <input type="text" id="pinAddress" class="block w-full h-12 rounded-lg border border-gray-300 bg-gray-50 px-4 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500" placeholder="Trece Martires City, Cavite" required />
+                                    <button id="pinLocationBtn" class="ml-2 h-12 px-4 bg-blue-500 text-white rounded-md focus:outline-none">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-6 w-6">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                                          </svg>
+                                          
+                                    </button>
+                                </div>
+                            </div>
+                            
                               <!-- Checkbox for other address -->
                               
                               </div>
@@ -142,19 +163,19 @@
                                               <!-- Additional address fields here -->
                                               <div>
                                                   <label for="streetAddress" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white"> Street Address *</label>
-                                                  <input type="text" id="streetAddress" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500" placeholder="BLK 10, LOT 111, Phase 2B, Summerfield Subdivision" required />
+                                                  <input type="text" id="streetAddress" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500" placeholder="BLK 10, LOT 111, Phase 2B, Summerfield Subdivision" />
                                               </div>
                                               <div>
                                                   <label for="barangay" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white"> Barangay * </label>
-                                                  <input type="text" id="barangay" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500" placeholder="Osorio" required />
+                                                  <input type="text" id="barangay" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500" placeholder="Osorio"  />
                                               </div>
                                               <div>
                                                   <label for="city" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white"> Town / City * </label>
-                                                  <input type="text" id="city" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500" placeholder="Trece Martires" required />
+                                                  <input type="text" id="city" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500" placeholder="Trece Martires"  />
                                               </div>
                                               <div>
                                                   <label for="province" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white"> Province *</label>
-                                                  <input type="text" id="country" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500" placeholder="Cavite" required />
+                                                  <input type="text" id="country" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500" placeholder="Cavite" />
                                               </div>
                                           </div>
                                       </div>
@@ -274,6 +295,52 @@
                 </form>
             <br>
             </section>
+                  <div class="mt-6 w-full space-y-6 sm:mt-8 lg:mt-0 lg:max-w-xs xl:max-w-md">
+                      <div class="flow-root">
+                          <br>
+                          <br>
+                          <div>
+                              <label for="branch" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white"> Pickup/Deliver Branch Name </label>
+                              <select id="branch" name="branch" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500">
+                                  <option value="Las Piñas">Las Piñas Branch</option>
+                                  <option value="Kamias">Kamias Quezon City Branch</option>
+                                  <option value="Valenzuela">Valenzuela Branch</option>
+                                  <option value="Makati / Pasay">Pasay Branch</option>
+                                  <option value="Pasig">Pasig Branch</option>
+                                  <option value="Mandaluyong">Mandaluyong Branch</option>
+                                  <option value="Tunasan / San Pedro">Tunasan / San Pedro Laguna Branch</option>
+                                  <option value="Santa Rosa">Santa Rosa, Laguna Branch</option>
+                                  <option value="Calamba">Calamba, Laguna Branch</option>
+                                  <option value="Imus">Imus, Cavite Branch</option>
+                                  <option value="Dasmariñas">Dasmariñas, Cavite Branch</option>
+                                  <option value="Tagaytay">Tagaytay, Cavite Branch</option>
+                                  <option value="Angeles">Angeles, Pampanga Branch</option>
+                              </select>
+                          </div>
+                          <br>
+                          <div class="-my-3 divide-y divide-gray-200 dark:divide-gray-800">
+                              <dl class="flex items-center justify-between gap-4 py-3">
+                                  <dt class="text-base font-normal text-gray-900 dark:text-gray-400">Subtotal</dt>
+                                  <dd class="text-base font-medium text-gray-900 dark:text-white" id="subtotal">₱</dd>
+                              </dl>
+                              <dl class="flex items-center justify-between gap-4 py-3">
+                                  <dt class="text-base font-normal text-gray-900 dark:text-gray-400">Delivery Fee</dt>
+                                  <dd class="text-base font-medium text-gray-900 dark:text-white" id="delivery-fee">₱</dd>
+                              </dl>
+                              <dl class="flex items-center justify-between gap-4 py-3">
+                                  <dt class="text-base font-bold text-gray-900 dark:text-white">Total</dt>
+                                  <dd class="text-base font-bold text-gray-900 dark:text-white" id="total">₱</dd>
+                              </dl>
+                          </div>
+                      </div>
+                      <div class="space-y-3">
+                        <button type="submit" id="checkoutBtn" class="flex w-full items-center justify-center rounded-lg bg-gray-300 px-5 py-2.5 text-sm font-extrabold font-serif border-2 border-b-4 border-yellow-500 text-black hover:bg-yellow-700 hover:text-white focus:outline-none focus:ring-4 focus:ring-yellow-400 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">Checkout</button>
+                      </div>
+                  </div>
+              </div>
+          </form>
+          <br>
+      </section>
     <div id="footer" class="hidden fixed bottom-0 z-50 w-full bg-gray-300 border-t border-gray-200 dark:bg-gray-700 dark:border-gray-600">
       <div class="mx-auto max-w-lg h-16">
           <div class="grid h-full grid-cols-3 font-medium">
@@ -702,6 +769,12 @@
                   document.getElementById('footer').style.display = 'none';
               }
           });
+        function toggleDrawer() {
+    var drawer = document.getElementById("mega-menu-full-image");
+    drawer.classList.toggle("hidden");
+    drawer.classList.toggle("block");
+        }
       </script>
+      <script type="module" src="../js/checkout/mappingLogic.js"></script>
 </body>
 </html>

@@ -14,7 +14,6 @@ module.exports = {
     require('daisyui'),
     require('tailwindcss'),
     require('autoprefixer'),
-    require('windui'),
   ]
   
 }
@@ -103,5 +102,3 @@ tailwind.config = {
     }
   }
 }
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
