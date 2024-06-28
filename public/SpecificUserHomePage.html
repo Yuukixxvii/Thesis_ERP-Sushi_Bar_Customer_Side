@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet">
     <link href="../css/output.css" rel="stylesheet">
-    <link href="../css/allCSS/specificUserHomePage.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/allCSS/specificUserHomePage.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.4.2/cdn.min.js" defer></script>
     <script src="../node_modules/flowbite/dist/flowbite.min.js"></script>
     <script src="../node_modules/kutty/dist/kutty.min.js"></script>
@@ -16,328 +16,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.4.1/css/glide.core.min.css">
     <script src="../tailwind.config.js"></script>
     <script type="module" src="../js/check-auth.js" defer></script>
-    </script>
-    <script>
-
-      function toggleDrawer() {
-          var drawer = document.getElementById("mega-menu-full-image");
-          drawer.classList.toggle("hidden");
-          drawer.classList.toggle("block");
-      }
-
-      function toggleShoppingCart() {
-            var shoppingCart = document.getElementById("shopping-cart");
-            shoppingCart.classList.toggle("hidden");
-            shoppingCart.classList.toggle("block");
-        }
-
-        function updateQuantity(itemId, delta) {
-            var quantityElement = document.getElementById(`quantity-${itemId}`);
-            var quantity = parseInt(quantityElement.innerText);
-            if (quantity + delta > 0) {
-                quantity += delta;
-                quantityElement.innerText = quantity;
-                
-                var price = parseFloat(document.getElementById(`price-${itemId}`).innerText.substring(1));
-                var subtotalElement = document.getElementById('subtotal');
-                var subtotal = parseFloat(subtotalElement.innerText.substring(1));
-                subtotal += delta * price;
-                subtotalElement.innerText = `$${subtotal.toFixed(2)}`;
-            }
-        }
-        window.addEventListener('scroll', function() {
-   
-      var scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
-
-  
-      var viewportHeight = window.innerHeight;
-
-      
-      var threshold = viewportHeight / 1;
-
-   
-      if (scrollPosition > threshold) {
-        document.getElementById('footer').style.display = 'block';
-      } else {
-        document.getElementById('footer').style.display = 'none';
-      }
-    });
-    document.addEventListener('DOMContentLoaded', function() {
-      const carousel = document.querySelector('[data-carousel="slide"]');
-      if (carousel) {
-        new Carousel(carousel);
-      }
-    });
-    
-  </script>
-<script>
-  let cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
-  let discount = 0;
-
-  function renderCartItems() {
-      const cartListView = document.getElementById('cart-list-view');
-      cartListView.innerHTML = '';
-
-      cartItems.forEach((item, index) => {
-          const cartItem = document.createElement('div');
-          cartItem.classList.add('rounded-lg', 'border', 'border-gray-200', 'bg-white', 'p-4', 'shadow-sm', 'dark:border-gray-700', 'dark:bg-gray-800', 'md:p-6');
-          cartItem.innerHTML = `
-              <div class="space-y-4 md:flex md:items-center md:justify-between md:gap-6 md:space-y-0">
-                  <a href="#" class="shrink-0 md:order-1">
-                      <img class="h-20 w-20 dark:hidden" src="${item.image}" alt="Product Image" />
-                      <img class="hidden h-20 w-20 dark:block" src="${item.image}" alt="Product Image" />
-                  </a>
-
-                  <label for="counter-input-${index}" class="sr-only">Choose quantity:</label>
-                  <div class="flex items-center justify-between md:order-3 md:justify-end">
-                      <div class="flex items-center">
-                          <button type="button" id="decrement-button-${index}" class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-gray-300 bg-gray-100 hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-gray-100 dark:border-gray-600 dark:bg-gray-700 dark:hover:bg-gray-600 dark:focus:ring-gray-700" onclick="updateQuantity(${index}, -1)">
-                              <svg class="h-2.5 w-2.5 text-gray-900 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 2">
-                                  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 1h16" />
-                              </svg>
-                          </button>
-                          <input type="text" id="counter-input-${index}" class="w-10 shrink-0 border-0 bg-transparent text-center text-sm font-medium text-gray-900 focus:outline-none focus:ring-0 dark:text-white" value="${item.quantity}" onchange="updateCartItemQuantity(${index}, this.value)" required />
-                          <button type="button" id="increment-button-${index}" class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-gray-300 bg-gray-100 hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-gray-100 dark:border-gray-600 dark:bg-gray-700 dark:hover:bg-gray-600 dark:focus:ring-gray-700" onclick="updateQuantity(${index}, 1)">
-                              <svg class="h-2.5 w-2.5 text-gray-900 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 18">
-                                  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 1v16M1 9h16" />
-                              </svg>
-                          </button>
-                      </div>
-                      <div class="text-end md:order-4 md:w-32">
-                          <p id="item-total-${index}" class="text-base font-bold text-gray-900 dark:text-white">${calculateItemTotal(item)}</p>
-                      </div>
-                  </div>
-
-                  <div class="w-full min-w-0 flex-1 space-y-4 md:order-2 md:max-w-md">
-                      <a href="#" class="text-base font-medium text-gray-900 hover:underline dark:text-white">${item.name}</a>
-
-                      <div class="flex items-center gap-4">
-                          <button type="button" class="inline-flex items-center text-sm font-medium text-red-600 hover:underline dark:text-red-500" onclick="removeItemFromCart(${index})">
-                              <svg class="me-1.5 h-5 w-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                                  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6" />
-                              </svg>
-                              Remove
-                          </button>
-                      </div>
-                  </div>
-              </div>
-          `;
-          cartListView.appendChild(cartItem);
-      });
-
-      updateSubtotal();
-  }
-
-  function updateCartCount() {
-    const cartCount = cartItems.reduce((count, item) => count + item.quantity, 0);
-    const cartCountElement = document.getElementById('cartCount');
-    if (cartCount === 0) {
-        cartCountElement.style.display = 'none';
-    } else {
-        cartCountElement.style.display = 'flex';
-        cartCountElement.textContent = cartCount;
-    }
-}
-
-
-  function updateCartItemQuantity(index, quantity) {
-      cartItems[index].quantity = parseInt(quantity);
-      renderCartItems();
-      updateCartCount();
-      localStorage.setItem('cartItems', JSON.stringify(cartItems));
-  }
-
-  function calculateItemTotal(item) {
-      let totalPrice = parseFloat(item.price.substring(1)) * item.quantity;
-      return `₱${totalPrice.toFixed(2)}`;
-  }
-
-  function updateQuantity(index, delta) {
-      cartItems[index].quantity += delta;
-      if (cartItems[index].quantity < 1) cartItems[index].quantity = 1;
-      renderCartItems();
-      updateCartCount();
-      localStorage.setItem('cartItems', JSON.stringify(cartItems));
-  }
-
-  function removeItemFromCart(index) {
-      cartItems.splice(index, 1);
-      renderCartItems();
-      updateCartCount();
-      localStorage.setItem('cartItems', JSON.stringify(cartItems));
-  }
-
-  function updateSubtotal() {
-      let subtotal = cartItems.reduce((sum, item) => sum + parseFloat(item.price.substring(1)) * item.quantity, 0);
-      document.getElementById('subtotal').textContent = `₱${subtotal.toFixed(2)}`;
-
-      updateTotal(subtotal);
-  }
-
-  function updateTotal(subtotal) {
-      let total = subtotal - discount;
-      document.getElementById('total').textContent = `₱${total.toFixed(2)}`;
-      localStorage.setItem('cartTotal', total.toFixed(2));
-  }
-
-  function applyVoucherCode(event) {
-      event.preventDefault();
-      let voucherCode = document.getElementById('voucher').value;
-
-      if (voucherCode === 'SAVE20') {
-          discount = 20;
-          updateTotal();
-      } else {
-          alert('Invalid voucher code. Please try again.');
-      }
-
-      document.getElementById('voucher').value = ''; // Reset the input field
-  }
-
-  document.addEventListener('DOMContentLoaded', renderCartItems);
-
-  document.addEventListener("DOMContentLoaded", function () {
-    cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
-    renderCartItems();
-    updateCartCount();
-
-    // Add event listeners, etc.
-});
-</script>
-
-
-
-
-  <style>
-    .left-rotate-12:hover {
-    transform: rotate(-90deg);
-}
-@keyframes underline-animation {
-      0% { width: 0%; }
-      50% { width: 170%; }
-      100% { width: 0%; }
-    }
-
- 
-    .underline-animation::after {
-      content: '';
-      position: absolute;
-      bottom: -4px; 
-      left: 50%;
-      transform: translateX(-50%);
-      width: 0%;
-      height: 4px; 
-      background-color: rgb(204, 153, 0); 
-      animation: underline-animation 2s infinite; 
-    }
-    .product-card {
-      width: 12rem; 
-      height: 20rem;
-      position: relative;
-      overflow: hidden;
-      border-radius: 0.5rem;
-      box-shadow: 0 6px 10px rgba(162, 170, 6, 0.7);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-    .product-image {
-      width: 80%;
-      height: 10rem; 
-      object-fit: cover;
-      border-radius: 50%; 
-    }
-    .product-overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(43, 43, 42, 0.7);
-      transform: translateY(100%);
-      transition: transform 0.3s ease;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      opacity: 0;
-    }
-    .product-card:hover .product-overlay {
-      transform: translateY(0);
-      opacity: 1;
-    }
-    .overlay-content {
-      color: white;
-    }
-    .add-to-cart-button {
-      background-color: rgba(239, 203, 0);
-      color: black; 
-      padding: 0.5rem 1rem;
-      border: none; 
-      cursor: pointer;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-      margin-top: 1rem;
-      position: relative;
-    }
-    .add-to-cart-button::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: -4px; 
-      width: 100%;
-      height: 4px;
-      background-color: #b8860b; 
-      transform: scaleX(0); 
-      transform-origin: center; 
-      transition: transform 0.3s ease; 
-    }
-    .add-to-cart-button:hover::before {
-      transform: scaleX(1); 
-    }
-    .product-card:hover .add-to-cart-button {
-      opacity: 1;
-    }
-    .custom-button {
-            position: relative;
-            display: inline-block;
-            padding: 0.75rem 1.5rem;
-            color: black;
-            background-color: 4; 
-            border: 3px solid #FBBF24;
-            border-radius: 2rem; 
-            overflow: hidden;
-            z-index: 1;
-            cursor: pointer;
-            transition: color 0.4s ease;
-        }
-
-        .custom-button::before {
-            content: "";
-            position: absolute;
-            top: 0%;
-            left: 0%;
-            width: 0%;
-            height: 0%;
-            background-color: #D97706; 
-            transition: width 0.9s;
-            border-radius: 100%;
-            z-index: -1;
-            transform: translate(-50%, -50%);
-        }
-
-        .custom-button:hover::before {
-            width: 100%;
-            height: 100%;
-            top: 50%;
-            left: 50%;
-            border-radius: 0;
-        }
-
-        .custom-button:hover {
-            color: white;
-        }
-  </style>
+    <script src="../js/specificUserHomePageJS/specificUserHomePage.js"></script>
 </head>
+
 <header class="sticky top-0 z-50">
   <nav class="bg-gray-200 border-gray-200 dark:border-gray-600 dark:bg-gray-900">
       <div class="flex flex-wrap justify-between items-center mx-auto max-w-screen-xl p-4">
@@ -345,6 +26,7 @@
               <img src="https://e4dmf5ahtyo.exactdn.com/wp-content/uploads/2020/10/site-logo.png?strip=all&lossy=1&ssl=1" class="h-9" alt="" />
           </a>
           <div class="flex items-center space-x-4">
+              
             <!-- Shopping cart button with item count -->
             <button onclick="toggleShoppingCart()" type="button" class="text-black justify-center hover:text-yellow-500 relative">
               <svg class="w-10 h-10" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -352,6 +34,8 @@
               </svg>
               <span id="cartCount" class="absolute -top-2 -right-3 h-6 w-6 bg-red-500 rounded-full flex items-center justify-center text-white text-lg">0</span>
           </button>
+          
+
 <!-- Shopping cart panel -->
 <div id="shopping-cart" class="hidden fixed inset-0 overflow-hidden z-50">
   <div class="absolute inset-0 overflow-hidden">
@@ -399,6 +83,11 @@
       </div>
   </div>
 </div>
+
+          
+          
+
+   
               <button onclick="toggleDrawer()" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-black rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600" aria-controls="mega-menu-full-image" aria-expanded="false">
                   <span class="sr-only">Open main menu</span>
                   <span></span>
@@ -435,12 +124,24 @@
         </div>
       </div>
   </nav>
+  <!-- Shopping cart count display -->
+<!-- Shopping cart count display -->
+
+
+
+
+
+
 </header>
 <body class="bg-gray-300">
+  
+
 <div id="default-carousel" class="relative w-full" data-carousel="slide">
+
   <div class="relative h-56 overflow-hidden rounded-lg md:h-96">
+ 
        <div class="hidden duration-2000 ease-in-out" data-carousel-item>
-        <img src="../pictures/sushi6.jpg" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
+        <img src="../sushi6.jpg" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
         <div
           x-data="{
             text: '',
@@ -500,7 +201,7 @@
       </div>
     
       <div class="hidden duration-2000 ease-in-out" data-carousel-item>
-          <img src="../pictures/sushi2.jpg" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
+          <img src="../sushi2.jpg" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
           <div
         x-data="{
           text: '',
@@ -569,7 +270,7 @@
       </div>
 
       <div class="hidden duration-2000 ease-in-out" data-carousel-item>
-          <img src="../pictures/sushi3.jpg" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
+          <img src="../sushi3.jpg" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
           <div
         x-data="{
           text: '',
@@ -638,7 +339,7 @@
       </div>
 
       <div class="hidden duration-2000 ease-in-out" data-carousel-item>
-          <img src="../pictures/sushi4.png" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
+          <img src="../sushi4.png" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
           <div
           x-data="{
             text: '',
@@ -697,7 +398,7 @@
         </div>
         </div>
       <div class="hidden duration-2000 ease-in-out" data-carousel-item>
-          <img src="../pictures/sushi5.png" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
+          <img src="../sushi5.png" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
           <div
           x-data="{
             text: '',
@@ -828,7 +529,7 @@
       <ul class="glide__slides whitespace-no-wrap flex-no-wrap flex w-10 overflow-hidden p-0 pb-0">
           <li class="glide__slide">
             <div class="product-card bg-green-500 mx-4 my-8 md:mx-2 lg:mx-4 xl:mx-6">
-              <img class="product-image" src="../pictures/sushi4.png" alt="Sashimi">
+              <img class="product-image" src="../sushi4.png" alt="Sashimi">
               <h2 class="italic text-white font-extrabold font-serif mt-3 text-xl capitalize">Mix Sushi</h2>
               <p class="text-white font-extrabold font-sans text-lg">₱700</p>
               <p class="text-gray-300 font-extrabold text-xl mt-2 ml-1 inline-block">Try it now</p>
@@ -840,7 +541,7 @@
           </li>
           <li class="glide__slide">
             <div class="product-card bg-green-500 mx-4 my-8 md:mx-2 lg:mx-4 xl:mx-6">
-              <img class="product-image" src="../pictures/sushi2.jpg" alt="Sashimi">
+              <img class="product-image" src="../sushi2.jpg" alt="Sashimi">
               <h2 class="italic text-white font-extrabold font-serif mt-3 text-xl capitalize">Maki Fiesta</h2>
               <p class="text-white font-extrabold font-sans text-lg">₱1000</p>
               <p class="text-gray-300 font-extrabold text-xl mt-2 ml-1 inline-block">Try it now</p>
@@ -852,7 +553,7 @@
           </li>
           <li class="glide__slide">
             <div class="product-card bg-green-500 mx-4 my-8 md:mx-2 lg:mx-4 xl:mx-6">
-              <img class="product-image" src="../pictures/sushi3.jpg" alt="Sashimi">
+              <img class="product-image" src="../sushi3.jpg" alt="Sashimi">
               <h2 class="italic text-white font-extrabold font-serif mt-3 text-xl capitalize">Mix Sashimi</h2>
               <p class="text-white font-extrabold font-sans text-lg">₱500</p>
               <p class="text-gray-300 font-extrabold text-xl mt-2 ml-1 inline-block">Try it now</p>
@@ -864,7 +565,7 @@
           </li>
           <li class="glide__slide">
             <div class="product-card bg-green-500 mx-4 my-8 md:mx-2 lg:mx-4 xl:mx-6">
-              <img class="product-image" src="../pictures/sushi6.jpg" alt="Sashimi">
+              <img class="product-image" src="../sushi6.jpg" alt="Sashimi">
               <h2 class="italic text-white font-extrabold font-serif mt-3 text-xl capitalize">Chapchae</h2>
               <p class="text-white font-extrabold font-sans text-lg">₱250</p>
               <p class="text-gray-300 font-extrabold text-xl mt-2 ml-1 inline-block">Try it now</p>
@@ -876,7 +577,7 @@
           </li>
           <li class="glide__slide">
             <div class="product-card bg-green-500 mx-4 my-8 md:mx-2 lg:mx-4 xl:mx-6">
-              <img class="product-image" src="../pictures/sushi1.jpg" alt="Sashimi">
+              <img class="product-image" src="../sushi1.jpg" alt="Sashimi">
               <h2 class="italic text-white font-extrabold font-serif mt-3 text-xl capitalize">Jappy Chicken</h2>
               <p class="text-white font-extrabold font-sans text-lg">₱400</p>
               <p class="text-gray-300 font-extrabold text-xl mt-2 ml-1 inline-block">Try it now</p>
@@ -888,7 +589,7 @@
           </li>
           <li class="glide__slide">
             <div class="product-card bg-green-500 mx-4 my-8 md:mx-2 lg:mx-4 xl:mx-6">
-              <img class="product-image" src="../pictures/sushi4.png" alt="Sashimi">
+              <img class="product-image" src="../sushi4.png" alt="Sashimi">
               <h2 class="italic text-white font-extrabold font-serif mt-3 text-xl capitalize">Meaty Sushi</h2>
               <p class="text-white font-extrabold font-sans text-lg">₱350</p>
               <p class="text-gray-300 font-extrabold text-xl mt-2 ml-1 inline-block">Try it now</p>
@@ -972,7 +673,7 @@ class="flex items-center justify-center mx-auto text-center max-w-7xl">
   <div class="flex flex-wrap justify-center">
  
   <div class="product-card bg-yellow-500 mx-4 my-8 md:mx-2 lg:mx-4 xl:mx-6">
-    <img class="product-image" src="../pictures/sushi1.jpg" alt="Sashimi">
+    <img class="product-image" src="../sushi1.jpg" alt="Sashimi">
     <h2 class="italic text-white font-extrabold font-serif mt-3 text-xl capitalize">Maki Overload</h2>
     <p class="text-white font-extrabold font-sans text-lg">₱400 Only</p>
     <p class="text-gray-300 font-extrabold text-xl mt-2 ml-1 inline-block">Try it now</p>
@@ -984,7 +685,7 @@ class="flex items-center justify-center mx-auto text-center max-w-7xl">
 
  
   <div class="product-card bg-yellow-500 mx-4 my-8 md:mx-2 lg:mx-4 xl:mx-6">
-    <img class="product-image" src="../pictures/sushi6.jpg" alt="Sashimi">
+    <img class="product-image" src="../sushi6.jpg" alt="Sashimi">
     <h2 class="italic text-white font-extrabold font-serif mt-3 text-xl capitalize">Sashimi Boat</h2>
     <p class="text-white font-extrabold font-sans text-lg">₱350 Only</p>
     <p class="text-gray-300 font-extrabold text-xl mt-2 ml-1 inline-block">Try it now</p>
@@ -995,7 +696,7 @@ class="flex items-center justify-center mx-auto text-center max-w-7xl">
   </div>
 
   <div class="product-card bg-yellow-500 mx-4 my-8 md:mx-2 lg:mx-4 xl:mx-6">
-    <img class="product-image" src="../pictures/sushi2.jpg" alt="Sashimi">
+    <img class="product-image" src="../sushi2.jpg" alt="Sashimi">
     <h2 class="italic text-white font-extrabold font-serif mt-3 text-xl capitalize">Lumpia (16pcs)</h2>
     <p class="text-white font-extrabold font-sans text-lg">₱300 Only</p>
     <p class="text-gray-300 font-extrabold text-xl mt-2 ml-1 inline-block">Try it now</p>
@@ -1007,7 +708,7 @@ class="flex items-center justify-center mx-auto text-center max-w-7xl">
 
 
   <div class="product-card bg-yellow-500 mx-4 my-8 md:mx-2 lg:mx-4 xl:mx-6">
-    <img class="product-image" src="../pictures/sushi4.png" alt="Sashimi">
+    <img class="product-image" src="../sushi4.png" alt="Sashimi">
     <h2 class="italic text-white font-extrabold font-serif mt-3 text-xl capitalize">Carbonara</h2>
     <p class="text-white font-extrabold font-sans text-lg">₱200 Only</p>
     <p class="text-gray-300 font-extrabold text-xl mt-2 ml-1 inline-block">Try it now</p>
@@ -1023,7 +724,12 @@ class="flex items-center justify-center mx-auto text-center max-w-7xl">
   <div class="text-center">
     <a href="Menu.html" class="text-2xl font-extrabold animation-name: fadeInUp font-serif custom-button">Explore Menu</a>
   </div>
+  
+  
+  
+
 <footer class="text-slate-400">
+ 
   <div class="pt-4 pb-4 text-sm border-t-2 border-yellow-600 bg-green-600">
     <center><img class="ml-4" src="https://e4dmf5ahtyo.exactdn.com/wp-content/uploads/2020/10/site-logo.png?strip=all&lossy=1&ssl=1" alt=""></center>
     <br>
