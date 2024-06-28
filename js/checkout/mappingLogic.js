@@ -227,16 +227,16 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function updateTotal() {
         let total = storedTotal + (pickupCheckbox.checked ? 0 : deliveryFee);
-
+    
         if (isPercentageDiscount) {
             voucherDiscount = total * 0.20; // Apply 20% discount
         }
-
+    
         total -= voucherDiscount;
-
+    
         document.getElementById('subtotal').textContent = `₱${storedTotal.toFixed(2)}`;
         document.getElementById('total').textContent = `₱${total.toFixed(2)}`;
-
+    
         // Display voucher row if voucher discount applied
         if (voucherDiscount > 0) {
             voucherFeeRow.classList.remove('hidden');
@@ -244,7 +244,11 @@ document.addEventListener('DOMContentLoaded', function() {
         } else {
             voucherFeeRow.classList.add('hidden');
         }
+    
+        // Update cart total in localStorage
+        localStorage.setItem("cartTotal", total);
     }
+    
 
     pickupCheckbox.addEventListener('change', function() {
         if (pickupCheckbox.checked) {
@@ -285,34 +289,45 @@ document.addEventListener('DOMContentLoaded', function() {
     updateTotal();
 
     // Voucher code application logic
-    document.getElementById('voucher-form').addEventListener('submit', function(event) {
-        event.preventDefault();
-        let voucherCode = document.getElementById('voucher').value.trim();
+ // Voucher code application logic
+ document.getElementById('voucher-form').addEventListener('submit', function(event) {
+    event.preventDefault();
+    let voucherCode = document.getElementById('voucher').value.trim();
 
-        if (voucherApplied) {
-            alert('Only one voucher is allowed per payment.');
-            document.getElementById('voucher').value = ''; // Reset the input field
-            return;
-        }
-
-        // Example voucher logic
-        if (voucherCode === 'SAVE100') {
-            voucherDiscount = 100; // Set voucher discount amount to ₱100
-            isPercentageDiscount = false;
-            voucherApplied = true;
-        } else if (voucherCode === 'SAVE20PERCENT') {
-            voucherDiscount = 0; // Reset voucher discount
-            isPercentageDiscount = true; // Set flag for percentage discount
-            voucherApplied = true;
-        } else {
-            alert('Invalid voucher code. Please try again.');
-            isPercentageDiscount = false;
-            voucherDiscount = 0;
-        }
-
-        updateTotal(); // Update total with voucher discount applied
+    // Check if voucher is already applied
+    if (localStorage.getItem('voucherApplied') === 'true') {
+        alert('Voucher already applied. Only one voucher is allowed per payment.');
         document.getElementById('voucher').value = ''; // Reset the input field
-    });
+        return;
+    }
+
+    // Example voucher logic
+    if (voucherCode === 'SAVE100') {
+        voucherDiscount = 100; // Set voucher discount amount to ₱100
+        isPercentageDiscount = false;
+        voucherApplied = true;
+        localStorage.setItem('voucherApplied', 'true'); // Store voucher status in localStorage
+        localStorage.setItem('voucherDiscount', voucherDiscount); // Store voucher discount in localStorage
+    } else if (voucherCode === 'SAVE20PERCENT') {
+        voucherDiscount = 0; // Reset voucher discount
+        isPercentageDiscount = true; // Set flag for percentage discount
+        voucherApplied = true;
+        localStorage.setItem('voucherApplied', 'true'); // Store voucher status in localStorage
+        // Calculate percentage discount and store in localStorage
+        const storedTotal = parseFloat(localStorage.getItem('cartTotal')) || 0;
+        voucherDiscount = storedTotal * 0.20;
+        localStorage.setItem('voucherDiscount', voucherDiscount);
+    } else {
+        alert('Invalid voucher code. Please try again.');
+        isPercentageDiscount = false;
+        voucherDiscount = 0;
+    }
+
+    updateTotal(); // Update total with voucher discount applied
+
+    document.getElementById('voucher').value = ''; // Reset the input field
+});
+
 
     // Event listener for the checkbox to use other address
     document.getElementById('useOtherAddress').addEventListener('change', function() {
@@ -338,6 +353,7 @@ document.addEventListener('DOMContentLoaded', function() {
         updateTotal();
     });
 });
+
 
 // Function to restrict past dates and times
 function restrictPastDatesAndTimes() {

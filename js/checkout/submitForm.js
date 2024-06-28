@@ -13,11 +13,17 @@ function submitForm() {
         const fullAddress = document.getElementById("fullAddress").value;
         const pinAddress = document.getElementById("pinAddress").value;
         const date = document.getElementById("date-picker").value;
+        const time = document.getElementById("time").value;
+
 
         // selected branch
         const selectBranch = document.getElementById('branch');
         const selectedBranch = selectBranch.value;
         console.log(selectedBranch);
+
+        // Get the voucher discount from localStorage
+         let voucherDiscount = parseFloat(localStorage.getItem("voucherDiscount")) || 0;
+         voucherDiscount *= 100; //convert to centavos
 
 
         // GET THE CART ITEMS FROM LOCAL STORAGE
@@ -48,6 +54,9 @@ function submitForm() {
                 selectedBranch,
                 deliveryFee,
                 cartItemsConverted,
+                time,
+                date,
+                voucherDiscount  // Include the voucher discount
             }),
             headers: {
                 "Content-Type": "application/json",

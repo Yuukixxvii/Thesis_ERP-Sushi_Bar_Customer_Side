@@ -646,36 +646,6 @@
 
     // Initially calculate and update the total
     updateTotal();
-    
-    // Voucher code application logic
-    document.getElementById('voucher-form').addEventListener('submit', function(event) {
-        event.preventDefault();
-        let voucherCode = document.getElementById('voucher').value.trim();
-
-        if (voucherApplied) {
-            alert('Only one voucher is allowed per payment.');
-            document.getElementById('voucher').value = ''; // Reset the input field
-            return;
-        }
-
-        // Example voucher logic
-        if (voucherCode === 'SAVE100') {
-            voucherDiscount = 100; // Set voucher discount amount to ₱100
-            isPercentageDiscount = false;
-            voucherApplied = true;
-        } else if (voucherCode === 'SAVE20PERCENT') {
-            voucherDiscount = 0; // Reset voucher discount
-            isPercentageDiscount = true; // Set flag for percentage discount
-            voucherApplied = true;
-        } else {
-            alert('Invalid voucher code. Please try again.');
-            isPercentageDiscount = false;
-            voucherDiscount = 0;
-        }
-
-        updateTotal(); // Update total with voucher discount applied
-        document.getElementById('voucher').value = ''; // Reset the input field
-    });
 
     // Event listener for the checkbox to use other address
     document.getElementById('useOtherAddress').addEventListener('change', function() {

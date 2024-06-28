@@ -41,71 +41,81 @@ function generateReference(prefix = "REF-") {
 
 
 router.post("/", async (req, res) => {
-    const requestBody  = req.body;
-
+    const requestBody = req.body;
     console.log(requestBody);
 
-    const deliveryFee = requestBody.deliveryFee;
+    const deliveryFee = parseFloat(requestBody.deliveryFee) || 0;
     console.log(deliveryFee);
     const cartItemsObject = requestBody.cartItemsConverted;
+    const voucherDiscount = parseFloat(requestBody.voucherDiscount) || 0;
 
-    const cartItemsArray = cartItemsObject.map(item => ({
-        currency: 'PHP',
-        amount: item.price,
-        name: item.name,
-        quantity: item.quantity,
-    }));
+    let totalItemAmount = 0;
 
-     // Adding delivery fee as a line item
-     cartItemsArray.push({
+    // Calculate the total amount of cart items
+    cartItemsObject.forEach(item => {
+        totalItemAmount += item.price * item.quantity;
+    });
+
+    // Proportionally distribute the discount among the items
+    const cartItemsArray = cartItemsObject.map(item => {
+        const itemAmount = item.price * item.quantity;
+        const discountProportion = (itemAmount / totalItemAmount) * voucherDiscount;
+        const discountedAmount = itemAmount - discountProportion;
+        return {
+            currency: 'PHP',
+            amount: Math.round(discountedAmount / item.quantity), // Divide discounted amount back to item price
+            name: item.name,
+            quantity: item.quantity,
+        };
+    });
+
+    // Adding delivery fee as a line item
+    cartItemsArray.push({
         currency: 'PHP',
         amount: deliveryFee * 100, // Convert delivery fee to centavos
         name: 'Delivery Fee',
         quantity: 1,
     });
 
-
     const options = {
-    method: 'POST',
-    url: 'https://api.paymongo.com/v1/checkout_sessions',
-    headers: {
-        accept: 'application/json',
-        'Content-Type': 'application/json',
-        authorization: `Basic ${paymongoKey}`
-    },
-    data: {
+        method: 'POST',
+        url: 'https://api.paymongo.com/v1/checkout_sessions',
+        headers: {
+            accept: 'application/json',
+            'Content-Type': 'application/json',
+            authorization: `Basic ${paymongoKey}`
+        },
         data: {
-        attributes: {
-            billing: {
-                name: requestBody.firstName,
-                email: requestBody.email,
-                phone: requestBody.phone
-            },
-
-            send_email_receipt: true,
-            show_description: true,
-            show_line_items: true,
-            cancel_url: failURL,
-            line_items: cartItemsArray,
-            payment_method_types: [
-                'gcash',
-                'card',
-                'dob',
-                'dob_ubp',
-                'grab_pay',
-                'paymaya',
-                'brankas_bdo',
-                'brankas_landbank',
-                'brankas_metrobank'
-            ],
-
-            reference_number: generateReference(),
-            success_url: successURL,
-            statement_descriptor: 'Gryn Wasabi Sushi Bar',
-            description: 'This is your online receipt.'
+            data: {
+                attributes: {
+                    billing: {
+                        name: requestBody.firstName,
+                        email: requestBody.email,
+                        phone: requestBody.phoneNumber
+                    },
+                    send_email_receipt: true,
+                    show_description: true,
+                    show_line_items: true,
+                    cancel_url: failURL,
+                    line_items: cartItemsArray,
+                    payment_method_types: [
+                        'gcash',
+                        'card',
+                        'dob',
+                        'dob_ubp',
+                        'grab_pay',
+                        'paymaya',
+                        'brankas_bdo',
+                        'brankas_landbank',
+                        'brankas_metrobank'
+                    ],
+                    reference_number: generateReference(),
+                    success_url: successURL,
+                    statement_descriptor: 'Gryn Wasabi Sushi Bar',
+                    description: 'This is your online receipt.'
+                }
+            }
         }
-        }
-    }
     };
 
     axios
@@ -120,12 +130,19 @@ router.post("/", async (req, res) => {
         });
     })
     .catch(function (error) {
-        console.log(error);
+        if (error.response) {
+            console.log('Error data:', error.response.data);
+            console.log('Error status:', error.response.status);
+            console.log('Error headers:', error.response.headers);
+            res.status(error.response.status).send(error.response.data);
+        } else if (error.request) {
+            console.log('Error request:', error.request);
+            res.status(500).send('No response received from PayMongo');
+        } else {
+            console.log('Error message:', error.message);
+            res.status(500).send(error.message);
+        }
     });
-
-
-
-
 });
 
 
