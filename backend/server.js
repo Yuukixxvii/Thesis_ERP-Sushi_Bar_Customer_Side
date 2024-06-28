@@ -14,9 +14,13 @@ app.use('/checkIfMenuAvailable', checkIfMenuAvailable);
 const { router: createCheckoutSession } = require('./processPayment/checkoutSession');
 app.use('/createCheckoutSession', createCheckoutSession);
 
-// create user
+// get payment id
 const getPaymentIntent = require('./processPayment/checkPaymentIntent');
 app.use('/getPaymentIntent', getPaymentIntent);
+
+// get payment id
+const deductIngredients = require('./deductionOfStocks/deductionToInventory');
+app.use('/deductIngredients', deductIngredients);
 
 // create user
 const createUsers = require('./createUser/createUser');

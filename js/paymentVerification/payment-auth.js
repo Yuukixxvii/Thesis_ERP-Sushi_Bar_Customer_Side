@@ -60,6 +60,21 @@ function isOrderPaid() {
 
 
                     await addDoc(ordersCollectionRef, orderData);
+                    // deduct the ingredients here.
+                    fetch('/deductIngredients', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ cartItems: cartItemsConverted })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        console.log(data.message);
+                    })
+                    .catch(error => {
+                        console.error('Error deducting ingredients:', error);
+                    });
                     // Clears the local storage
                     localStorage.clear();
                 }

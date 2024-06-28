@@ -29,9 +29,6 @@ document.addEventListener("DOMContentLoaded", function () {
     let sushiCakeShapes = document.getElementById("sushiCakeShapes");
 
 
-    sushiFiesta.addEventListener('click', () => {
-        generateListItems(listOfCategory.sushiFiesta);
-    });
     // anchor tag click events
     pureCaliforniaBtn.addEventListener('click', () => generateListItems(listOfCategory.pureCaliforniaMaki));
     sushiFiestaBtn.addEventListener('click', () => generateListItems(listOfCategory.sushiFiesta));
