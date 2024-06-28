@@ -12,6 +12,7 @@ function submitForm() {
         const phoneNumber = document.getElementById("phoneNumber").value;
         const fullAddress = document.getElementById("fullAddress").value;
         const pinAddress = document.getElementById("pinAddress").value;
+        const date = document.getElementById("date-picker").value;
 
         // selected branch
         const selectBranch = document.getElementById('branch');

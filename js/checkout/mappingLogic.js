@@ -345,34 +345,6 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
-// function setMinDate(inputId) {
-//     const input = document.getElementById(inputId);
-//     const today = new Date();
-//     const yyyy = today.getFullYear();
-//     const mm = String(today.getMonth() + 1).padStart(2, '0');
-//     const dd = String(today.getDate()).padStart(2, '0');
-//     const minDate = `${yyyy}-${mm}-${dd}`;
-//     input.setAttribute('min', minDate);
-// }
-
-// setMinDate('pickupDate');
-// setMinDate('deliveryDate');
-
-// Function to validate time and show alert if time is outside allowed range
-// function validateTime(inputId, minTime, maxTime) {
-//     const input = document.getElementById(inputId);
-//     input.addEventListener('input', function() {
-//         const time = input.value;
-//         if (time < minTime || time > maxTime) {
-//             alert(`Please select a time between ${minTime} and ${maxTime}`);
-//             input.value = '';
-//         }
-//     });
-// }
-
-// validateTime('pickupTime', '09:00', '17:00');
-// validateTime('deliveryTime', '09:00', '17:00');
-
 // Function to restrict past dates and times
 function restrictPastDatesAndTimes() {
     const datePickers = document.querySelectorAll('input[type="date"]');

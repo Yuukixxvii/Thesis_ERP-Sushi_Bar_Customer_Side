@@ -11,10 +11,14 @@
     <link href="../css/allCSS/checkout.css" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.4.2/cdn.min.js" defer></script>
     <script src="../node_modules/flowbite/dist/flowbite.min.js"></script>
+    <script src="../node_modules/flowbite/dist/datepicker.js"></script>
     <script src="../node_modules/kutty/dist/kutty.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.0.2/glide.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.4.1/glide.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.4.1/css/glide.core.min.css">
+    <link rel="stylesheet" href="../node_modules/flatpickr/dist/flatpickr.min.css" />
+    <script src="../node_modules/flatpickr/dist/flatpickr.js"></script>
+
 </head>
 <header class="sticky top-0 z-50">
   <nav class="bg-gray-200 border-gray-200 dark:border-gray-600 dark:bg-gray-900">
@@ -210,14 +214,23 @@
                         <br>
                         <div id="pickupFields">
                           <br>
-                          <label for="date" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white">Select Date:</label>
+                          <label for="date-picker" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white">Select Date:</label>
                           <div class="relative max-w-sm">
                               <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
                                   <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
                                       <path d="M20 4a2 2 0 0 0-2-2h-2V1a1 1 0 0 0-2 0v1h-3V1a1 1 0 0 0-2 0v1H6V1a1 1 0 0 0-2 0v1H2a2 2 0 0 0-2 2v2h20V4ZM0 18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8H0v10Zm5-8h10a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2Z" />
                                   </svg>
                               </div>
-                              <input datepicker datepicker-buttons datepicker-autoselect-today type="text" id="pickupDate" class="text-center bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full ps-10 p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Select Pickup Date">
+ 
+                        <div class="relative h-10 w-full min-w-[200px]">
+
+                          <input
+                            id="date-picker"
+                            class="peer h-full w-full rounded-[7px] border border-blue-gray-200 border-t-transparent bg-transparent px-3 py-2.5 font-sans text-sm font-normal text-blue-gray-700 outline outline-0 transition-all placeholder-shown:border placeholder-shown:border-blue-gray-200 placeholder-shown:border-t-blue-gray-200 focus:border-2 focus:border-gray-900 focus:border-t-transparent focus:outline-0 disabled:border-0 disabled:bg-blue-gray-50"
+                            placeholder="Pick the date"
+                          />
+
+                        </div>
                           </div>
                           <br>
                           <form>
@@ -369,6 +382,9 @@
       <br>
       <br>
 </body>
+
+<script type="module" src="../js/checkout/datepickerLogic.js"></script>
+
 <script type="module" src="../js/checkout/mappingLogic.js"></script>
 <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
       <script type="module">
@@ -508,8 +524,7 @@
             pinnedLocation.bindPopup(showNearestBranches(distances)).openPopup();
             setNearestBranch(distances);
 
-            // Hide delivery form and reset delivery fee
-            hideDeliveryForm();
+
         });
     });
 
@@ -619,14 +634,12 @@
                 alert('Geolocation failed: ' + error.message);
             });
         } else {
-            hideDeliveryForm();
             updateTotal();
         }
     });
 
     document.getElementById('branch').addEventListener('change', function() {
         // Hide delivery form and reset delivery fee
-        hideDeliveryForm();
         resetDeliveryFee();
         updateTotal();
     });
@@ -684,41 +697,12 @@
             manualPinningEnabled = true; // Enable manual pinning
         }
 
-        // Hide delivery form and reset delivery fee
-        hideDeliveryForm();
         resetDeliveryFee();
         updateTotal();
         submitForm();
     });
 });
 
-// function setMinDate(inputId) {
-//         const input = document.getElementById(inputId);
-//         const today = new Date();
-//         const yyyy = today.getFullYear();
-//         const mm = String(today.getMonth() + 1).padStart(2, '0');
-//         const dd = String(today.getDate()).padStart(2, '0');
-//         const minDate = `${yyyy}-${mm}-${dd}`;
-//         input.setAttribute('min', minDate);
-//     }
-
-//     setMinDate('pickupDate');
-//     setMinDate('deliveryDate');
-
-    // Function to validate time and show alert if time is outside allowed range
-    // function validateTime(inputId, minTime, maxTime) {
-    //     const input = document.getElementById(inputId);
-    //     input.addEventListener('input', function() {
-    //         const time = input.value;
-    //         if (time < minTime || time > maxTime) {
-    //             alert(`Please select a time between ${minTime} and ${maxTime}`);
-    //             input.value = '';
-    //         }
-    //     });
-    // }
-
-    // validateTime('pickupTime', '09:00 AM', '5:00 PM');
-    // validateTime('deliveryTime', '09:00 AM', '5:00 PM');
 
     // Function to restrict past dates and times
     function restrictPastDatesAndTimes() {
