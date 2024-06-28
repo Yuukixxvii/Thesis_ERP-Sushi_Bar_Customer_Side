@@ -181,20 +181,6 @@ function toggleShoppingCart() {
       shoppingCart.classList.toggle("block");
   }
 
-  function updateQuantity(itemId, delta) {
-      var quantityElement = document.getElementById(`quantity-${itemId}`);
-      var quantity = parseInt(quantityElement.innerText);
-      if (quantity + delta > 0) {
-          quantity += delta;
-          quantityElement.innerText = quantity;
-          
-          var price = parseFloat(document.getElementById(`price-${itemId}`).innerText.substring(1));
-          var subtotalElement = document.getElementById('subtotal');
-          var subtotal = parseFloat(subtotalElement.innerText.substring(1));
-          subtotal += delta * price;
-          subtotalElement.innerText = `$${subtotal.toFixed(2)}`;
-      }
-  }
   window.addEventListener('scroll', function() {
 
 var scrollPosition = window.pageYOffset || document.documentElement.scrollTop;

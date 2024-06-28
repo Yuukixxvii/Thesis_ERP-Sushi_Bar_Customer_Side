@@ -15,7 +15,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.0.2/glide.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.4.1/glide.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.4.1/css/glide.core.min.css">
-      <script type="module" src="../js/check-auth.js" defer></script>
 </head>
 <header class="sticky top-0 z-50">
   <nav class="bg-gray-200 border-gray-200 dark:border-gray-600 dark:bg-gray-900">
@@ -183,9 +182,9 @@
                               <label for="branch" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white"> Pickup/Deliver Branch Name </label>
                               <select id="branch" name="branch" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500">
                                   <option value="Las Piñas">Las Piñas Branch</option>
+                                  <option value="Kamias">Kamias Quezon City Branch</option>
                                   <option value="Valenzuela">Valenzuela Branch</option>
-                                  <option value="Kamias, QC">Kamias Quezon City Branch</option>
-                                  <option value="Makati / Pasay">Makati / Pasay Branch</option>
+                                  <option value="Makati / Pasay">Pasay Branch</option>
                                   <option value="Pasig">Pasig Branch</option>
                                   <option value="Mandaluyong">Mandaluyong Branch</option>
                                   <option value="Tunasan / San Pedro">Tunasan / San Pedro Laguna Branch</option>
@@ -196,7 +195,49 @@
                                   <option value="Tagaytay">Tagaytay, Cavite Branch</option>
                                   <option value="Angeles">Angeles, Pampanga Branch</option>
                               </select>
+                          </div>
+                          <br>
+                          <div>
+                            <div class="form-control">
+                                <label class="cursor-pointer label">
+                                    <span class="label-text mr-1 font-extrabold font-serif">Pickup</span>
+                                    <input type="checkbox" id="pickupCheckbox" class="checkbox checkbox-accent mr-8" />
+                                    <span class="label-text mr-1 font-extrabold font-serif">Delivery</span>
+                                    <input type="checkbox" id="deliveryCheckbox" class="checkbox checkbox-accent" />
+                                </label>
                             </div>
+                        </div>
+                        <br>
+                        <div id="pickupFields">
+                          <br>
+                          <label for="date" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white">Select Date:</label>
+                          <div class="relative max-w-sm">
+                              <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+                                  <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+                                      <path d="M20 4a2 2 0 0 0-2-2h-2V1a1 1 0 0 0-2 0v1h-3V1a1 1 0 0 0-2 0v1H6V1a1 1 0 0 0-2 0v1H2a2 2 0 0 0-2 2v2h20V4ZM0 18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8H0v10Zm5-8h10a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2Z" />
+                                  </svg>
+                              </div>
+                              <input datepicker datepicker-buttons datepicker-autoselect-today type="text" id="pickupDate" class="text-center bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full ps-10 p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Select Pickup Date">
+                          </div>
+                          <br>
+                          <form>
+                              <label for="pickupTime" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Select Time:</label>
+                              <div class="relative max-w-sm">
+                                  <input type="time" id="time" class="bg-gray-50 border leading-none border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" min="09:00" max="17:00" value="00:00" />
+                              </div>
+                          </form>
+                      </div>
+                      <br>
+                      <div class="space-y-4 rounded-lg border border-gray-400 bg-transparent sp-4 shadow-sm dark:border-gray-700 dark:bg-gray-800 sm:p-6">
+                        <form class="space-y-4" id="voucher-form" onsubmit="applyVoucherCode(event)">
+                            <div>
+                                <label for="voucher" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white"> Do you have a voucher or gift card? </label>
+                                <input type="text" id="voucher" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500" placeholder="Enter voucher code" />
+                            </div>
+                            <button type="submit" class="flex w-full items-center justify-center rounded-lg bg-gray-200 px-5 py-2.5 text-sm font-extrabold font-serif border-2 border-b-4 border-yellow-500 text-black hover:bg-yellow-700 hover:text-white focus:outline-none focus:ring-4 focus:ring-yellow-400 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">Apply Code</button>
+                        </form>
+                    </div>
+
                           <br>
                           <div class="-my-3 divide-y divide-gray-200 dark:divide-gray-800">
                               <dl class="flex items-center justify-between gap-4 py-3">
@@ -207,6 +248,10 @@
                                   <dt class="text-base font-normal text-gray-900 dark:text-gray-400">Delivery Fee</dt>
                                   <dd class="text-base font-medium text-gray-900 dark:text-white" id="delivery-fee">₱</dd>
                               </dl>
+                              <dl class="flex items-center justify-between gap-4 py-3 hidden" id="voucherFeeRow">
+                                <dt class="text-base font-normal text-gray-900 dark:text-gray-400">Voucher</dt>
+                                <dd class="text-base font-medium text-gray-900 dark:text-white" id="voucher-code">₱</dd>
+                            </dl>
                               <dl class="flex items-center justify-between gap-4 py-3">
                                   <dt class="text-base font-bold text-gray-900 dark:text-white">Total</dt>
                                   <dd class="text-base font-bold text-gray-900 dark:text-white" id="total">₱</dd>
@@ -323,14 +368,424 @@
     </footer>
       <br>
       <br>
-      <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
-      <script>
-        function toggleDrawer() {
-    var drawer = document.getElementById("mega-menu-full-image");
-    drawer.classList.toggle("hidden");
-    drawer.classList.toggle("block");
-        }
-      </script>
-      <script type="module" src="../js/checkout/mappingLogic.js"></script>
 </body>
+<script type="module" src="../js/checkout/mappingLogic.js"></script>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+      <script type="module">
+        import { grynWasabiSushiBarLocations, map } from '../js/checkout/mappingLogic.js'
+          document.addEventListener("DOMContentLoaded", function() {
+    // Initialize the map and set its view to the Philippines
+
+    grynWasabiSushiBarLocations.forEach(function(branch) {
+        L.marker([branch.lat, branch.lon]).addTo(map)
+            .bindPopup(branch.name);
+    });
+
+    function calculateDistances(userLat, userLon, branches) {
+        var userLocation = L.latLng(userLat, userLon);
+        var distances = branches.map(function(branch) {
+            var branchLocation = L.latLng(branch.lat, branch.lon);
+            var distance = userLocation.distanceTo(branchLocation) / 1000; // distance in km
+            return {
+                name: branch.name,
+                distance: distance.toFixed(2)
+            };
+        });
+
+        distances.sort(function(a, b) {
+            return a.distance - b.distance;
+        });
+
+        console.log(distances);
+        return distances;
+    }
+
+    function showNearestBranches(distances) {
+        var message = 'Nearest Gryn Wasabi Sushi Bar\'s branches:<br>';
+        var nearestBranches = distances.slice(0, 2); // Get the two nearest branches
+        nearestBranches.forEach(function(branch) {
+            message += branch.name + ': ' + branch.distance + ' km<br>';
+        });
+        return message;
+    }
+
+    function setNearestBranch(distances) {
+        var nearestBranch = distances[0].name;
+        var branchSelect = document.getElementById('branch');
+        for (var i = 0; i < branchSelect.options.length; i++) {
+            if (branchSelect.options[i].text.includes(nearestBranch)) {
+                branchSelect.selectedIndex = i;
+                break;
+            }
+        }
+
+        // Hide delivery form and reset delivery fee
+        resetDeliveryFee();
+    }
+
+    function geocodeAddress(pinAddress, callback) {
+        var url = `https://nominatim.openstreetmap.org/search?format=json&q=${pinAddress}`;
+        fetch(url)
+            .then(response => response.json())
+            .then(data => {
+                if (data.length > 0) {
+                    callback(data[0]);
+                } else {
+                    alert('Address not found');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+    }
+
+    function reverseGeocode(lat, lon, callback) {
+        var url = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`;
+        fetch(url)
+            .then(response => response.json())
+            .then(data => {
+                callback(data);
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+    }
+
+
+    // Function to reset delivery fee
+    function resetDeliveryFee() {
+        deliveryFee = 0;
+        localStorage.setItem('deliveryFee', deliveryFee);
+        document.getElementById('delivery-fee').textContent = `₱${deliveryFee}`;
+    }
+
+    // Function to handle manual location pinning
+    document.getElementById('pinLocationBtn').addEventListener('click', function(event) {
+        event.preventDefault();
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(function(position) {
+                var userLat = position.coords.latitude;
+                var userLon = position.coords.longitude;
+                var userLocation = L.marker([userLat, userLon]).addTo(map)
+                    .bindPopup('Pinned location')
+                    .openPopup();
+
+                map.setView([userLat, userLon], 13);
+
+                var distances = calculateDistances(userLat, userLon, grynWasabiSushiBarLocations);
+                userLocation.bindPopup(showNearestBranches(distances)).openPopup();
+                setNearestBranch(distances);
+
+                // Reverse geocode to set the address input
+                reverseGeocode(userLat, userLon, function(data) {
+                    document.getElementById('pinAddress').value = data.display_name;
+                });
+
+                if (deliveryCheckbox.checked) {
+                    calculateDeliveryFee(userLat, userLon);
+                    updateTotal();
+                }
+            }, function(error) {
+                alert('Geolocation failed: ' + error.message);
+            });
+        } else {
+            alert('Geolocation is not supported by this browser.');
+        }
+    });
+
+    // Event listener for the address input
+    document.getElementById('city').addEventListener('change', function() {
+        var pinAddress = this.value;
+        geocodeAddress(pinAddress, function(result) {
+            var lat = result.lat;
+            var lon = result.lon;
+            map.setView([lat, lon], 13);
+            var pinnedLocation = L.marker([lat, lon]).addTo(map)
+                .bindPopup('Pinned location')
+                .openPopup();
+
+            var distances = calculateDistances(lat, lon, grynWasabiSushiBarLocations);
+            pinnedLocation.bindPopup(showNearestBranches(distances)).openPopup();
+            setNearestBranch(distances);
+
+            // Hide delivery form and reset delivery fee
+            hideDeliveryForm();
+        });
+    });
+
+    // Add a click event listener to the map
+    let manualPinningEnabled = true; // Flag to enable/disable manual pinning
+    map.on('click', function(e) {
+        if (!manualPinningEnabled) return; // Prevent manual pinning if disabled
+
+        var userLat = e.latlng.lat;
+        var userLon = e.latlng.lng;
+        var userLocation = L.marker([userLat, userLon]).addTo(map)
+            .bindPopup('Pinned location')
+            .openPopup();
+
+        var distances = calculateDistances(userLat, userLon, grynWasabiSushiBarLocations);
+        userLocation.bindPopup(showNearestBranches(distances)).openPopup();
+        setNearestBranch(distances);
+
+        // Reverse geocode to set the address input
+        reverseGeocode(userLat, userLon, function(data) {
+            document.getElementById('pinAddress').value = data.display_name;
+        });
+
+        if (deliveryCheckbox.checked) {
+            calculateDeliveryFee(userLat, userLon);
+            updateTotal();
+        }
+    });
+
+    const storedTotal = parseFloat(localStorage.getItem('cartTotal')) || 0;
+    let deliveryFee = 0; // Initialize delivery fee
+    let voucherDiscount = 0; // Initialize voucher discount
+    let isPercentageDiscount = false; // Flag to determine if the discount is percentage-based
+    let voucherApplied = false; // Flag to check if a voucher has been applied
+
+    const pickupCheckbox = document.getElementById('pickupCheckbox');
+    const deliveryCheckbox = document.getElementById('deliveryCheckbox');
+    const pickupFields = document.getElementById('pickupFields');
+    const deliveryFeeRow = document.getElementById('deliveryFeeRow');
+    const voucherFeeRow = document.getElementById('voucherFeeRow'); // Added for voucher display
+
+    function calculateDeliveryFee(userLat, userLon) {
+    const branchIndex = document.getElementById('branch').selectedIndex;
+    const selectedBranch = grynWasabiSushiBarLocations[branchIndex];
+    const branchLocation = L.latLng(selectedBranch.lat, selectedBranch.lon);
+
+    // Calculate distance in kilometers
+    const distance = L.latLng(userLat, userLon).distanceTo(branchLocation) / 1000;
+
+    // Calculate delivery fee based on distance
+    if (distance <= 10) {
+        deliveryFee = 50; // Base fee
+    } else {
+        const extraDistance = distance - 10;
+        const additionalFee = Math.ceil(extraDistance / 10) * 50;
+        deliveryFee = 50 + additionalFee;
+    }
+
+    localStorage.setItem('deliveryFee', deliveryFee);
+    document.getElementById('delivery-fee').textContent = `₱${deliveryFee}`;
+}
+
+
+    function updateTotal() {
+        let total = storedTotal + (pickupCheckbox.checked ? 0 : deliveryFee);
+
+        if (isPercentageDiscount) {
+            voucherDiscount = total * 0.20; // Apply 20% discount
+        }
+
+        total -= voucherDiscount;
+
+        document.getElementById('subtotal').textContent = `₱${storedTotal.toFixed(2)}`;
+        document.getElementById('total').textContent = `₱${total.toFixed(2)}`;
+
+        // Display voucher row if voucher discount applied
+        if (voucherDiscount > 0) {
+            voucherFeeRow.classList.remove('hidden');
+            document.getElementById('voucher-code').textContent = `-₱${voucherDiscount.toFixed(2)}`;
+        } else {
+            voucherFeeRow.classList.add('hidden');
+        }
+    }
+
+    pickupCheckbox.addEventListener('change', function() {
+        if (pickupCheckbox.checked) {
+            deliveryCheckbox.checked = false;
+            pickupFields.classList.remove('hidden');
+            resetDeliveryFee();
+        }
+        updateTotal();
+    });
+
+    deliveryCheckbox.addEventListener('change', function() {
+        if (deliveryCheckbox.checked) {
+            pickupCheckbox.checked = false;
+            // pickupFields.classList.add('hidden');
+            pickupFields.classList.remove('hidden');
+
+            // Call calculateDeliveryFee with user's location
+            navigator.geolocation.getCurrentPosition(function(position) {
+                var userLat = position.coords.latitude;
+                var userLon = position.coords.longitude;
+                calculateDeliveryFee(userLat, userLon);
+                updateTotal();
+            }, function(error) {
+                alert('Geolocation failed: ' + error.message);
+            });
+        } else {
+            hideDeliveryForm();
+            updateTotal();
+        }
+    });
+
+    document.getElementById('branch').addEventListener('change', function() {
+        // Hide delivery form and reset delivery fee
+        hideDeliveryForm();
+        resetDeliveryFee();
+        updateTotal();
+    });
+
+    // Initially calculate and update the total
+    updateTotal();
+    
+    // Voucher code application logic
+    document.getElementById('voucher-form').addEventListener('submit', function(event) {
+        event.preventDefault();
+        let voucherCode = document.getElementById('voucher').value.trim();
+
+        if (voucherApplied) {
+            alert('Only one voucher is allowed per payment.');
+            document.getElementById('voucher').value = ''; // Reset the input field
+            return;
+        }
+
+        // Example voucher logic
+        if (voucherCode === 'SAVE100') {
+            voucherDiscount = 100; // Set voucher discount amount to ₱100
+            isPercentageDiscount = false;
+            voucherApplied = true;
+        } else if (voucherCode === 'SAVE20PERCENT') {
+            voucherDiscount = 0; // Reset voucher discount
+            isPercentageDiscount = true; // Set flag for percentage discount
+            voucherApplied = true;
+        } else {
+            alert('Invalid voucher code. Please try again.');
+            isPercentageDiscount = false;
+            voucherDiscount = 0;
+        }
+
+        updateTotal(); // Update total with voucher discount applied
+        document.getElementById('voucher').value = ''; // Reset the input field
+    });
+
+    // Event listener for the checkbox to use other address
+    document.getElementById('useOtherAddress').addEventListener('change', function() {
+        var otherAddressFields = document.getElementById('otherAddressFields');
+        otherAddressFields.classList.toggle('hidden', !this.checked);
+
+        var pinLocationBtn = document.getElementById('pinLocationBtn');
+        var addressInput = document.getElementById('pinAddress');
+
+        if (this.checked) {
+            pinLocationBtn.disabled = true;
+            addressInput.disabled = true;
+            pinLocationBtn.classList.add('disabled');
+            manualPinningEnabled = false; // Disable manual pinning
+        } else {
+            pinLocationBtn.disabled = false;
+            addressInput.disabled = false;
+            pinLocationBtn.classList.remove('disabled');
+            manualPinningEnabled = true; // Enable manual pinning
+        }
+
+        // Hide delivery form and reset delivery fee
+        hideDeliveryForm();
+        resetDeliveryFee();
+        updateTotal();
+        submitForm();
+    });
+});
+
+// function setMinDate(inputId) {
+//         const input = document.getElementById(inputId);
+//         const today = new Date();
+//         const yyyy = today.getFullYear();
+//         const mm = String(today.getMonth() + 1).padStart(2, '0');
+//         const dd = String(today.getDate()).padStart(2, '0');
+//         const minDate = `${yyyy}-${mm}-${dd}`;
+//         input.setAttribute('min', minDate);
+//     }
+
+//     setMinDate('pickupDate');
+//     setMinDate('deliveryDate');
+
+    // Function to validate time and show alert if time is outside allowed range
+    // function validateTime(inputId, minTime, maxTime) {
+    //     const input = document.getElementById(inputId);
+    //     input.addEventListener('input', function() {
+    //         const time = input.value;
+    //         if (time < minTime || time > maxTime) {
+    //             alert(`Please select a time between ${minTime} and ${maxTime}`);
+    //             input.value = '';
+    //         }
+    //     });
+    // }
+
+    // validateTime('pickupTime', '09:00 AM', '5:00 PM');
+    // validateTime('deliveryTime', '09:00 AM', '5:00 PM');
+
+    // Function to restrict past dates and times
+    function restrictPastDatesAndTimes() {
+        const datePickers = document.querySelectorAll('input[type="date"]');
+        const timePickers = document.querySelectorAll('input[type="time"]');
+
+        datePickers.forEach(datePicker => {
+            datePicker.addEventListener('input', function() {
+                const selectedDate = new Date(this.value);
+                const today = new Date();
+                if (selectedDate < today.setHours(0, 0, 0, 0)) {
+                    alert('Past dates cannot be selected.');
+                    this.value = '';
+                }
+            });
+        });
+
+        timePickers.forEach(timePicker => {
+            timePicker.addEventListener('input', function() {
+                const selectedTime = this.value;
+                if (selectedTime < '09:00' || selectedTime > '17:00') {
+                    alert('Time must be between 9:00 AM and 5:00 PM.');
+                    this.value = '';
+                }
+            });
+        });
+    }
+
+    restrictPastDatesAndTimes();
+          function toggleDrawer() {
+              var drawer = document.getElementById("mega-menu-full-image");
+              drawer.classList.toggle("hidden");
+              drawer.classList.toggle("block");
+          }
+      
+          window.addEventListener('scroll', function() {
+              var scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
+              var viewportHeight = window.innerHeight;
+              var threshold = viewportHeight / 15;
+              if (scrollPosition > threshold) {
+                  document.getElementById('footer').style.display = 'block';
+              } else {
+                  document.getElementById('footer').style.display = 'none';
+              }
+          });
+document.addEventListener("DOMContentLoaded", function() {
+    // Event listener for the checkbox
+    const useOtherAddressCheckbox = document.getElementById('useOtherAddress');
+    const otherAddressFields = document.getElementById('otherAddressFields');
+    
+    useOtherAddressCheckbox.addEventListener('change', () => {
+        if (useOtherAddressCheckbox.checked) {
+            otherAddressFields.classList.remove('hidden');
+            otherAddressFields.querySelectorAll('input').forEach(input => {
+                input.setAttribute('required', 'required');
+            });
+        } else {
+            otherAddressFields.classList.add('hidden');
+            otherAddressFields.querySelectorAll('input').forEach(input => {
+                input.removeAttribute('required');
+                
+            });
+        }
+    });
+
+});
+      </script>
+
+
 </html>

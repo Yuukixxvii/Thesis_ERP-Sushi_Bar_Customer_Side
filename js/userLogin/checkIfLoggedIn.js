@@ -20,6 +20,7 @@ function isCustomerLoggedOut() {
         if (!user) {
             if (!window.location.pathname.endsWith("homepage.html")) {
                 alert("Please login first.");
+                console.log("HELLO WORLD");
                 window.location.href = 'homepage.html';
             }
         }
