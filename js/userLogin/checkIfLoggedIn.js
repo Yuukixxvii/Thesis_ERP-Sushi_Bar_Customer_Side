@@ -7,7 +7,7 @@ function isCustomerLoggedIn() {
     const auth = getAuth();
     onAuthStateChanged(auth, (user) => {
         if (user) {
-            if (window.location.pathname.endsWith("homepage.html")) {
+            if (window.location.pathname === "/" || window.location.pathname.endsWith("homepage.html")) {
                 window.location.href = 'SpecificUserHomePage.html';
             }
         }
@@ -18,10 +18,9 @@ function isCustomerLoggedOut() {
     const auth = getAuth();
     onAuthStateChanged(auth, (user) => {
         if (!user) {
-            if (!window.location.pathname.endsWith("homepage.html")) {
+            if (window.location.pathname !== "/" && !window.location.pathname.endsWith("homepage.html")) {
                 alert("Please login first.");
-                console.log("HELLO WORLD");
-                window.location.href = 'homepage.html';
+                window.location.href = '/';
             }
         }
     });

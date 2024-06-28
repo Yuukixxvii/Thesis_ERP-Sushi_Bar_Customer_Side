@@ -30,7 +30,7 @@ app.use(express.static(path.join(__dirname, '..', 'public')));
 
 // Default route
 app.get('*', (req, res) => {
-    res.sendFile(path.join(__dirname, '..', 'public', 'homepage.html'));
+    res.sendFile(path.join(__dirname, '..', 'public', '/homepage.html'));
 });
 
 // Start the server

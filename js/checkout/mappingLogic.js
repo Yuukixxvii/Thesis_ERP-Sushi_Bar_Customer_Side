@@ -163,8 +163,6 @@ document.addEventListener('DOMContentLoaded', function() {
             pinnedLocation.bindPopup(showNearestBranches(distances)).openPopup();
             setNearestBranch(distances);
 
-            // Hide delivery form and reset delivery fee
-            hideDeliveryForm();
         });
     });
 
@@ -273,14 +271,12 @@ document.addEventListener('DOMContentLoaded', function() {
                 alert('Geolocation failed: ' + error.message);
             });
         } else {
-            hideDeliveryForm();
             updateTotal();
         }
     });
 
     document.getElementById('branch').addEventListener('change', function() {
-        // Hide delivery form and reset delivery fee
-        hideDeliveryForm();
+
         resetDeliveryFee();
         updateTotal();
     });
@@ -338,8 +334,6 @@ document.addEventListener('DOMContentLoaded', function() {
             manualPinningEnabled = true; // Enable manual pinning
         }
 
-        // Hide delivery form and reset delivery fee
-        hideDeliveryForm();
         resetDeliveryFee();
         updateTotal();
     });

@@ -17,15 +17,20 @@ function normalizePhoneNumber(phone) {
     throw new Error('Invalid phone number format. Must start with +63 or 09.');
 }
 
-
 router.post("/", async (req, res) => {
-
-    try{
+    try {
         const userData = req.body;
-    
+
+        // Add logging to verify the incoming data
+        console.log('Received user data:', userData);
+
+        if (!userData.phoneNumber) {
+            throw new Error('Phone number is required.');
+        }
+
         let username = userData.firstName + userData.lastName;
         const normalizedPhone = normalizePhoneNumber(userData.phoneNumber);
-    
+
         const userRecord = await getAuth()
             .createUser({
                 email: userData.email,
@@ -35,35 +40,26 @@ router.post("/", async (req, res) => {
                 displayName: username,
                 disabled: false
             });
-    
-            const creationTimestamp = Timestamp.now();
-    
-            await db.collection('customers').doc(userRecord.uid).set({
-                firstName: userData.firstName,
-                lastName: userData.lastName,
-                phoneNumber: userRecord.phoneNumber,
-                email: userRecord.email,
-                emailVerified: userRecord.emailVerified,
-                displayName: userRecord.displayName,
-                disabled: userRecord.disabled,
-                address: userData.address,
-                createdAt: creationTimestamp,
-            })
-            .then(() => {
-                res.status(200).send();
-            })
-            .catch((error) => {
-                console.log(error);
-                res.status(409).json({ message: error.message });
-            })
-    }
-    catch(err) {
+
+        const creationTimestamp = Timestamp.now();
+
+        await db.collection('customers').doc(userRecord.uid).set({
+            firstName: userData.firstName,
+            lastName: userData.lastName,
+            phoneNumber: userRecord.phoneNumber,
+            email: userRecord.email,
+            emailVerified: userRecord.emailVerified,
+            displayName: userRecord.displayName,
+            disabled: userRecord.disabled,
+            address: userData.address,
+            createdAt: creationTimestamp,
+        });
+
+        res.status(200).json({ message: 'User created successfully!' });
+    } catch (err) {
         console.log(err);
         res.status(409).json({ message: err.message });
     }
-
-
-
 });
 
 module.exports = router;

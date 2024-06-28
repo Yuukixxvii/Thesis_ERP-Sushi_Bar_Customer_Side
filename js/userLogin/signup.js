@@ -8,14 +8,15 @@ function customerSignup() {
     const phoneNumber = document.getElementById("phoneNumber").value;
     const address = document.getElementById("address").value;
     const email = document.getElementById("email").value;
-
     const password = document.getElementById("password").value;
     const passwordConfirmation = document.getElementById("confirmPassword").value;
 
-    if(password != passwordConfirmation ) {
+    if(password !== passwordConfirmation) {
         alert("Password did not match! Please try again!");
         return;
     }
+
+    console.log(phoneNumber);
 
     fetch('/createUser', {
         method: "POST",
@@ -37,14 +38,13 @@ function customerSignup() {
         }
         return response.json();
     })
-    .then(() => {
-        alert("User created successfully!");
+    .then((data) => {
+        alert(data.message || "User created successfully!");
         window.location.href = '/';
     })
     .catch((error) =>{
-        alert(error);
-    })
-
+        alert(error.message || error);
+    });
 }
 
 export { customerSignup };
