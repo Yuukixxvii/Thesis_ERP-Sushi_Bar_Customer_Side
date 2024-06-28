@@ -7,29 +7,15 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet" />
   <link href="../css/output.css" rel="stylesheet">
-  <link href="homapage.css" rel="stylesheet">
+  <link href="../css/homepage/homapage.css" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.4.2/cdn.min.js" defer></script>
   <script src="../node_modules/flowbite/dist/flowbite.min.js"></script>
   <script src="../node_modules/kutty/dist/kutty.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.0.2/glide.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.4.1/glide.min.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.4.1/css/glide.core.min.css">
-  <script src="../tailwind.config.js">
-  </script>
-    <script>
-      function toggleDrawer() {
-          var drawer = document.getElementById("mega-menu-full-image");
-          drawer.classList.toggle("hidden");
-          drawer.classList.toggle("block");
-      }
-
-      document.addEventListener('DOMContentLoaded', function() {
-      const carousel = document.querySelector('[data-carousel="slide"]');
-      if (carousel) {
-        new Carousel(carousel);
-      }
-    });
-  </script>
+  <script src="../tailwind.config.js"></script>
+  <script src="../js/homePageJS/homePage.js"></script>
 </head>
   <header>
     <nav class="bg-gray-200 border-gray-200 dark:border-gray-600 dark:bg-gray-900">
@@ -37,8 +23,7 @@
           <a href="homepage.html" class="flex items-center space-x-10 rtl:space-x-reverse">
             <img src="https://e4dmf5ahtyo.exactdn.com/wp-content/uploads/2020/10/site-logo.png?strip=all&lossy=1&ssl=1" class="h-9" alt="" />
           </a>
-          <div class="flex items-center space-x-4">
-           
+          <div class="flex items-center space-x-4"> 
             <button>
                 <span>
                   <button data-modal-target="authentication-modal" data-modal-toggle="authentication-modal" class="block text-white bg-green-700 hover:bg-green-800 focus:ring-4 focus:outline-none focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-yellow-600 dark:hover:bg-yellow-700 dark:focus:ring-yellow-800" type="button">
@@ -46,9 +31,6 @@
                 </button>
                 </span>
             </button>
-            
-            
-           
             <button onclick="toggleDrawer()" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-black rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600" aria-controls="mega-menu-full-image" aria-expanded="false">
               <span class="sr-only">Open main menu</span>
               <span></span>
@@ -92,7 +74,7 @@
     <div class="relative h-56 overflow-hidden rounded-lg md:h-96">
         
          <div class="hidden duration-2000 ease-in-out" data-carousel-item>
-          <img src="../sushi6.jpg" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
+          <img src="../pictures/sushi6.jpg" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
           <div
             x-data="{
               text: '',
@@ -152,7 +134,7 @@
         </div>
         
         <div class="hidden duration-2000 ease-in-out" data-carousel-item>
-            <img src="../sushi2.jpg" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
+            <img src="../pictures/sushi2.jpg" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
             <div
           x-data="{
             text: '',
@@ -219,9 +201,8 @@
           </div>
         </div>
         </div>
-       
         <div class="hidden duration-2000 ease-in-out" data-carousel-item>
-            <img src="../sushi3.jpg" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
+            <img src="../pictures/sushi3.jpg" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
             <div
           x-data="{
             text: '',
@@ -284,13 +265,11 @@
         >
           <div class="flex items-center justify-center h-auto p-4 bg-black bg-opacity-50 border border-yellow-500 rounded-lg">
             <p class="text-2xl font-black text-white leading-tight" x-text="text"></p>
-            
           </div>
         </div>
         </div>
-        
         <div class="hidden duration-2000 ease-in-out" data-carousel-item>
-            <img src="../sushi4.png" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
+            <img src="../pictures/sushi1.jpg" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
             <div
             x-data="{
               text: '',
@@ -343,14 +322,12 @@
             class="italic font-extrabold font-serif absolute inset-0 flex items-center justify-center"
           >
             <div class="flex items-center justify-center h-auto p-4 bg-black bg-opacity-50 border border-yellow-500 rounded-lg">
-              <p class="text-2xl font-black text-white leading-tight" x-text="text"></p>
-              
+              <p class="text-2xl font-black text-white leading-tight" x-text="text"></p> 
             </div>
           </div>
           </div>
-       
         <div class="hidden duration-2000 ease-in-out" data-carousel-item>
-            <img src="../sushi5.png" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
+            <img src="../pictures/sushi5.png" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
             <div
             x-data="{
               text: '',
@@ -412,14 +389,11 @@
             class="italic font-extrabold font-serif absolute inset-0 flex items-center justify-center"
           >
             <div class="flex items-center justify-center h-auto p-4 bg-black bg-opacity-50 border border-yellow-500 rounded-lg">
-              <p class="text-2xl font-black text-white leading-tight" x-text="text"></p>
-              
+              <p class="text-2xl font-black text-white leading-tight" x-text="text"></p> 
             </div>
           </div>
           </div>
     </div>
-    
-  
     <div class="absolute z-30 flex -translate-x-1/2 bottom-5 left-1/2 space-x-3 rtl:space-x-reverse">
         <button type="button" class="w-3 h-3 rounded-full" aria-current="true" aria-label="Slide 1" data-carousel-slide-to="0"></button>
         <button type="button" class="w-3 h-3 rounded-full" aria-current="false" aria-label="Slide 2" data-carousel-slide-to="1"></button>
@@ -427,7 +401,6 @@
         <button type="button" class="w-3 h-3 rounded-full" aria-current="false" aria-label="Slide 4" data-carousel-slide-to="3"></button>
         <button type="button" class="w-3 h-3 rounded-full" aria-current="false" aria-label="Slide 5" data-carousel-slide-to="4"></button>
     </div>
- 
     <button type="button" class="absolute top-0 start-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none" data-carousel-prev>
         <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/30 dark:bg-gray-800/30 group-hover:bg-white/50 dark:group-hover:bg-gray-800/60 group-focus:ring-4 group-focus:ring-white dark:group-focus:ring-gray-800/70 group-focus:outline-none">
             <svg class="w-4 h-4 text-white dark:text-gray-800 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
@@ -490,7 +463,6 @@
       </div>
   </div>
 </div> 
-
 <br>
 <br>
 <div class="text-center mt-1">
@@ -502,7 +474,7 @@
       <ul class="glide__slides whitespace-no-wrap flex-no-wrap flex w-10 overflow-hidden p-0 pb-0">
           <li class="glide__slide">
             <div class="product-card bg-green-500 mx-4 my-8 md:mx-2 lg:mx-4 xl:mx-6">
-              <img class="product-image" src="../sushi4.png" alt="Sashimi">
+              <img class="product-image" src="../pictures/sushi4.png" alt="Sashimi">
               <h2 class="italic text-white font-extrabold font-serif mt-3 text-xl capitalize">Mix Sushi</h2>
               <p class="text-white font-extrabold font-sans text-lg">₱700</p>
               <p class="text-gray-300 font-extrabold text-xl mt-2 ml-1 inline-block">Try it now</p>
@@ -514,7 +486,7 @@
           </li>
           <li class="glide__slide">
             <div class="product-card bg-green-500 mx-4 my-8 md:mx-2 lg:mx-4 xl:mx-6">
-              <img class="product-image" src="../sushi2.jpg" alt="Sashimi">
+              <img class="product-image" src="../pictures/sushi2.jpg" alt="Sashimi">
               <h2 class="italic text-white font-extrabold font-serif mt-3 text-xl capitalize">Maki Fiesta</h2>
               <p class="text-white font-extrabold font-sans text-lg">₱1000</p>
               <p class="text-gray-300 font-extrabold text-xl mt-2 ml-1 inline-block">Try it now</p>
@@ -526,7 +498,7 @@
           </li>
           <li class="glide__slide">
             <div class="product-card bg-green-500 mx-4 my-8 md:mx-2 lg:mx-4 xl:mx-6">
-              <img class="product-image" src="../sushi3.jpg" alt="Sashimi">
+              <img class="product-image" src="../pictures/sushi3.jpg" alt="Sashimi">
               <h2 class="italic text-white font-extrabold font-serif mt-3 text-xl capitalize">Mix Sashimi</h2>
               <p class="text-white font-extrabold font-sans text-lg">₱500</p>
               <p class="text-gray-300 font-extrabold text-xl mt-2 ml-1 inline-block">Try it now</p>
@@ -538,7 +510,7 @@
           </li>
           <li class="glide__slide">
             <div class="product-card bg-green-500 mx-4 my-8 md:mx-2 lg:mx-4 xl:mx-6">
-              <img class="product-image" src="../sushi6.jpg" alt="Sashimi">
+              <img class="product-image" src="../pictures/sushi6.jpg" alt="Sashimi">
               <h2 class="italic text-white font-extrabold font-serif mt-3 text-xl capitalize">Chapchae</h2>
               <p class="text-white font-extrabold font-sans text-lg">₱250</p>
               <p class="text-gray-300 font-extrabold text-xl mt-2 ml-1 inline-block">Try it now</p>
@@ -550,7 +522,7 @@
           </li>
           <li class="glide__slide">
             <div class="product-card bg-green-500 mx-4 my-8 md:mx-2 lg:mx-4 xl:mx-6">
-              <img class="product-image" src="../sushi1.jpg" alt="Sashimi">
+              <img class="product-image" src="../pictures/sushi1.jpg" alt="Sashimi">
               <h2 class="italic text-white font-extrabold font-serif mt-3 text-xl capitalize">Jappy Chicken</h2>
               <p class="text-white font-extrabold font-sans text-lg">₱400</p>
               <p class="text-gray-300 font-extrabold text-xl mt-2 ml-1 inline-block">Try it now</p>
@@ -562,7 +534,7 @@
           </li>
           <li class="glide__slide">
             <div class="product-card bg-green-500 mx-4 my-8 md:mx-2 lg:mx-4 xl:mx-6">
-              <img class="product-image" src="../sushi4.png" alt="Sashimi">
+              <img class="product-image" src="../pictures/sushi4.png" alt="Sashimi">
               <h2 class="italic text-white font-extrabold font-serif mt-3 text-xl capitalize">Meaty Sushi</h2>
               <p class="text-white font-extrabold font-sans text-lg">₱350</p>
               <p class="text-gray-300 font-extrabold text-xl mt-2 ml-1 inline-block">Try it now</p>
@@ -646,7 +618,7 @@ class="flex items-center justify-center mx-auto text-center max-w-7xl">
   <div class="flex flex-wrap justify-center">
 
   <div class="product-card bg-yellow-500 mx-4 my-8 md:mx-2 lg:mx-4 xl:mx-6">
-    <img class="product-image" src="../sushi1.jpg" alt="Sashimi">
+    <img class="product-image" src="../pictures/sushi1.jpg" alt="Sashimi">
     <h2 class="italic text-white font-extrabold font-serif mt-3 text-xl capitalize">Maki Overload</h2>
     <p class="text-white font-extrabold font-sans text-lg">₱400 Only</p>
     <p class="text-gray-300 font-extrabold text-xl mt-2 ml-1 inline-block">Try it now</p>
@@ -656,7 +628,7 @@ class="flex items-center justify-center mx-auto text-center max-w-7xl">
     </div>
   </div>
   <div class="product-card bg-yellow-500 mx-4 my-8 md:mx-2 lg:mx-4 xl:mx-6">
-    <img class="product-image" src="../sushi6.jpg" alt="Sashimi">
+    <img class="product-image" src="../pictures/sushi6.jpg" alt="Sashimi">
     <h2 class="italic text-white font-extrabold font-serif mt-3 text-xl capitalize">Sashimi Boat</h2>
     <p class="text-white font-extrabold font-sans text-lg">₱350 Only</p>
     <p class="text-gray-300 font-extrabold text-xl mt-2 ml-1 inline-block">Try it now</p>
@@ -666,7 +638,7 @@ class="flex items-center justify-center mx-auto text-center max-w-7xl">
     </div>
   </div>
   <div class="product-card bg-yellow-500 mx-4 my-8 md:mx-2 lg:mx-4 xl:mx-6">
-    <img class="product-image" src="../sushi2.jpg" alt="Sashimi">
+    <img class="product-image" src="../pictures/sushi2.jpg" alt="Sashimi">
     <h2 class="italic text-white font-extrabold font-serif mt-3 text-xl capitalize">Lumpia (16pcs)</h2>
     <p class="text-white font-extrabold font-sans text-lg">₱300 Only</p>
     <p class="text-gray-300 font-extrabold text-xl mt-2 ml-1 inline-block">Try it now</p>
@@ -676,7 +648,7 @@ class="flex items-center justify-center mx-auto text-center max-w-7xl">
     </div>
   </div>
   <div class="product-card bg-yellow-500 mx-4 my-8 md:mx-2 lg:mx-4 xl:mx-6">
-    <img class="product-image" src="../sushi4.png" alt="Sashimi">
+    <img class="product-image" src="../pictures/sushi4.png" alt="Sashimi">
     <h2 class="italic text-white font-extrabold font-serif mt-3 text-xl capitalize">Carbonara</h2>
     <p class="text-white font-extrabold font-sans text-lg">₱200 Only</p>
     <p class="text-gray-300 font-extrabold text-xl mt-2 ml-1 inline-block">Try it now</p>
@@ -692,12 +664,7 @@ class="flex items-center justify-center mx-auto text-center max-w-7xl">
   <div class="text-center">
     <a href="Menu.html" class="text-2xl font-extrabold animation-name: fadeInUp font-serif custom-button">Explore Menu</a>
   </div>
-  
-  
-  
-
 <footer class="text-slate-400">
-
   <div class="pt-4 pb-4 text-sm border-t-2 border-yellow-600 bg-green-600">
     <center><img class="ml-4" src="https://e4dmf5ahtyo.exactdn.com/wp-content/uploads/2020/10/site-logo.png?strip=all&lossy=1&ssl=1" alt=""></center>
     <br>
@@ -731,7 +698,6 @@ class="flex items-center justify-center mx-auto text-center max-w-7xl">
       </div>
     </div>
   </div>
-
   <div class="py-4 text-sm border-t border border-yellow-600 bg-green-800">
     <div class="text-white container px-8 mx-auto">
       <div class="grid grid-cols-4 gap-6 md:grid-cols-8 lg:grid-cols-12">
@@ -772,9 +738,6 @@ class="flex items-center justify-center mx-auto text-center max-w-7xl">
     </div>
   </div>
 </footer>
-  </div>
-
-</div>
 <script>
   var glide09 = new Glide('.glide-09', {
       type: 'carousel',
@@ -797,38 +760,6 @@ class="flex items-center justify-center mx-auto text-center max-w-7xl">
   });
 
   glide09.mount();
-</script>
-
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-      const loginForm = document.getElementById('authentication-modal');
-
-      loginForm.addEventListener('submit', function(event) {
-          event.preventDefault(); 
-
-          
-          const email = document.getElementById('email').value;
-          const password = document.getElementById('password').value;
-
-      
-          if (!email.endsWith('@gmail.com')) {
-              alert('Please enter a valid Gmail address.');
-              return; 
-          }
-
-  
-          if (password.length < 4) {
-              alert('Password must be at least 8 characters long.');
-              return;n
-          }
-
-
-          alert('Login successful!');
-
-      
-          window.location.href = 'SpecificUserHomePage.html';
-      });
-  });
 </script>
 </body>
 </html>

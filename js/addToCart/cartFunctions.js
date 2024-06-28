@@ -28,20 +28,21 @@ function toggleDrawer() {
 
   // Initialize cart items from localStorage
 
-  let cartItems = [];
+  let cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+  renderCartItems();
 
   function removeItemFromCart(index) {
       cartItems.splice(index, 1);
+      localStorage.setItem('cartItems', JSON.stringify(cartItems));
       renderCartItems();
       updateCartCount();
-      localStorage.setItem('cartItems', JSON.stringify(cartItems));
   }
 
   function updateQuantity(index, delta) {
       cartItems[index].quantity += delta;
       if (cartItems[index].quantity < 1) cartItems[index].quantity = 1;
-      renderCartItems();
       localStorage.setItem('cartItems', JSON.stringify(cartItems));
+      renderCartItems();
   }
 
   function renderCartItems() {
@@ -87,9 +88,8 @@ function toggleDrawer() {
     });
 
     updateSubtotal();
-    updateCartCount(); // Ensure cart count is updated
-}
-
+    updateCartCount();
+  }
 
   function updateCartCount() {
       const cartCount = cartItems.reduce((count, item) => count + item.quantity, 0);
@@ -105,15 +105,15 @@ function toggleDrawer() {
   function updateSubtotal() {
     let subtotal = cartItems.reduce((sum, item) => sum + parseFloat(item.price.replace('₱', '')) * item.quantity, 0);
     document.getElementById('subtotal').textContent = `₱${subtotal.toFixed(2)}`;
-    localStorage.setItem('cartTotal', subtotal.toFixed(2)); // Update cartTotal in localStorage
+    localStorage.setItem('cartTotal', subtotal.toFixed(2));
     updateTotal(subtotal);
-    }
+  }
 
-    function updateTotal(subtotal) {
-        let total = subtotal;
-        document.getElementById('total').textContent = `₱${total.toFixed(2)}`;
-        localStorage.setItem('cartTotal', total.toFixed(2));
-    }
+  function updateTotal(subtotal) {
+    let total = subtotal;
+    document.getElementById('total').textContent = `₱${total.toFixed(2)}`;
+    localStorage.setItem('cartTotal', total.toFixed(2));
+  }
 
 
   function successNotif(message) {

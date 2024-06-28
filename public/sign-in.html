@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css">
     <link rel="stylesheet" href="../css/output.css">
     <script src="../node_modules/kutty/dist/kutty.min.js"></script>
+    <script src="../js/signInAndForgetPassJS/sign-in.js"></script>
 </head>
 </head>
 <body class="bg-gray-100">
@@ -132,32 +133,5 @@
           </div>
         </div>
       </section>
-      <script>
-          document.addEventListener('DOMContentLoaded', function() {
-                const ConfirmForm = document.getElementById('ConfirmForm');
-                const PasswordInput = document.getElementById('password');
-                const confirmPasswordInput = document.getElementById('confirmPassword');
-    
-                ConfirmForm.addEventListener('submit', function(event) {
-                    // Prevent the default form submission behavior
-                    event.preventDefault();
-
-                    if (password.length < 8) {
-                    alert('Password must be at least 8 characters long.');
-                    return; // Stop further execution
-                }
-                    // Check if the passwords match
-                    if (PasswordInput.value !== confirmPasswordInput.value) {
-                        // If passwords don't match, display an error message
-                        alert('Passwords do not match. Please make sure the passwords match before proceeding.');
-                    } else {
-                        // If passwords match, display a success message and redirect to the next page
-                        alert('Login successfully!');
-                        // Navigate to the next page
-                        window.location.href = 'sign-in.html';
-                    }
-                });
-            });
-            </script>
     </body>
     </html>
