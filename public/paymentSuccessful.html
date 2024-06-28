@@ -16,19 +16,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.4.1/css/glide.core.min.css">
     <script src="../tailwind.config.js"></script>
     <script src="../js/branchesJS/branches.js"></script>
-    <style>
-        /* Custom CSS for additional styles */
-        @keyframes fadeInUp {
-            0% {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-    </style>
 </head>
 <header class="sticky top-0 z-50"></header>
 <nav class="bg-gray-200 border-gray-200 dark:border-gray-600 dark:bg-gray-900">
@@ -75,45 +62,44 @@
 </nav>
 </header>
 <body class="bg-gray-700 dark:bg-gray-900 text-gray-900 dark:text-white">
-    <section class="bg-gray-700 py-8 antialiased dark:bg-gray-900 md:py-16">
-        
-        <div class="bg-gray-300 mx-auto max-w-2xl mt-1 px-4 2xl:px-0 border-2 border-yellow-500 rounded-lg hover:border-green-500">
-            <div class="bg-gray-300 py-4 px-6 text-center text-emerald-500">
-                <svg class="w-12 h-12 inline-block mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                <p class="text-lg font-semibold">Payment Successful!</p>
-                <p class="text-black">Your order #7564804 has been confirmed.</p>
-            </div>
-            <h2 class="text-2xl font-semibold text-gray-900 dark:text-white mb-6 mt-4">Thanks for your order!</h2>
-            <p class="text-gray-600 dark:text-gray-400 mb-8">Your order <a href="#" class="font-medium text-gray-900 dark:text-white hover:underline">#7564804</a> will be processed within 24 hours during working days. We will notify you by email once your order has been shipped.</p>
-            <div class="space-y-4 sm:space-y-2 rounded-lg border border-gray-200 bg-gray-50 p-6 dark:border-gray-700 dark:bg-gray-800 mb-8">
-                <dl class="sm:flex items-center justify-between gap-4">
-                    <dt class="font-normal mb-1 sm:mb-0 text-gray-500 dark:text-gray-400">Date</dt>
-                    <dd class="font-medium text-gray-900 dark:text-white sm:text-right">14 May 2024</dd>
-                </dl>
-                <dl class="sm:flex items-center justify-between gap-4">
-                    <dt class="font-normal mb-1 sm:mb-0 text-gray-500 dark:text-gray-400">Payment Method</dt>
-                    <dd class="font-medium text-gray-900 dark:text-white sm:text-right">JPMorgan monthly installments</dd>
-                </dl>
-                <dl class="sm:flex items-center justify-between gap-4">
-                    <dt class="font-normal mb-1 sm:mb-0 text-gray-500 dark:text-gray-400">Name</dt>
-                    <dd class="font-medium text-gray-900 dark:text-white sm:text-right">Flowbite Studios LLC</dd>
-                </dl>
-                <dl class="sm:flex items-center justify-between gap-4">
-                    <dt class="font-normal mb-1 sm:mb-0 text-gray-500 dark:text-gray-400">Address</dt>
-                    <dd class="font-medium text-gray-900 dark:text-white sm:text-right">34 Scott Street, San Francisco, California, USA</dd>
-                </dl>
-                <dl class="sm:flex items-center justify-between gap-4">
-                    <dt class="font-normal mb-1 sm:mb-0 text-gray-500 dark:text-gray-400">Phone</dt>
-                    <dd class="font-medium text-gray-900 dark:text-white sm:text-right">+(123) 456 7890</dd>
-                </dl>
-            </div>
-            <div class="flex justify-center space-x-4 mb-8">
-                <a href="#" class="text-white bg-yellow-500 hover:bg-green-400 hover:text-black focus:ring-4 focus:ring-primary-300 font-medium rounded-lg text-sm px-6 py-3 dark:bg-primary-600 dark:hover:bg-primary-700 focus:outline-none dark:focus:ring-primary-800 transition duration-300 ease-in-out">Track your order</a>
-                <a href="#" class="py-3 px-6 text-sm font-medium text-gray-900 focus:outline-none bg-green-400 rounded-lg border border-gray-200 hover:bg-yellow-500 hover:text-white focus:z-10 focus:ring-4 focus:ring-gray-100 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700 transition duration-300 ease-in-out">Return to shopping</a>
-            </div>
+  <section class="bg-gray-700 py-8 antialiased dark:bg-gray-900 md:py-16">
+    <div class="bg-gray-300 mx-auto max-w-2xl mt-1 px-4 2xl:px-0 border-8 border-yellow-600 rounded-lg hover:border-green-500">
+        <div class="bg-gray-300 py-4 px-6 text-center text-emerald-500">
+            <svg class="w-12 h-12 inline-block mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            <p class="text-3xl sm:text-4xl md:text-5xl font-extrabold font-serif">Payment Successful!</p>
+            <p class="text-black font-semibold">Your order #7564804 has been confirmed.</p>
         </div>
-    </section>
-<div id="footer" class="hidden fixed bottom-0 z-50 w-full bg-gray-300 border-t border-gray-200 dark:bg-gray-700 dark:border-gray-600">
+        <h2 class="text-xl sm:text-2xl font-semibold text-gray-900 dark:text-white mb-6 mt-4">Thanks for your order!</h2>
+        <p class="text-gray-600 dark:text-gray-400 mb-8">Your order <a href="#" class="font-medium text-gray-900 dark:text-white hover:underline">#7564804</a> will be processed within 24 hours during working days. We will notify you by email once your order has been shipped.</p>
+        <div class="space-y-4 sm:space-y-2 rounded-lg border border-gray-200 bg-gray-50 p-6 dark:border-gray-700 dark:bg-gray-800 mb-8">
+            <dl class="sm:flex items-center justify-between gap-4">
+                <dt class="font-normal mb-1 sm:mb-0 text-gray-500 dark:text-gray-400">Date</dt>
+                <dd class="font-medium text-gray-900 dark:text-white sm:text-right">14 May 2024</dd>
+            </dl>
+            <dl class="sm:flex items-center justify-between gap-4">
+                <dt class="font-normal mb-1 sm:mb-0 text-gray-500 dark:text-gray-400">Payment Method</dt>
+                <dd class="font-medium text-gray-900 dark:text-white sm:text-right">JPMorgan monthly installments</dd>
+            </dl>
+            <dl class="sm:flex items-center justify-between gap-4">
+                <dt class="font-normal mb-1 sm:mb-0 text-gray-500 dark:text-gray-400">Name</dt>
+                <dd class="font-medium text-gray-900 dark:text-white sm:text-right">Flowbite Studios LLC</dd>
+            </dl>
+            <dl class="sm:flex items-center justify-between gap-4">
+                <dt class="font-normal mb-1 sm:mb-0 text-gray-500 dark:text-gray-400">Address</dt>
+                <dd class="font-medium text-gray-900 dark:text-white sm:text-right">34 Scott Street, San Francisco, California, USA</dd>
+            </dl>
+            <dl class="sm:flex items-center justify-between gap-4">
+                <dt class="font-normal mb-1 sm:mb-0 text-gray-500 dark:text-gray-400">Phone</dt>
+                <dd class="font-medium text-gray-900 dark:text-white sm:text-right">+(123) 456 7890</dd>
+            </dl>
+        </div>
+        <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4 mb-8">
+            <a href="orderTracking.html" class="text-white bg-yellow-500 hover:bg-green-400 hover:text-black focus:ring-4 focus:ring-gray-300 font-extrabold font-serif rounded-lg text-md px-6 py-3 dark:bg-primary-600 dark:hover:bg-primary-700 focus:outline-none dark:focus:ring-primary-800 transition duration-300 ease-in-out">Track your Order</a>
+            <a href="SpecificUserHomePage.html" class="py-3 px-6 text-md font-extrabold font-serif text-gray-900 focus:outline-none bg-green-400 rounded-lg border border-gray-200 hover:bg-yellow-500 hover:text-white focus:z-10 focus:ring-4 focus:ring-gray-100 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700 transition duration-300 ease-in-out">Return to Homepage</a>
+        </div>
+    </div>
+</section>
+<div id="footer" class="fixed bottom-0 z-50 w-full bg-gray-300 border-t border-gray-200 dark:bg-gray-700 dark:border-gray-600">
     <div class="mx-auto max-w-lg h-16">
         <div class="grid h-full grid-cols-3 font-medium">
             <button type="button" class="inline-flex flex-col items-center justify-center px-5 hover:bg-gray-50 dark:hover:bg-gray-800 group">

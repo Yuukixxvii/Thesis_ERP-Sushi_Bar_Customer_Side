@@ -210,7 +210,7 @@
                         <br>
                         <div id="pickupFields" class="hidden">
                           <br>
-                          <label for="pickupDate" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white">Select Pickup Date:</label>
+                          <label for="date" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white">Select Pickup Date:</label>
                           <div class="relative max-w-sm">
                               <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
                                   <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
@@ -224,25 +224,6 @@
                               <label for="pickupTime" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Select Pickup Time:</label>
                               <div class="relative max-w-sm">
                                   <input type="time" id="pickupTime" class="bg-gray-50 border leading-none border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" min="09:00" max="17:00" value="00:00" />
-                              </div>
-                          </form>
-                      </div>
-                        <div id="deliveryFields" class="hidden">
-                          <br>
-                          <label for="deliveryDate" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white">Select Delivery Date:</label>
-                          <div class="relative max-w-sm">
-                              <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
-                                  <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
-                                      <path d="M20 4a2 2 0 0 0-2-2h-2V1a1 1 0 0 0-2 0v1h-3V1a1 1 0 0 0-2 0v1H6V1a1 1 0 0 0-2 0v1H2a2 2 0 0 0-2 2v2h20V4ZM0 18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8H0v10Zm5-8h10a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2Z" />
-                                  </svg>
-                              </div>
-                              <input datepicker datepicker-buttons datepicker-autoselect-today type="text" id="deliveryDate" class="text-center bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full ps-10 p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Select Delivery Date">
-                          </div>
-                          <br>
-                          <form>
-                              <label for="deliveryTime" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Select Delivery Time:</label>
-                              <div class="relative max-w-sm">
-                                  <input type="time" id="deliveryTime" class="bg-gray-50 border leading-none border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" min="09:00" max="17:00" value="00:00" />
                               </div>
                           </form>
                       </div>
@@ -267,6 +248,10 @@
                                   <dt class="text-base font-normal text-gray-900 dark:text-gray-400">Delivery Fee</dt>
                                   <dd class="text-base font-medium text-gray-900 dark:text-white" id="delivery-fee">₱</dd>
                               </dl>
+                              <dl class="flex items-center justify-between gap-4 py-3 hidden" id="voucherFeeRow">
+                                <dt class="text-base font-normal text-gray-900 dark:text-gray-400">Voucher</dt>
+                                <dd class="text-base font-medium text-gray-900 dark:text-white" id="voucher-code">₱</dd>
+                            </dl>
                               <dl class="flex items-center justify-between gap-4 py-3">
                                   <dt class="text-base font-bold text-gray-900 dark:text-white">Total</dt>
                                   <dd class="text-base font-bold text-gray-900 dark:text-white" id="total">₱</dd>
@@ -680,7 +665,7 @@
 
     // Initially calculate and update the total
     updateTotal();
-
+    
     // Voucher code application logic
     document.getElementById('voucher-form').addEventListener('submit', function(event) {
         event.preventDefault();
@@ -735,6 +720,7 @@
         hideDeliveryForm();
         resetDeliveryFee();
         updateTotal();
+        submitForm();
     });
 });
 
