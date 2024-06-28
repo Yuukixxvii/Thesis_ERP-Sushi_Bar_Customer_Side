@@ -14,6 +14,10 @@ app.use('/checkIfMenuAvailable', checkIfMenuAvailable);
 const createCheckoutSession = require('./processPayment/checkoutSession');
 app.use('/createCheckoutSession', createCheckoutSession);
 
+// create user
+const createUsers = require('./createUser/createUser');
+app.use('/createUser', createUsers);
+
 
 // Serve static files
 app.use('/', express.static(path.join(__dirname, "..",)));

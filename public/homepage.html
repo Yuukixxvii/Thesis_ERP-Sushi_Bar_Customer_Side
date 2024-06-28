@@ -13,8 +13,12 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.0.2/glide.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.4.1/glide.min.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.4.1/css/glide.core.min.css">
-  <script src="../tailwind.config.js">
-  </script>
+  <script type="module">
+    import { isCustomerLoggedIn } from '../js/userLogin/checkIfLoggedIn.js';
+    document.addEventListener('DOMContentLoaded', () => {
+        isCustomerLoggedIn();
+    });
+</script>
     <script>
       function toggleDrawer() {
           var drawer = document.getElementById("mega-menu-full-image");
@@ -159,6 +163,7 @@
         }
   </style>
 </head>
+<body class="bg-gray-200">
   <header>
     <nav class="bg-gray-200 border-gray-200 dark:border-gray-600 dark:bg-gray-900">
       <div class="flex flex-wrap justify-between items-center mx-auto max-w-screen-xl p-4">
@@ -212,9 +217,8 @@
         </ul>
     </div>
       </div>
-</nav>
+  </nav>
   <header>
-<body class="bg-gray-200">
   <div id="default-carousel" class="relative w-full" data-carousel="slide">
  
     <div class="relative h-56 overflow-hidden rounded-lg md:h-96">
@@ -546,8 +550,7 @@
           </div>
           </div>
     </div>
-    
-  
+
     <div class="absolute z-30 flex -translate-x-1/2 bottom-5 left-1/2 space-x-3 rtl:space-x-reverse">
         <button type="button" class="w-3 h-3 rounded-full" aria-current="true" aria-label="Slide 1" data-carousel-slide-to="0"></button>
         <button type="button" class="w-3 h-3 rounded-full" aria-current="false" aria-label="Slide 2" data-carousel-slide-to="1"></button>
@@ -591,7 +594,7 @@
           </div>
   
           <div class="p-4 md:p-5">
-              <form class="space-y-4" action="#">
+              <form class="space-y-4" action="#" id="loginForm">
                   <div>
                       <label for="email" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Your email</label>
                       <input type="email" name="email" id="email" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white" placeholder="name@company.com" inputmode="email" required />
@@ -609,7 +612,7 @@
                       </div>
                       <a href="forgetpass.html" class="text-sm text-blue-700 hover:underline dark:text-blue-500">Lost Password?</a>
                   </div>
-                  <button type="submit" class="w-full text-white bg-yellow-500 hover:bg-yellow-700 focus:ring-4 focus:outline-none focus:ring-yellow-400 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">Login to your account</button>
+                  <button type="button" class="w-full text-white bg-yellow-500 hover:bg-yellow-700 focus:ring-4 focus:outline-none focus:ring-yellow-400 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800" id="loginBtn">Login to your account</button>
                   <div class="text-sm font-medium text-gray-500 dark:text-gray-300">
                       Not registered? <a href="sign-in.html" class="text-blue-700 hover:underline dark:text-blue-500">Create account</a>
                   </div>
@@ -820,9 +823,7 @@ class="flex items-center justify-center mx-auto text-center max-w-7xl">
   <div class="text-center">
     <a href="Menu.html" class="text-2xl font-extrabold animation-name: fadeInUp font-serif custom-button">Explore Menu</a>
   </div>
-  
-  
-  
+
 
 <footer class="text-slate-400">
 
@@ -927,36 +928,9 @@ class="flex items-center justify-center mx-auto text-center max-w-7xl">
   glide09.mount();
 </script>
 
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-      const loginForm = document.getElementById('authentication-modal');
-
-      loginForm.addEventListener('submit', function(event) {
-          event.preventDefault(); 
-
-          
-          const email = document.getElementById('email').value;
-          const password = document.getElementById('password').value;
-
-      
-          if (!email.endsWith('@gmail.com')) {
-              alert('Please enter a valid Gmail address.');
-              return; 
-          }
-
-  
-          if (password.length < 4) {
-              alert('Password must be at least 8 characters long.');
-              return;n
-          }
+<script type="module" src="../js/userLogin/login-event.js" defer></script>
+<script type="module" src="../js/check-auth.js"></script>
 
 
-          alert('Login successful!');
-
-      
-          window.location.href = 'SpecificUserHomePage.html';
-      });
-  });
-</script>
 </body>
 </html>
