@@ -7,14 +7,14 @@ const path = require('path');
 const crypto = require('crypto');
 
 // Development
-// const successURL = "http://localhost:8888/paymentSuccessful.html"
-// const failURL = "http://localhost:8888/checkout.html"
+const successURL = "http://localhost:8888/paymentSuccessful.html"
+const failURL = "http://localhost:8888/checkout.html"
 // api_keys
 require('dotenv').config({ path: path.resolve(__dirname, '../../api_keys.env') });
 
 // Production
-const successURL = "https://gryn-wasabi-sushi-bar-test.onrender.com/paymentSuccessful.html"
-const failURL = "https://gryn-wasabi-sushi-bar-test.onrender.com/checkout.html"
+// const successURL = "https://gryn-wasabi-sushi-bar-test.onrender.com/paymentSuccessful.html"
+// const failURL = "https://gryn-wasabi-sushi-bar-test.onrender.com/checkout.html"
 require('dotenv').config({ path: '/etc/secrets/api_keys.env' });
 const paymongoKey = Buffer.from(process.env.PAYMONGO_API_KEY).toString('base64');
 
