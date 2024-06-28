@@ -16,11 +16,34 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // List of category Buttons
-    let sushiFiesta = document.getElementById("sushiFiestaBtn");
+    let pureCaliforniaBtn = document.getElementById("pureCaliforniaBtn");
+    let sushiFiestaBtn = document.getElementById("sushiFiestaBtn");
+    let makiFiestaBtn = document.getElementById("makiFiestaBtn");
+    let mixSushiBtn = document.getElementById("mixSushiBtn");
+    let pastaBtn = document.getElementById("pastaBtn");
+    let siomaiBtn = document.getElementById("siomaiBtn");
+    let sashimiBtn = document.getElementById("sashimiBtn");
+    let sidesAndDessertsBtn = document.getElementById("sidesAndDessertsBtn");
+    let sushiCakeLetters = document.getElementById("sushiCakeLetters");
+    let sushiCakeNumbers = document.getElementById("sushiCakeNumbers");
+    let sushiCakeShapes = document.getElementById("sushiCakeShapes");
+
 
     sushiFiesta.addEventListener('click', () => {
         generateListItems(listOfCategory.sushiFiesta);
     });
+    // anchor tag click events
+    pureCaliforniaBtn.addEventListener('click', () => generateListItems(listOfCategory.pureCaliforniaMaki));
+    sushiFiestaBtn.addEventListener('click', () => generateListItems(listOfCategory.sushiFiesta));
+    makiFiestaBtn.addEventListener('click', () => generateListItems(listOfCategory.makiFiesta));
+    mixSushiBtn.addEventListener('click', () => generateListItems(listOfCategory.mixSushi));
+    pastaBtn.addEventListener('click', () => generateListItems(listOfCategory.pasta));
+    siomaiBtn.addEventListener('click', () => generateListItems(listOfCategory.siomai));
+    sashimiBtn.addEventListener('click', () => generateListItems(listOfCategory.sashimi));
+    sidesAndDessertsBtn.addEventListener('click', () => generateListItems(listOfCategory.sidesAndDesserts));
+    sushiCakeLetters.addEventListener('click', () => generateListItems(listOfCategory.sushiCakeLetters));
+    sushiCakeNumbers.addEventListener('click', () => generateListItems(listOfCategory.sushiCakeNumbers));
+    sushiCakeShapes.addEventListener('click', () => generateListItems(listOfCategory.sushiCakeShapes));
 
     cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
     renderCartItems();
