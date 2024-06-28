@@ -13,7 +13,21 @@ function submitForm() {
         const fullAddress = document.getElementById("fullAddress").value;
         const pinAddress = document.getElementById("pinAddress").value;
         const date = document.getElementById("date-picker").value;
-        const time = document.getElementById("time").value;
+        const timeValue = document.getElementById("time").value;
+
+        const time = formatTimeTo12Hour(timeValue);
+
+        // checkbox
+        const pickupCheckbox = document.getElementById("pickupCheckbox");
+        const deliveryCheckbox = document.getElementById("deliveryCheckbox");
+
+        let selectedOption = "";
+
+        if (pickupCheckbox.checked) {
+            selectedOption = pickupCheckbox.value;
+        } else if (deliveryCheckbox.checked) {
+            selectedOption = deliveryCheckbox.value;
+        }
 
 
         // selected branch
@@ -39,6 +53,7 @@ function submitForm() {
             // Change the price to be converted as peso since the default value in paymongo is centavos.
             item.price *= 100;
         });
+    
 
 
         fetch("/createCheckoutSession", {
@@ -49,13 +64,8 @@ function submitForm() {
                 lastName,
                 email,
                 phoneNumber,
-                fullAddress,
-                pinAddress,
-                selectedBranch,
                 deliveryFee,
                 cartItemsConverted,
-                time,
-                date,
                 voucherDiscount  // Include the voucher discount
             }),
             headers: {
@@ -64,7 +74,15 @@ function submitForm() {
         })
         .then(response => response.json())
         .then((response) => {
+            // Save to local storage
             localStorage.setItem('paymentIntentID', response.paymentIntentID);
+            localStorage.setItem('fullAddress', fullAddress);
+            localStorage.setItem('branch', selectedBranch);
+            localStorage.setItem('wantedTime', time);
+            localStorage.setItem('wantedDate', date);
+            localStorage.setItem('orderType', selectedOption);
+            localStorage.setItem('referenceNumber', response.referenceNumber);
+
             window.location.href = response.checkout_url;
         })
         .catch((error) => {
@@ -74,6 +92,13 @@ function submitForm() {
 
 
     });
+}
+
+function formatTimeTo12Hour(timeValue) {
+    const [hours, minutes] = timeValue.split(':');
+    const period = hours >= 12 ? 'PM' : 'AM';
+    const formattedHours = hours % 12 || 12;
+    return `${formattedHours}:${minutes} ${period}`;
 }
 
 export { submitForm };

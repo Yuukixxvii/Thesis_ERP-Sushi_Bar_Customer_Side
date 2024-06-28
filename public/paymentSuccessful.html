@@ -14,8 +14,8 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.0.2/glide.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.4.1/glide.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.4.1/css/glide.core.min.css">
-    <script src="../tailwind.config.js"></script>
-    <script src="../js/branchesJS/branches.js"></script>
+    <script type="module" src="../js/check-auth.js"></script>
+    <script type="module" src="../js/paymentVerification/payment-auth.js"></script>r
 </head>
 <header class="sticky top-0 z-50"></header>
 <nav class="bg-gray-200 border-gray-200 dark:border-gray-600 dark:bg-gray-900">
@@ -67,30 +67,26 @@
         <div class="bg-gray-300 py-4 px-6 text-center text-emerald-500">
             <svg class="w-12 h-12 inline-block mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
             <p class="text-3xl sm:text-4xl md:text-5xl font-extrabold font-serif">Payment Successful!</p>
-            <p class="text-black font-semibold">Your order #7564804 has been confirmed.</p>
+            <p class="text-black font-semibold">Your order <span class="refNum"></span> has been confirmed.</p>
         </div>
         <h2 class="text-xl sm:text-2xl font-semibold text-gray-900 dark:text-white mb-6 mt-4">Thanks for your order!</h2>
-        <p class="text-gray-600 dark:text-gray-400 mb-8">Your order <a href="#" class="font-medium text-gray-900 dark:text-white hover:underline">#7564804</a> will be processed within 24 hours during working days. We will notify you by email once your order has been shipped.</p>
+        <p class="text-gray-600 dark:text-gray-400 mb-8">Your order <a href="#" class="font-medium text-gray-900 dark:text-white hover:underline refNum"></a> will be processed within 24 hours of your selected <span id="orderMethod"></span> date. You can track your order by entering the reference number.</p>
         <div class="space-y-4 sm:space-y-2 rounded-lg border border-gray-200 bg-gray-50 p-6 dark:border-gray-700 dark:bg-gray-800 mb-8">
             <dl class="sm:flex items-center justify-between gap-4">
                 <dt class="font-normal mb-1 sm:mb-0 text-gray-500 dark:text-gray-400">Date</dt>
-                <dd class="font-medium text-gray-900 dark:text-white sm:text-right">14 May 2024</dd>
+                <dd class="font-medium text-gray-900 dark:text-white sm:text-right" id="transacDate"></dd>
             </dl>
             <dl class="sm:flex items-center justify-between gap-4">
                 <dt class="font-normal mb-1 sm:mb-0 text-gray-500 dark:text-gray-400">Payment Method</dt>
-                <dd class="font-medium text-gray-900 dark:text-white sm:text-right">JPMorgan monthly installments</dd>
+                <dd class="font-medium text-gray-900 dark:text-white sm:text-right" id="paymentMethod"></dd>
             </dl>
             <dl class="sm:flex items-center justify-between gap-4">
-                <dt class="font-normal mb-1 sm:mb-0 text-gray-500 dark:text-gray-400">Name</dt>
-                <dd class="font-medium text-gray-900 dark:text-white sm:text-right">Flowbite Studios LLC</dd>
+                <dt class="font-normal mb-1 sm:mb-0 text-gray-500 dark:text-gray-400">Order Amount</dt>
+                <dd class="font-medium text-gray-900 dark:text-white sm:text-right" id="orderAmount"></dd>
             </dl>
             <dl class="sm:flex items-center justify-between gap-4">
-                <dt class="font-normal mb-1 sm:mb-0 text-gray-500 dark:text-gray-400">Address</dt>
-                <dd class="font-medium text-gray-900 dark:text-white sm:text-right">34 Scott Street, San Francisco, California, USA</dd>
-            </dl>
-            <dl class="sm:flex items-center justify-between gap-4">
-                <dt class="font-normal mb-1 sm:mb-0 text-gray-500 dark:text-gray-400">Phone</dt>
-                <dd class="font-medium text-gray-900 dark:text-white sm:text-right">+(123) 456 7890</dd>
+                <dt class="font-normal mb-1 sm:mb-0 text-gray-500 dark:text-gray-400">Payment Status</dt>
+                <dd class="font-medium text-gray-900 dark:text-white sm:text-right" id="paymentStatus"></dd>
             </dl>
         </div>
         <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4 mb-8">

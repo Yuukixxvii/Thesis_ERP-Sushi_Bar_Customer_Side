@@ -127,6 +127,7 @@ router.post("/", async (req, res) => {
         res.status(200).send({
             checkout_url: response.data.data.attributes.checkout_url,
             paymentIntentID: response.data.data.attributes.payment_intent.id,
+            referenceNumber: response.data.data.attributes.reference_number,
         });
     })
     .catch(function (error) {
@@ -146,4 +147,4 @@ router.post("/", async (req, res) => {
 });
 
 
-module.exports = router;
+module.exports = { router, paymongoKey };

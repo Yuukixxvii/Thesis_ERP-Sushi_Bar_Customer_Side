@@ -1,29 +1,33 @@
 import { submitForm } from './submitForm.js';
 import { isCustomerLoggedIn, isCustomerLoggedOut } from '../userLogin/checkIfLoggedIn.js';
+import { generateBranchList } from './generateBranch.js'
+import { collection, query, onSnapshot, where } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { db } from "../firebaseconfig.js";
 
 
-var grynWasabiSushiBarLocations = [
-    { name: 'Las Piñas Branch', lat: 14.434202, lon: 121.015024 },
-    { name: 'Dasmariñas, Cavite Branch', lat: 14.294306, lon: 120.9524902 },
-    { name: 'Imus, Cavite Branch', lat: 14.424580, lon: 120.943271 },
-    { name: 'Tagaytay, Cavite Branch', lat: 14.096481, lon: 120.933636 },
-    { name: 'Calamba, Laguna Branch', lat: 14.187955, lon: 121.125181 },
-    { name: 'Santa Rosa, Laguna Branch', lat: 14.315928, lon: 121.111163 },
-    { name: 'Tunasan / San Pedro Laguna Branch', lat: 14.369988, lon: 121.050251 },
-    { name: 'Angeles, Pampanga Branch', lat: 15.142596, lon: 120.587447 },
-    { name: 'Mandaluyong Branch', lat: 14.579549, lon: 121.031335 },
-    { name: 'Pasig Branch', lat: 14.617314, lon: 121.092341 },
-    { name: 'Pasay / Makati Branch', lat: 14.537752, lon: 121.001379 },
-    { name: 'Valenzuela Branch', lat: 14.699949, lon: 120.984204 },
-    { name: 'Quezon City Branch', lat: 14.631299, lon: 121.047276 }
-];
+let grynWasabiSushiBarLocations = [];
+
+const readQuery = query(collection(db, 'branch'));
+onSnapshot(readQuery, (querySnapshot) => {
+    grynWasabiSushiBarLocations = []; // Clear the array to avoid duplication
+    querySnapshot.forEach((doc) => {
+        const branchData = doc.data();
+        grynWasabiSushiBarLocations.push({
+            name: `${branchData.municipality} Branch`,
+            lat: branchData.latitude,
+            lon: branchData.longitude
+        });
+    });
+});
 var map = L.map('map').setView([13.41, 122.56], 6);
 
 
 document.addEventListener('DOMContentLoaded', function() {
     // Check if the customer is logged in
     isCustomerLoggedIn();
+    generateBranchList();
     submitForm();
+
     
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '© OpenStreetMap contributors'

@@ -11,8 +11,12 @@ app.use(express.urlencoded({ extended: true }));
 const checkIfMenuAvailable = require('./checkMenuAvailability/checkMenuStocks');
 app.use('/checkIfMenuAvailable', checkIfMenuAvailable);
 // checkout session
-const createCheckoutSession = require('./processPayment/checkoutSession');
+const { router: createCheckoutSession } = require('./processPayment/checkoutSession');
 app.use('/createCheckoutSession', createCheckoutSession);
+
+// create user
+const getPaymentIntent = require('./processPayment/checkPaymentIntent');
+app.use('/getPaymentIntent', getPaymentIntent);
 
 // create user
 const createUsers = require('./createUser/createUser');

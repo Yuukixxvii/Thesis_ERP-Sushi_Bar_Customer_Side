@@ -4,7 +4,6 @@ import { storage, db, auth } from "../firebaseconfig.js";
 
 
 function isCustomerLoggedIn() {
-    const auth = getAuth();
     onAuthStateChanged(auth, (user) => {
         if (user) {
             if (window.location.pathname === "/" || window.location.pathname.endsWith("homepage.html")) {
@@ -15,7 +14,6 @@ function isCustomerLoggedIn() {
 };
 
 function isCustomerLoggedOut() {
-    const auth = getAuth();
     onAuthStateChanged(auth, (user) => {
         if (!user) {
             if (window.location.pathname !== "/" && !window.location.pathname.endsWith("homepage.html")) {
