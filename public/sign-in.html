@@ -7,7 +7,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css">
     <link rel="stylesheet" href="../css/output.css">
     <script src="../node_modules/kutty/dist/kutty.min.js"></script>
-    <script src="../js/signInAndForgetPassJS/sign-in.js"></script>
+
+    <script type="module" src="../js/userLogin/signup-event.js"></script>
+
 </head>
 </head>
 <body class="bg-gray-100">
@@ -36,7 +38,7 @@
                     <span class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 p-2 text-xs font-semibold tracking-wide text-gray-600 uppercase bg-white">Or</span>
                 </div>
             </div>
-            <form id="ConfirmForm" action="sign-in.html" method="POST" class="mt-1 space-y-2">
+            <form id="ConfirmForm" action="/createUser" method="POST" class="mt-1 space-y-2">
                 <label class="block">
                     <span class="block mb-1 text-xs font-medium text-gray-700">First Name</span>
                     <input id="firstName" class="form-input w-full" type="text" placeholder="Ex. Rhod" inputmode="text" required />
@@ -47,7 +49,7 @@
                 </label>
                 <label class="block">
                     <span class="block mb-1 text-xs font-medium text-gray-700">Phone Number</span>
-                    <input id="phoneNumber" class="form-input w-full" type="tel" placeholder="Ex. 09109298069" pattern="[0-9]{4}-[0-9]{4}-[0-9]{3}" inputmode="tel" required />
+                    <input id="phoneNumber" class="form-input w-full" type="tel" placeholder="Ex. 09109298069" pattern="09[0-9]{9}" inputmode="tel" required />
                 </label>
                 <label class="block">
                     <span class="block mb-1 text-xs font-medium text-gray-700">Address</span>
@@ -69,8 +71,8 @@
                 <input id="remember" type="checkbox" value="" class="w-4 h-4 border border-gray-300 rounded bg-gray-50 focus:ring-3 focus:ring-blue-300 dark:bg-gray-700 dark:border-gray-600 dark:focus:ring-blue-600 dark:ring-offset-gray-800" required />
             <label for="remember" class="text-sm font-medium text-gray-900 dark:text-gray-300">I agree with the <a href="#" class="text-blue-600 hover:underline dark:text-blue-500">terms and conditions</a>.</label>
             </label>
-            <br>    
-              <input type="submit" id="ConfirmButton" class="block w-full py-3 mt-1 bg-blue-700 text-white rounded text-center hover:bg-blue-800" value="Register" />
+            <br>
+              <input type="submit" id="registerButton" class="block w-full py-3 mt-1 bg-blue-700 text-white rounded text-center hover:bg-blue-800" value="Register" />
             </form>
             <div class="pt-6 mt-6 text-m font-medium text-black border-t border-gray-200">
                 Already have an account?

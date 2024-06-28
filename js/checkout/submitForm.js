@@ -4,7 +4,7 @@ function submitForm() {
     const form = document.querySelector("form");
     form.addEventListener("submit", (event) => {
         event.preventDefault();
-        
+
         // Form fields
         const firstName = document.getElementById("firstName").value;
         const lastName = document.getElementById("lastName").value;

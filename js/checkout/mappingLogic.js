@@ -23,7 +23,7 @@ document.addEventListener("DOMContentLoaded", function() {
         { name: 'Pasig Branch', lat: 14.617314, lon: 121.092341 },
         { name: 'Pasay Branch', lat: 14.537752, lon: 121.001379 },
         { name: 'Valenzuela Branch', lat: 14.699949, lon: 120.984204 },
-        { name: 'Quezon City Branch', lat: 14.631299, lon: 121.047276 }
+        { name: 'Quezon City Branch', lat: 14.631299, lon: 121.047276 } 
     ];
 
     mcdoLocations.forEach(function(branch) {
@@ -180,7 +180,6 @@ document.addEventListener("DOMContentLoaded", function() {
             otherAddressFields.classList.add('hidden');
             otherAddressFields.querySelectorAll('input').forEach(input => {
                 input.removeAttribute('required');
-                
             });
         }
     });
