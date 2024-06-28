@@ -27,7 +27,6 @@ router.post("/", async (req, res) => {
             const ingredients = menuData.ingredients;
 
             for (const ingredient of ingredients) {
-                console.log(`Processing ingredient: ${JSON.stringify(ingredient)}`); // Log ingredient details
                 const ingredientQuery = db.collection('ingredients').where('ingredientsName', '==', ingredient.ingredientsName).limit(1);
                 const ingredientSnapshot = await ingredientQuery.get();
 
