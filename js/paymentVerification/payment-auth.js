@@ -78,7 +78,6 @@ function isOrderPaid() {
                         localStorage.clear();
                     }
                 });
-
                 // window.location.href = response.checkout_url;
             })
             .catch((error) => {
