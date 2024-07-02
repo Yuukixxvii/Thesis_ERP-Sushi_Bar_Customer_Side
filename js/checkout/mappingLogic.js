@@ -281,11 +281,12 @@ document.addEventListener('DOMContentLoaded', function() {
             // pickupFields.classList.add('hidden');
             pickupFields.classList.remove('hidden');
             codContainer.classList.remove("hidden");
+
+
             if(codCheckBox.checked) {
                 if(checkoutBtnCOD.classList.contains("hidden")) {
                     checkoutBtnCOD.classList.remove("hidden");
                 checkoutBtn.classList.add("hidden");
-                    
                 }
             }
 
@@ -298,6 +299,9 @@ document.addEventListener('DOMContentLoaded', function() {
             }, function(error) {
                 alert('Geolocation failed: ' + error.message);
             });
+
+            submitForm();
+
         } else {
             codContainer.classList.add("hidden");
             updateTotal();
