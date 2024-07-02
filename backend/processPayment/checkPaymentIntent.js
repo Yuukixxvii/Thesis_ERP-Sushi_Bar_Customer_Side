@@ -29,14 +29,15 @@ router.get("/:paymentIntentID", async (req, res) => {
             const paymentMethod = result.data.attributes.payments[0].attributes.source.type;
             const paymentStatus = result.data.attributes.payments[0].attributes.status;
             const paymentID = result.data.attributes.payments[0].id;
-            const amount = result.data.attributes.amount;
+            const amount = result.data.attributes.amount / 100;
+            // (order.orderAmount / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+
             const billingEmail = result.data.attributes.payments[0].attributes.billing.email
             const billingName = result.data.attributes.payments[0].attributes.billing.name
             const paidTimeStamp = result.data.attributes.payments[0].attributes.paid_at
             // Convert paid to proper date format
             const paidAtDateObject = new Date(paidTimeStamp * 1000);
             const paidAtToString = paidAtDateObject.toLocaleString('en-US', { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' })
-
 
             if(paymentSucceeded === "succeeded") {
                 res.status(200).send({

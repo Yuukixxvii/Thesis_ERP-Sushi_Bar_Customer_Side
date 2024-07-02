@@ -14,6 +14,10 @@ app.use('/checkIfMenuAvailable', checkIfMenuAvailable);
 const { router: createCheckoutSession } = require('./processPayment/checkoutSession');
 app.use('/createCheckoutSession', createCheckoutSession);
 
+// cod transaction
+const manageCODTransaction = require('./processPayment/processCOD');
+app.use('/processCOD', manageCODTransaction);
+
 // get payment id
 const getPaymentIntent = require('./processPayment/checkPaymentIntent');
 app.use('/getPaymentIntent', getPaymentIntent);

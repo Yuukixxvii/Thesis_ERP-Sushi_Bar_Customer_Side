@@ -1,8 +1,11 @@
 import { submitForm } from './submitForm.js';
+import { submitFormCOD } from './submitFormCOD.js'
+
 import { isCustomerLoggedIn, isCustomerLoggedOut } from '../userLogin/checkIfLoggedIn.js';
 import { generateBranchList } from './generateBranch.js'
 import { collection, query, onSnapshot, where } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import { db } from "../firebaseconfig.js";
+
 
 
 let grynWasabiSushiBarLocations = [];
@@ -20,13 +23,14 @@ onSnapshot(readQuery, (querySnapshot) => {
     });
 });
 var map = L.map('map').setView([13.41, 122.56], 6);
-
+const checkoutBtnCOD = document.getElementById("checkoutBtnCOD");
+const checkoutBtn = document.getElementById("checkoutBtn");
+const codCheckBox = document.getElementById("codCheckBox");
 
 document.addEventListener('DOMContentLoaded', function() {
     // Check if the customer is logged in
     isCustomerLoggedIn();
     generateBranchList();
-    submitForm();
 
     
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -142,6 +146,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
                 if (deliveryCheckbox.checked) {
                     calculateDeliveryFee(userLat, userLon);
+                    // ADDED LOGIC FOR COD TRANSACTION
                     updateTotal();
                 }
             }, function(error) {
@@ -203,6 +208,7 @@ document.addEventListener('DOMContentLoaded', function() {
     let voucherApplied = false; // Flag to check if a voucher has been applied
 
     const pickupCheckbox = document.getElementById('pickupCheckbox');
+    const codContainer = document.getElementById("codContainer");
     const deliveryCheckbox = document.getElementById('deliveryCheckbox');
     const pickupFields = document.getElementById('pickupFields');
     const deliveryFeeRow = document.getElementById('deliveryFeeRow');
@@ -257,7 +263,13 @@ document.addEventListener('DOMContentLoaded', function() {
     pickupCheckbox.addEventListener('change', function() {
         if (pickupCheckbox.checked) {
             deliveryCheckbox.checked = false;
+            codContainer.classList.add("hidden");
             pickupFields.classList.remove('hidden');
+            if(!checkoutBtnCOD.classList.contains("hidden")) {
+                checkoutBtnCOD.classList.add("hidden");
+                checkoutBtn.classList.remove("hidden");
+            }
+
             resetDeliveryFee();
         }
         updateTotal();
@@ -268,6 +280,14 @@ document.addEventListener('DOMContentLoaded', function() {
             pickupCheckbox.checked = false;
             // pickupFields.classList.add('hidden');
             pickupFields.classList.remove('hidden');
+            codContainer.classList.remove("hidden");
+            if(codCheckBox.checked) {
+                if(checkoutBtnCOD.classList.contains("hidden")) {
+                    checkoutBtnCOD.classList.remove("hidden");
+                checkoutBtn.classList.add("hidden");
+                    
+                }
+            }
 
             // Call calculateDeliveryFee with user's location
             navigator.geolocation.getCurrentPosition(function(position) {
@@ -279,6 +299,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 alert('Geolocation failed: ' + error.message);
             });
         } else {
+            codContainer.classList.add("hidden");
             updateTotal();
         }
     });
@@ -417,6 +438,23 @@ document.addEventListener("DOMContentLoaded", function() {
             });
         }
     });
+
+    codCheckBox.addEventListener("change", () => {
+        if(codCheckBox.checked) {
+            checkoutBtn.classList.add("hidden");
+            checkoutBtnCOD.classList.remove("hidden");
+
+            submitFormCOD();
+        }
+        else {
+            checkoutBtnCOD.classList.add("hidden");
+            checkoutBtn.classList.remove("hidden");
+
+            submitForm();
+
+        }
+    })
+
 });
 
 export { grynWasabiSushiBarLocations, map };

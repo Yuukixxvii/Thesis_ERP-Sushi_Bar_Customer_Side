@@ -33,7 +33,6 @@ function submitForm() {
         // selected branch
         const selectBranch = document.getElementById('branch');
         const selectedBranch = selectBranch.value;
-        console.log(selectedBranch);
 
         // Get the voucher discount from localStorage
          let voucherDiscount = parseFloat(localStorage.getItem("voucherDiscount")) || 0;
@@ -101,4 +100,4 @@ function formatTimeTo12Hour(timeValue) {
     return `${formattedHours}:${minutes} ${period}`;
 }
 
-export { submitForm };
+export { submitForm, formatTimeTo12Hour };
