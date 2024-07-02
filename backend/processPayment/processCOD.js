@@ -10,6 +10,8 @@ router.post("/", async (req, res) => {
     const name = `${body.firstName} ${body.lastName}`;
     const email = body.email;
     const phoneNumber = body.phoneNumber;
+
+    let total = parseFloat(body.totalAmount) + parseFloat(body.deliveryFee);
   
     const cartItems = body.cartItemsConverted;
     
@@ -42,17 +44,17 @@ router.post("/", async (req, res) => {
       orderType: body.selectedOption,
       wantedTime: body.time,
       wantedDate: body.date,
-      orderAmount: body.totalAmount,
+      orderAmount: total.toFixed(2),
       paymentStatus: "pending",
   
       // for email
-      deliveryFee: body.deliveryFee,
-      voucherDiscount: body.voucherDiscount,
+      deliveryFee: parseFloat(body.deliveryFee).toFixed(2),
+      voucherDiscount: parseFloat(body.voucherDiscount).toFixed(2),
       paidAtDate: currentDateString,
       paymentMethod: "Cash On Delivery",
       branch: body.selectedBranch,
       name: name,
-      subtotal: subtotal,
+      subtotal: subtotal.toFixed(2),
     };
 
     await sendEmail(data, email);
