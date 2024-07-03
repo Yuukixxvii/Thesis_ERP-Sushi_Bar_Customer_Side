@@ -47,60 +47,214 @@ async function trackOrder() {
                 const orderId = doc.id;
 
                 // You can now use orderData and orderId as needed
+                console.log(orderData);
 
+                let statusHtml = '';
+                let status1Class = 'bg-gray-300';
+                let status2Class = 'bg-gray-300';
+                let status3Class = 'bg-gray-300';
+                let status4Class = 'bg-gray-300';
+                let status5Class = 'bg-gray-300';
 
                 // Update the UI with order details
-                setTimeout(() => {
-                    document.getElementById('order-status').innerHTML = `
-                        <h2 class="text-3xl font-bold text-yellow-400 mb-4 text-center">Order Status</h2>
-                        <div class="flex flex-col md:flex-row items-center md:items-start md:justify-center md:space-x-6">
-                            <div class="flex flex-col items-center mb-4">
-                                <div class="w-12 h-12 rounded-full bg-green-500 flex items-center justify-center text-white font-bold mb-2 shadow-lg">1</div>
-                                <p class="font-semibold text-gray-300 text-center">Order Placed</p>
-                                <p class="text-gray-400 text-sm text-center">Placed successfully.</p>
-                            </div>
-                            <div class="flex flex-col items-center mb-4">
-                                <div class="w-12 h-12 rounded-full bg-green-500 flex items-center justify-center text-white font-bold mb-2 shadow-lg">2</div>
-                                <p class="font-semibold text-gray-300 text-center ">Order Processed</p>
-                                <p class="text-gray-400 text-sm text-center">Processing order.</p>
-                            </div>
-                            <div class="flex flex-col items-center mb-4">
-                                <div class="w-12 h-12 rounded-full bg-yellow-500 flex items-center justify-center text-white font-bold mb-2 shadow-lg">3</div>
-                                <p class="font-semibold text-gray-300 text-center">Shipped</p>
-                                <p class="text-gray-400 text-sm text-center ">Order shipped.</p>
-                            </div>
-                            <div class="flex flex-col items-center mb-4">
-                                <div class="w-12 h-12 rounded-full bg-gray-300 flex items-center justify-center text-white font-bold mb-2 shadow-lg">4</div>
-                                <p class="font-semibold text-gray-300 text-center">Out for Delivery</p>
-                                <p class="text-gray-400 text-sm text-center">Out for delivery.</p>
-                            </div>
-                            <div class="flex flex-col items-center mb-4">
-                                <div class="w-12 h-12 rounded-full bg-gray-300 flex items-center justify-center text-white font-bold mb-2 shadow-lg">5</div>
-                                <p class="font-semibold text-gray-300 text-center">Delivered</p>
-                                <p class="text-gray-400 text-sm text-center">Order delivered.</p>
-                            </div>
-                        </div>
-                    `;
+                if (orderData.assignedDriver === "none") {
+                    // bg-green-500 for Order Placed.
+                    status1Class = 'bg-green-500';
+                     // bg-yellow-500 for shipped.
+                     status4Class = 'bg-gray-300';
+                     status5Class = 'bg-gray-300';
+                     statusHtml = `
+                         <h2 class="text-3xl font-bold text-yellow-400 mb-4 text-center">Order Status</h2>
+                         <div class="flex flex-col md:flex-row items-center md:items-start md:justify-center md:space-x-6">
+                             <div class="flex flex-col items-center mb-4">
+                                 <div class="w-12 h-12 rounded-full ${status1Class} flex items-center justify-center text-white font-bold mb-2 shadow-lg">1</div>
+                                 <p class="font-semibold text-gray-300 text-center">Order Placed</p>
+                                 <p class="text-gray-400 text-sm text-center">Placed successfully.</p>
+                             </div>
+                             <div class="flex flex-col items-center mb-4">
+                                 <div class="w-12 h-12 rounded-full ${status2Class} flex items-center justify-center text-white font-bold mb-2 shadow-lg">2</div>
+                                 <p class="font-semibold text-gray-300 text-center">Order Processed</p>
+                                 <p class="text-gray-400 text-sm text-center">Processing order.</p>
+                             </div>
+                             <div class="flex flex-col items-center mb-4">
+                                 <div class="w-12 h-12 rounded-full ${status3Class} flex items-center justify-center text-white font-bold mb-2 shadow-lg">3</div>
+                                 <p class="font-semibold text-gray-300 text-center">Shipped</p>
+                                 <p class="text-gray-400 text-sm text-center">Order shipped.</p>
+                             </div>
+                             <div class="flex flex-col items-center mb-4">
+                                 <div class="w-12 h-12 rounded-full ${status4Class} flex items-center justify-center text-white font-bold mb-2 shadow-lg">4</div>
+                                 <p class="font-semibold text-gray-300 text-center">Out for Delivery</p>
+                                 <p class="text-gray-400 text-sm text-center">Out for delivery.</p>
+                             </div>
+                             <div class="flex flex-col items-center mb-4">
+                                 <div class="w-12 h-12 rounded-full ${status5Class} flex items-center justify-center text-white font-bold mb-2 shadow-lg">5</div>
+                                 <p class="font-semibold text-gray-300 text-center">Delivered</p>
+                                 <p class="text-gray-400 text-sm text-center">Order delivered.</p>
+                             </div>
+                         </div>
+                     `;
+                } else if (typeof orderData.assignedDriver === 'object') {
+                    // bg-green-500 for order processed.
+                    status1Class = 'bg-green-500';
+                    status2Class = 'bg-green-500';
 
-                    document.getElementById("modalContainer").innerHTML = `
-                        <button class="btn" onclick="my_modal_5.showModal()">View Assigned Driver</button>
-                        <dialog id="my_modal_5" class="modal modal-bottom sm:modal-middle">
-                            <div class="modal-box">
-                                <h3 class="text-lg font-bold">
-                                    ${typeof orderData.assignedDriver === 'object' ? orderData.assignedDriver.driverName : orderData.assignedDriver}
-                                </h3>
-                                <p class="py-4">
-                                    ${typeof orderData.assignedDriver === 'object' ? orderData.assignedDriver.contactNumber : 'Press ESC key or click the button below to close'}
-                                </p>
-                                <div class="modal-action">
-                                    <form method="dialog">
-                                        <button class="btn">Close</button>
-                                    </form>
+                    if (orderData.orderStatus === `Ready for ${orderData.orderType}`) {
+                        // bg-green-500 for shipped.
+                        status3Class = 'bg-green-500';
+
+                        if (orderData.orderType === 'Pickup') {
+                            // TODO: if the orderData.orderType is Pickup, then cut the order status to just 4 divs.
+                            status4Class = 'bg-green-500';
+                            statusHtml = `
+                                <h2 class="text-3xl font-bold text-yellow-400 mb-4 text-center">Order Status</h2>
+                                <div class="flex flex-col md:flex-row items-center md:items-start md:justify-center md:space-x-6">
+                                    <div class="flex flex-col items-center mb-4">
+                                        <div class="w-12 h-12 rounded-full ${status1Class} flex items-center justify-center text-white font-bold mb-2 shadow-lg">1</div>
+                                        <p class="font-semibold text-gray-300 text-center">Order Placed</p>
+                                        <p class="text-gray-400 text-sm text-center">Placed successfully.</p>
+                                    </div>
+                                    <div class="flex flex-col items-center mb-4">
+                                        <div class="w-12 h-12 rounded-full ${status2Class} flex items-center justify-center text-white font-bold mb-2 shadow-lg">2</div>
+                                        <p class="font-semibold text-gray-300 text-center">Order Processed</p>
+                                        <p class="text-gray-400 text-sm text-center">Processing order.</p>
+                                    </div>
+                                    <div class="flex flex-col items-center mb-4">
+                                        <div class="w-12 h-12 rounded-full ${status3Class} flex items-center justify-center text-white font-bold mb-2 shadow-lg">3</div>
+                                        <p class="font-semibold text-gray-300 text-center">Ready</p>
+                                        <p class="text-gray-400 text-sm text-center">Ready for Pickup</p>
+                                    </div>
+                                    <div class="flex flex-col items-center mb-4">
+                                        <div class="w-12 h-12 rounded-full ${status4Class} flex items-center justify-center text-white font-bold mb-2 shadow-lg">4</div>
+                                        <p class="font-semibold text-gray-300 text-center">Finished</p>
+                                        <p class="text-gray-400 text-sm text-center">Order picked up</p>
+                                    </div>
+                                </div>
+                            `;
+                        } else {
+                            // bg-yellow-500 for shipped.
+                            status4Class = 'bg-gray-300';
+                            status5Class = 'bg-gray-300';
+                            statusHtml = `
+                                <h2 class="text-3xl font-bold text-yellow-400 mb-4 text-center">Order Status</h2>
+                                <div class="flex flex-col md:flex-row items-center md:items-start md:justify-center md:space-x-6">
+                                    <div class="flex flex-col items-center mb-4">
+                                        <div class="w-12 h-12 rounded-full ${status1Class} flex items-center justify-center text-white font-bold mb-2 shadow-lg">1</div>
+                                        <p class="font-semibold text-gray-300 text-center">Order Placed</p>
+                                        <p class="text-gray-400 text-sm text-center">Placed successfully.</p>
+                                    </div>
+                                    <div class="flex flex-col items-center mb-4">
+                                        <div class="w-12 h-12 rounded-full ${status2Class} flex items-center justify-center text-white font-bold mb-2 shadow-lg">2</div>
+                                        <p class="font-semibold text-gray-300 text-center">Order Processed</p>
+                                        <p class="text-gray-400 text-sm text-center">Processing order.</p>
+                                    </div>
+                                    <div class="flex flex-col items-center mb-4">
+                                        <div class="w-12 h-12 rounded-full ${status3Class} flex items-center justify-center text-white font-bold mb-2 shadow-lg">3</div>
+                                        <p class="font-semibold text-gray-300 text-center">Shipped</p>
+                                        <p class="text-gray-400 text-sm text-center">Order shipped.</p>
+                                    </div>
+                                    <div class="flex flex-col items-center mb-4">
+                                        <div class="w-12 h-12 rounded-full ${status4Class} flex items-center justify-center text-white font-bold mb-2 shadow-lg">4</div>
+                                        <p class="font-semibold text-gray-300 text-center">Out for Delivery</p>
+                                        <p class="text-gray-400 text-sm text-center">Out for delivery.</p>
+                                    </div>
+                                    <div class="flex flex-col items-center mb-4">
+                                        <div class="w-12 h-12 rounded-full ${status5Class} flex items-center justify-center text-white font-bold mb-2 shadow-lg">5</div>
+                                        <p class="font-semibold text-gray-300 text-center">Delivered</p>
+                                        <p class="text-gray-400 text-sm text-center">Order delivered.</p>
+                                    </div>
+                                </div>
+                            `;
+                        }
+                    }
+                    else if(orderData.orderStatus === "Not yet ready for Pickup" && orderData.orderType === "Pickup") {
+                        // status4Class = 'bg-green-500';
+                        statusHtml = `
+                            <h2 class="text-3xl font-bold text-yellow-400 mb-4 text-center">Order Status</h2>
+                            <div class="flex flex-col md:flex-row items-center md:items-start md:justify-center md:space-x-6">
+                                <div class="flex flex-col items-center mb-4">
+                                    <div class="w-12 h-12 rounded-full ${status1Class} flex items-center justify-center text-white font-bold mb-2 shadow-lg">1</div>
+                                    <p class="font-semibold text-gray-300 text-center">Order Placed</p>
+                                    <p class="text-gray-400 text-sm text-center">Placed successfully.</p>
+                                </div>
+                                <div class="flex flex-col items-center mb-4">
+                                    <div class="w-12 h-12 rounded-full ${status2Class} flex items-center justify-center text-white font-bold mb-2 shadow-lg">2</div>
+                                    <p class="font-semibold text-gray-300 text-center">Order Processed</p>
+                                    <p class="text-gray-400 text-sm text-center">Processing order.</p>
+                                </div>
+                                <div class="flex flex-col items-center mb-4">
+                                    <div class="w-12 h-12 rounded-full bg-gray-300 flex items-center justify-center text-white font-bold mb-2 shadow-lg">3</div>
+                                    <p class="font-semibold text-gray-300 text-center">Ready</p>
+                                    <p class="text-gray-400 text-sm text-center">Ready for Pickup</p>
+                                </div>
+                                <div class="flex flex-col items-center mb-4">
+                                    <div class="w-12 h-12 rounded-full ${status4Class} flex items-center justify-center text-white font-bold mb-2 shadow-lg">4</div>
+                                    <p class="font-semibold text-gray-300 text-center">Finished</p>
+                                    <p class="text-gray-400 text-sm text-center">Order picked up</p>
                                 </div>
                             </div>
-                        </dialog>
-                    `;
-                }, 2000);
+                            `;
+                    }
+                    else {
+                        // bg-yellow-500 for shipped.
+                        status3Class = 'bg-yellow-500';
+                        statusHtml = `
+                            <h2 class="text-3xl font-bold text-yellow-400 mb-4 text-center">Order Status</h2>
+                            <div class="flex flex-col md:flex-row items-center md:items-start md:justify-center md:space-x-6">
+                                <div class="flex flex-col items-center mb-4">
+                                    <div class="w-12 h-12 rounded-full ${status1Class} flex items-center justify-center text-white font-bold mb-2 shadow-lg">1</div>
+                                    <p class="font-semibold text-gray-300 text-center">Order Placed</p>
+                                    <p class="text-gray-400 text-sm text-center">Placed successfully.</p>
+                                </div>
+                                <div class="flex flex-col items-center mb-4">
+                                    <div class="w-12 h-12 rounded-full ${status2Class} flex items-center justify-center text-white font-bold mb-2 shadow-lg">2</div>
+                                    <p class="font-semibold text-gray-300 text-center">Order Processed</p>
+                                    <p class="text-gray-400 text-sm text-center">Processing order.</p>
+                                </div>
+                                <div class="flex flex-col items-center mb-4">
+                                    <div class="w-12 h-12 rounded-full ${status3Class} flex items-center justify-center text-white font-bold mb-2 shadow-lg">3</div>
+                                    <p class="font-semibold text-gray-300 text-center">Shipped</p>
+                                    <p class="text-gray-400 text-sm text-center">Order shipped.</p>
+                                </div>
+                                <div class="flex flex-col items-center mb-4">
+                                    <div class="w-12 h-12 rounded-full ${status4Class} flex items-center justify-center text-white font-bold mb-2 shadow-lg">4</div>
+                                    <p class="font-semibold text-gray-300 text-center">Out for Delivery</p>
+                                    <p class="text-gray-400 text-sm text-center">Out for delivery.</p>
+                                </div>
+                                <div class="flex flex-col items-center mb-4">
+                                    <div class="w-12 h-12 rounded-full ${status5Class} flex items-center justify-center text-white font-bold mb-2 shadow-lg">5</div>
+                                    <p class="font-semibold text-gray-300 text-center">Delivered</p>
+                                    <p class="text-gray-400 text-sm text-center">Order delivered.</p>
+                                </div>
+                            </div>
+                        `;
+                    }
+                }
+                document.getElementById('order-status').innerHTML = statusHtml;
+                if(orderData.orderType === "Delivery") {
+                        document.getElementById("modalContainer").innerHTML = `
+                            <button class="btn" onclick="my_modal_5.showModal()">View Assigned Driver</button>
+                            <dialog id="my_modal_5" class="modal modal-bottom sm:modal-middle">
+                                <div class="modal-box">
+                                    <h3 class="text-lg font-bold">
+                                        ${typeof orderData.assignedDriver === 'object' ? orderData.assignedDriver.driverName : orderData.assignedDriver}
+                                    </h3>
+                                    <p class="py-4">
+                                        ${typeof orderData.assignedDriver === 'object' ? orderData.assignedDriver.contactNumber : 'Press ESC key or click the button below to close'}
+                                    </p>
+                                    <div class="modal-action">
+                                        <form method="dialog">
+                                            <button class="btn">Close</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </dialog>
+                        `;
+                }
+                else {
+                    document.getElementById("modalContainer").innerHTML = `
+                        
+                        `;
+                }
             });
         } else {
             alert('User not logged in');

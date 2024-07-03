@@ -87,6 +87,7 @@ function submitFormCOD() {
             // set to local storage
             localStorage.setItem("name", data.name);
             localStorage.setItem("billingEmail", email);
+            localStorage.setItem('phoneNumber', phoneNumber);
             localStorage.setItem("paymentMethod", data.paymentMethod);
             localStorage.setItem("paymentStatus", data.paymentStatus);
             localStorage.setItem("paidAtDate", data.paidAtDate);

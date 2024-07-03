@@ -98,6 +98,7 @@ function submitForm() {
             localStorage.setItem('wantedDate', date);
             localStorage.setItem('orderType', selectedOption);
             localStorage.setItem('referenceNumber', response.referenceNumber);
+            localStorage.setItem('phoneNumber', phoneNumber);
 
             window.location.href = response.checkout_url;
         })
