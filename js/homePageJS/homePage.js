@@ -1,9 +1,3 @@
-function toggleDrawer() {
-    var drawer = document.getElementById("mega-menu-full-image");
-    drawer.classList.toggle("hidden");
-    drawer.classList.toggle("block");
-}
-
 document.addEventListener('DOMContentLoaded', function() {
 const carousel = document.querySelector('[data-carousel="slide"]');
 if (carousel) {

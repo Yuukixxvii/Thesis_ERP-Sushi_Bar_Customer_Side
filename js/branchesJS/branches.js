@@ -129,12 +129,6 @@ let cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
   
       // Add event listeners, etc.
   });
-   
-   function toggleDrawer() {
-     var drawer = document.getElementById("mega-menu-full-image");
-     drawer.classList.toggle("hidden");
-     drawer.classList.toggle("block");
- }
 
  function toggleShoppingCart() {
        var shoppingCart = document.getElementById("shopping-cart");

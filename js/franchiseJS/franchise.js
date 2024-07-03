@@ -1,9 +1,3 @@
-function toggleDrawer() {
-    var drawer = document.getElementById("mega-menu-full-image");
-    drawer.classList.toggle("hidden");
-    drawer.classList.toggle("block");
-}
-
 function toggleShoppingCart() {
       var shoppingCart = document.getElementById("shopping-cart");
       shoppingCart.classList.toggle("hidden");

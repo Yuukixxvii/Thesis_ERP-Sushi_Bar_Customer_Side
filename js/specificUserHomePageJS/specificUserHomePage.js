@@ -1,25 +1,3 @@
-var glide09 = new Glide('.glide-09', {
-    type: 'carousel',
-    autoplay: 1,
-    animationDuration: 5500,
-    animationTimingFunc: 'linear',
-    perView: 3,
-    classes: {
-        activeNav: '[&>*]:bg-slate-700',
-    },
-    breakpoints: {
-        1024: {
-            perView: 2
-        },
-        640: {
-            perView: 1,
-            gap: 36
-        }
-    },
-});
-
-glide09.mount();
-
 let cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
         let discount = 0;
 
@@ -168,12 +146,6 @@ let cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
 
     // Add event listeners, etc.
 });
-
-function toggleDrawer() {
-    var drawer = document.getElementById("mega-menu-full-image");
-    drawer.classList.toggle("hidden");
-    drawer.classList.toggle("block");
-}
 
 function toggleShoppingCart() {
       var shoppingCart = document.getElementById("shopping-cart");
