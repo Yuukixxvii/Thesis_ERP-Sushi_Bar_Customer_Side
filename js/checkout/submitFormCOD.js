@@ -1,4 +1,4 @@
-import { formatTimeTo12Hour } from './submitForm.js'
+import { formatTimeTo12Hour } from './submitForm.js';
 
 function submitFormCOD() {
     const form = document.querySelector("form");
@@ -30,6 +30,18 @@ function submitFormCOD() {
         if (deliveryCheckbox.checked) {
             selectedOption = deliveryCheckbox.value;
         }
+        const useOtherAddressCheckbox = document.getElementById('useOtherAddress');
+
+        let addressToUse = fullAddress;
+
+        if (useOtherAddressCheckbox.checked) {
+            const streetAddress = document.getElementById("streetAddress").value;
+            const barangay = document.getElementById("barangay").value;
+            const city = document.getElementById("city").value;
+            const province = document.getElementById("province").value;
+
+            addressToUse = `${streetAddress}, ${barangay}, ${city}, ${province}`;
+        }
 
         // selected branch
         const selectBranch = document.getElementById('branch');
@@ -57,7 +69,8 @@ function submitFormCOD() {
                 deliveryFee,
                 cartItemsConverted,
                 voucherDiscount,  // Include the voucher discount
-                fullAddress,
+                fullAddress: addressToUse,
+                pinAddress,
                 time,
                 selectedBranch,
                 selectedOption,
@@ -79,7 +92,7 @@ function submitFormCOD() {
             localStorage.setItem("paidAtDate", data.paidAtDate);
             localStorage.setItem("codTransaction", true);
             // newly added
-            localStorage.setItem('fullAddress', fullAddress);
+            localStorage.setItem('fullAddress', addressToUse);
             localStorage.setItem('branch', selectedBranch);
             localStorage.setItem('wantedTime', time);
             localStorage.setItem('wantedDate', date);
@@ -91,7 +104,6 @@ function submitFormCOD() {
             // change value of cartTotal
             localStorage.removeItem("cartTotal");
             localStorage.setItem('cartTotal', data.orderAmount);
-
 
             // needs to set the local storage first before redirect.
             setTimeout(() => {

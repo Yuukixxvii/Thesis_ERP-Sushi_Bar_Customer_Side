@@ -30,7 +30,6 @@ app.use('/deductIngredients', deductIngredients);
 const createUsers = require('./createUser/createUser');
 app.use('/createUser', createUsers);
 
-
 // Serve static files
 app.use('/', express.static(path.join(__dirname, "..",)));
 app.use('/assets', express.static(path.join(__dirname, '..', 'assets')));

@@ -20,6 +20,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const paymentStatus = localStorage.getItem("paymentStatus");
     const paidAtDate = localStorage.getItem("paidAtDate");
 
+    // TODO: FIX THIS, THE VALUES SHOULD NOT BE GONE EVEN WHEN PAGE IS REFRESHED. CHANGE THE LOGIC
+
     function updateDOM(orderData) {
         document.getElementById("transacDate").innerText = `${orderData.paidAtDate}`;
         document.getElementById("paymentMethod").innerText = `${orderData.paymentMethod}`;

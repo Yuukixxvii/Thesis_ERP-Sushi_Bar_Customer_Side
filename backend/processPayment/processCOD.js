@@ -46,7 +46,7 @@ router.post("/", async (req, res) => {
       wantedDate: body.date,
       orderAmount: total.toFixed(2),
       paymentStatus: "pending",
-  
+
       // for email
       deliveryFee: parseFloat(body.deliveryFee).toFixed(2),
       voucherDiscount: parseFloat(body.voucherDiscount).toFixed(2),

@@ -121,8 +121,6 @@ router.post("/", async (req, res) => {
     axios
     .request(options)
     .then(function (response) {
-        console.log(response.data);
-        console.log(response.data.data.attributes.payment_intent);
 
         res.status(200).send({
             checkout_url: response.data.data.attributes.checkout_url,
