@@ -1,5 +1,3 @@
-
-
 function submitForm() {
     const form = document.querySelector("form");
     form.addEventListener("submit", (event) => {
@@ -20,6 +18,7 @@ function submitForm() {
         // checkbox
         const pickupCheckbox = document.getElementById("pickupCheckbox");
         const deliveryCheckbox = document.getElementById("deliveryCheckbox");
+        const useOtherAddressCheckbox = document.getElementById("useOtherAddress");
 
         let selectedOption = "";
 
@@ -29,16 +28,13 @@ function submitForm() {
             selectedOption = deliveryCheckbox.value;
         }
 
-
         // selected branch
         const selectBranch = document.getElementById('branch');
         const selectedBranch = selectBranch.value;
-        console.log(selectedBranch);
 
         // Get the voucher discount from localStorage
-         let voucherDiscount = parseFloat(localStorage.getItem("voucherDiscount")) || 0;
-         voucherDiscount *= 100; //convert to centavos
-
+        let voucherDiscount = parseFloat(localStorage.getItem("voucherDiscount")) || 0;
+        voucherDiscount *= 100; //convert to centavos
 
         // GET THE CART ITEMS FROM LOCAL STORAGE
         const deliveryFee = localStorage.getItem("deliveryFee");
@@ -53,8 +49,23 @@ function submitForm() {
             // Change the price to be converted as peso since the default value in paymongo is centavos.
             item.price *= 100;
         });
-    
 
+        // Logic to handle other address
+        let addressToUse = fullAddress;
+        if (useOtherAddressCheckbox.checked) {
+            const streetAddress = document.getElementById("streetAddress").value;
+            const barangay = document.getElementById("barangay").value;
+            const city = document.getElementById("city").value;
+            const province = document.getElementById("province").value;
+
+            const otherAddress = {
+                streetAddress,
+                barangay,
+                city,
+                province
+            };
+            addressToUse = `${otherAddress.streetAddress}, ${otherAddress.barangay}, ${otherAddress.city}, ${otherAddress.province}`;
+        }
 
         fetch("/createCheckoutSession", {
             method: "POST",
@@ -66,7 +77,12 @@ function submitForm() {
                 phoneNumber,
                 deliveryFee,
                 cartItemsConverted,
-                voucherDiscount  // Include the voucher discount
+                voucherDiscount,  // Include the voucher discount
+                fullAddress: addressToUse,
+                time,
+                selectedBranch,
+                selectedOption,
+                date
             }),
             headers: {
                 "Content-Type": "application/json",
@@ -76,7 +92,7 @@ function submitForm() {
         .then((response) => {
             // Save to local storage
             localStorage.setItem('paymentIntentID', response.paymentIntentID);
-            localStorage.setItem('fullAddress', fullAddress);
+            localStorage.setItem('fullAddress', addressToUse);
             localStorage.setItem('branch', selectedBranch);
             localStorage.setItem('wantedTime', time);
             localStorage.setItem('wantedDate', date);
@@ -87,10 +103,7 @@ function submitForm() {
         })
         .catch((error) => {
             console.log(error);
-        })
-
-
-
+        });
     });
 }
 
@@ -101,4 +114,4 @@ function formatTimeTo12Hour(timeValue) {
     return `${formattedHours}:${minutes} ${period}`;
 }
 
-export { submitForm };
+export { submitForm, formatTimeTo12Hour };

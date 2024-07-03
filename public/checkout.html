@@ -172,7 +172,7 @@
                                               </div>
                                               <div>
                                                   <label for="province" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white"> Province *</label>
-                                                  <input type="text" id="country" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500" placeholder="Cavite" />
+                                                  <input type="text" id="province" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500" placeholder="Cavite" />
                                               </div>
                                           </div>
                                       </div>
@@ -187,35 +187,42 @@
                           <div id = "branchContainer">
                               <label for="branch" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white"> Pickup/Deliver Branch Name </label>
                               <select id="branch" name="branch" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500">
-                                  <option value="Las Piñas">Las Piñas Branch</option>
-                                  <option value="Kamias">Kamias Quezon City Branch</option>
-                                  <option value="Valenzuela">Valenzuela Branch</option>
-                                  <option value="Makati / Pasay">Pasay Branch</option>
-                                  <option value="Pasig">Pasig Branch</option>
-                                  <option value="Mandaluyong">Mandaluyong Branch</option>
-                                  <option value="Tunasan / San Pedro">Tunasan / San Pedro Laguna Branch</option>
-                                  <option value="Santa Rosa">Santa Rosa, Laguna Branch</option>
-                                  <option value="Calamba">Calamba, Laguna Branch</option>
-                                  <option value="Imus">Imus, Cavite Branch</option>
-                                  <option value="Dasmariñas">Dasmariñas, Cavite Branch</option>
-                                  <option value="Tagaytay">Tagaytay, Cavite Branch</option>
-                                  <option value="Angeles">Angeles, Pampanga Branch</option>
-                              </select>
+                                <option value="Angeles">Angeles Branch</option>
+                                <option value="Valenzuela">Valenzuela Branch</option>
+                                <option value="Kamias, QC">Kamias, QC Branch</option>
+                                <option value="Pasig">Pasig Branch</option>
+                                <option value="Mandaluyong">Mandaluyong Branch</option>
+                                <option value="Makati / Pasay">Makati / Pasay Branch</option>
+                                <option value="Las Piñas">Las Piñas Branch</option>
+                                <option value="Imus">Imus Branch</option>
+                                <option value="Tunasan / San Pedro">Tunasan / San Pedro Branch</option>
+                                <option value="Santa Rosa">Santa Rosa Branch</option>
+                                <option value="Dasmariñas">Dasmariñas Branch</option>
+                                <option value="Calamba">Calamba Branch</option>
+                                <option value="Tagaytay">Tagaytay Branch</option>
+                            </select>
                           </div>
                           <br>
                           <div>
                             <div class="form-control">
                                 <label class="cursor-pointer label">
                                     <span class="label-text mr-1 font-extrabold font-serif">Pickup</span>
-                                    <input type="checkbox" id="pickupCheckbox" class="checkbox checkbox-accent mr-8" />
+                                    <input type="checkbox" id="pickupCheckbox" class="checkbox checkbox-accent " value="Pickup" />
                                     <span class="label-text mr-1 font-extrabold font-serif">Delivery</span>
-                                    <input type="checkbox" id="deliveryCheckbox" class="checkbox checkbox-accent" />
+                                    <input type="checkbox" id="deliveryCheckbox" class="checkbox checkbox-accent" value="Delivery" />
                                 </label>
                             </div>
                         </div>
-                        <br>
-                        <div id="pickupFields">
-                          <br>
+                        <div>
+                            <div class="form-control mt-5 hidden" id="codContainer">
+                                <label for="codCheckBox" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white">Check this box to pay with cash upon delivery</label>
+                                <label class="cursor-pointer label justify-start">
+                                    <span class="label-text mr-3 font-extrabold font-serif">Cash on Delivery</span>
+                                    <input type="checkbox" id="codCheckBox" name="codCheckBox" class="checkbox checkbox-accent mr-8" />
+                                </label>
+                            </div>
+                        </div>
+                        <div id="pickupFields" class="mt-5">
                           <label for="date-picker" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white">Select Date:</label>
                           <div class="relative max-w-sm">
                               <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
@@ -228,7 +235,7 @@
 
                           <input
                             id="date-picker"
-                            class="peer h-full w-full rounded-[7px] border border-blue-gray-200 border-t-transparent bg-transparent px-3 py-2.5 font-sans text-sm font-normal text-blue-gray-700 outline outline-0 transition-all placeholder-shown:border placeholder-shown:border-blue-gray-200 placeholder-shown:border-t-blue-gray-200 focus:border-2 focus:border-gray-900 focus:border-t-transparent focus:outline-0 disabled:border-0 disabled:bg-blue-gray-50"
+                            class="peer h-full w-full rounded-[7px] border border-blue-gray-200 border-t-transparent bg-transparent px-3 py-2.5 font-sans text-sm font-normal text-blue-gray-700 outline outline-0 transition-all placeholder-shown:border placeholder-shown:border-blue-gray-200 placeholder-shown:border-t-blue-gray-200 focus:border-2 focus:border-gray-900 focus:border-t-transparent focus:outline-0 disabled:border-0 disabled:bg-blue-gray-50 text-center"
                             placeholder="Pick the date"
                           />
 
@@ -275,6 +282,7 @@
                       </div>
                       <div class="space-y-3">
                         <button type="submit" id="checkoutBtn" class="flex w-full items-center justify-center rounded-lg bg-gray-300 px-5 py-2.5 text-sm font-extrabold font-serif border-2 border-b-4 border-yellow-500 text-black hover:bg-yellow-700 hover:text-white focus:outline-none focus:ring-4 focus:ring-yellow-400 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">Checkout</button>
+                        <button type="submit" id="checkoutBtnCOD" class="flex w-full items-center justify-center rounded-lg bg-gray-300 px-5 py-2.5 text-sm font-extrabold font-serif border-2 border-b-4 border-yellow-500 text-black hover:bg-yellow-700 hover:text-white focus:outline-none focus:ring-4 focus:ring-yellow-400 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800 hidden">Checkout</button>
                       </div>
                   </div>
               </div>
@@ -389,291 +397,295 @@
 <script type="module" src="../js/checkout/mappingLogic.js"></script>
 <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
       <script type="module">
-        import { grynWasabiSushiBarLocations, map } from '../js/checkout/mappingLogic.js'
-          document.addEventListener("DOMContentLoaded", function() {
-    // Initialize the map and set its view to the Philippines
-
-    grynWasabiSushiBarLocations.forEach(function(branch) {
-        L.marker([branch.lat, branch.lon]).addTo(map)
-            .bindPopup(branch.name);
-    });
-
-    function calculateDistances(userLat, userLon, branches) {
-        var userLocation = L.latLng(userLat, userLon);
-        var distances = branches.map(function(branch) {
-            var branchLocation = L.latLng(branch.lat, branch.lon);
-            var distance = userLocation.distanceTo(branchLocation) / 1000; // distance in km
-            return {
-                name: branch.name,
-                distance: distance.toFixed(2)
-            };
+        import { grynWasabiSushiBarLocations, map } from '../js/checkout/mappingLogic.js';
+    
+    document.addEventListener("DOMContentLoaded", function() {
+        // Initialize the map and set its view to the Philippines
+        grynWasabiSushiBarLocations.forEach(function(branch) {
+            L.marker([branch.lat, branch.lon]).addTo(map)
+                .bindPopup(branch.name);
         });
 
-        distances.sort(function(a, b) {
-            return a.distance - b.distance;
-        });
+        function calculateDistances(userLat, userLon, branches) {
+            var userLocation = L.latLng(userLat, userLon);
+            var distances = branches.map(function(branch) {
+                var branchLocation = L.latLng(branch.lat, branch.lon);
+                var distance = userLocation.distanceTo(branchLocation) / 1000; // distance in km
+                return {
+                    name: branch.name,
+                    distance: distance.toFixed(2)
+                };
+            });
 
-        console.log(distances);
-        return distances;
-    }
+            distances.sort(function(a, b) {
+                return a.distance - b.distance;
+            });
 
-    function showNearestBranches(distances) {
-        var message = 'Nearest Gryn Wasabi Sushi Bar\'s branches:<br>';
-        var nearestBranches = distances.slice(0, 2); // Get the two nearest branches
-        nearestBranches.forEach(function(branch) {
-            message += branch.name + ': ' + branch.distance + ' km<br>';
-        });
-        return message;
-    }
-
-    function setNearestBranch(distances) {
-        var nearestBranch = distances[0].name;
-        var branchSelect = document.getElementById('branch');
-        for (var i = 0; i < branchSelect.options.length; i++) {
-            if (branchSelect.options[i].text.includes(nearestBranch)) {
-                branchSelect.selectedIndex = i;
-                break;
-            }
+            console.log(distances);
+            return distances;
         }
 
-        // Hide delivery form and reset delivery fee
-        resetDeliveryFee();
-    }
+        function showNearestBranches(distances) {
+            var message = 'Nearest Gryn Wasabi Sushi Bar\'s branches:<br>';
+            var nearestBranches = distances.slice(0, 2); // Get the two nearest branches
+            nearestBranches.forEach(function(branch) {
+                message += branch.name + ': ' + branch.distance + ' km<br>';
+            });
+            return message;
+        }
 
-    function geocodeAddress(pinAddress, callback) {
-        var url = `https://nominatim.openstreetmap.org/search?format=json&q=${pinAddress}`;
-        fetch(url)
-            .then(response => response.json())
-            .then(data => {
-                if (data.length > 0) {
-                    callback(data[0]);
-                } else {
-                    alert('Address not found');
+        function setNearestBranch(distances) {
+            if (distances.length === 0) {
+                return; // No branches available
+            }
+            var nearestBranch = distances[0].name;
+            var branchSelect = document.getElementById('branch');
+            for (var i = 0; i < branchSelect.options.length; i++) {
+                if (branchSelect.options[i].text.includes(nearestBranch)) {
+                    branchSelect.selectedIndex = i;
+                    break;
                 }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-            });
-    }
+            }
 
-    function reverseGeocode(lat, lon, callback) {
-        var url = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`;
-        fetch(url)
-            .then(response => response.json())
-            .then(data => {
-                callback(data);
-            })
-            .catch(error => {
-                console.error('Error:', error);
-            });
-    }
+            // Hide delivery form and reset delivery fee
+            resetDeliveryFee();
+        }
 
+        function geocodeAddress(pinAddress, callback) {
+            var url = `https://nominatim.openstreetmap.org/search?format=json&q=${pinAddress}`;
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.length > 0) {
+                        callback(data[0]);
+                    } else {
+                        alert('Address not found');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                });
+        }
 
-    // Function to reset delivery fee
-    function resetDeliveryFee() {
-        deliveryFee = 0;
-        localStorage.setItem('deliveryFee', deliveryFee);
-        document.getElementById('delivery-fee').textContent = `₱${deliveryFee}`;
-    }
+        function reverseGeocode(lat, lon, callback) {
+            var url = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`;
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    callback(data);
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                });
+        }
 
-    // Function to handle manual location pinning
-    document.getElementById('pinLocationBtn').addEventListener('click', function(event) {
-        event.preventDefault();
-        if (navigator.geolocation) {
-            navigator.geolocation.getCurrentPosition(function(position) {
-                var userLat = position.coords.latitude;
-                var userLon = position.coords.longitude;
-                var userLocation = L.marker([userLat, userLon]).addTo(map)
+        // Function to reset delivery fee
+        function resetDeliveryFee() {
+            deliveryFee = 0;
+            localStorage.setItem('deliveryFee', deliveryFee);
+            document.getElementById('delivery-fee').textContent = `₱${deliveryFee}`;
+        }
+
+        // Function to handle manual location pinning
+        document.getElementById('pinLocationBtn').addEventListener('click', function(event) {
+            event.preventDefault();
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    var userLat = position.coords.latitude;
+                    var userLon = position.coords.longitude;
+                    var userLocation = L.marker([userLat, userLon]).addTo(map)
+                        .bindPopup('Pinned location')
+                        .openPopup();
+
+                    map.setView([userLat, userLon], 13);
+
+                    var distances = calculateDistances(userLat, userLon, grynWasabiSushiBarLocations);
+                    userLocation.bindPopup(showNearestBranches(distances)).openPopup();
+                    setNearestBranch(distances);
+
+                    // Reverse geocode to set the address input
+                    reverseGeocode(userLat, userLon, function(data) {
+                        document.getElementById('pinAddress').value = data.display_name;
+                    });
+
+                    if (deliveryCheckbox.checked) {
+                        calculateDeliveryFee(userLat, userLon);
+                        updateTotal();
+                    }
+                }, function(error) {
+                    alert('Geolocation failed: ' + error.message);
+                });
+            } else {
+                alert('Geolocation is not supported by this browser.');
+            }
+        });
+
+        // Event listener for the address input
+        document.getElementById('city').addEventListener('change', function() {
+            var pinAddress = this.value;
+            geocodeAddress(pinAddress, function(result) {
+                var lat = result.lat;
+                var lon = result.lon;
+                map.setView([lat, lon], 13);
+                var pinnedLocation = L.marker([lat, lon]).addTo(map)
                     .bindPopup('Pinned location')
                     .openPopup();
 
-                map.setView([userLat, userLon], 13);
-
-                var distances = calculateDistances(userLat, userLon, grynWasabiSushiBarLocations);
-                userLocation.bindPopup(showNearestBranches(distances)).openPopup();
+                var distances = calculateDistances(lat, lon, grynWasabiSushiBarLocations);
+                pinnedLocation.bindPopup(showNearestBranches(distances)).openPopup();
                 setNearestBranch(distances);
-
-                // Reverse geocode to set the address input
-                reverseGeocode(userLat, userLon, function(data) {
-                    document.getElementById('pinAddress').value = data.display_name;
-                });
-
-                if (deliveryCheckbox.checked) {
-                    calculateDeliveryFee(userLat, userLon);
-                    updateTotal();
-                }
-            }, function(error) {
-                alert('Geolocation failed: ' + error.message);
             });
-        } else {
-            alert('Geolocation is not supported by this browser.');
-        }
-    });
+        });
 
-    // Event listener for the address input
-    document.getElementById('city').addEventListener('change', function() {
-        var pinAddress = this.value;
-        geocodeAddress(pinAddress, function(result) {
-            var lat = result.lat;
-            var lon = result.lon;
-            map.setView([lat, lon], 13);
-            var pinnedLocation = L.marker([lat, lon]).addTo(map)
+        // Add a click event listener to the map
+        let manualPinningEnabled = true; // Flag to enable/disable manual pinning
+        map.on('click', function(e) {
+            if (!manualPinningEnabled) return; // Prevent manual pinning if disabled
+
+            var userLat = e.latlng.lat;
+            var userLon = e.latlng.lng;
+            var userLocation = L.marker([userLat, userLon]).addTo(map)
                 .bindPopup('Pinned location')
                 .openPopup();
 
-            var distances = calculateDistances(lat, lon, grynWasabiSushiBarLocations);
-            pinnedLocation.bindPopup(showNearestBranches(distances)).openPopup();
+            var distances = calculateDistances(userLat, userLon, grynWasabiSushiBarLocations);
+            userLocation.bindPopup(showNearestBranches(distances)).openPopup();
             setNearestBranch(distances);
 
+            // Reverse geocode to set the address input
+            reverseGeocode(userLat, userLon, function(data) {
+                document.getElementById('pinAddress').value = data.display_name;
+            });
 
-        });
-    });
-
-    // Add a click event listener to the map
-    let manualPinningEnabled = true; // Flag to enable/disable manual pinning
-    map.on('click', function(e) {
-        if (!manualPinningEnabled) return; // Prevent manual pinning if disabled
-
-        var userLat = e.latlng.lat;
-        var userLon = e.latlng.lng;
-        var userLocation = L.marker([userLat, userLon]).addTo(map)
-            .bindPopup('Pinned location')
-            .openPopup();
-
-        var distances = calculateDistances(userLat, userLon, grynWasabiSushiBarLocations);
-        userLocation.bindPopup(showNearestBranches(distances)).openPopup();
-        setNearestBranch(distances);
-
-        // Reverse geocode to set the address input
-        reverseGeocode(userLat, userLon, function(data) {
-            document.getElementById('pinAddress').value = data.display_name;
-        });
-
-        if (deliveryCheckbox.checked) {
-            calculateDeliveryFee(userLat, userLon);
-            updateTotal();
-        }
-    });
-
-    const storedTotal = parseFloat(localStorage.getItem('cartTotal')) || 0;
-    let deliveryFee = 0; // Initialize delivery fee
-    let voucherDiscount = 0; // Initialize voucher discount
-    let isPercentageDiscount = false; // Flag to determine if the discount is percentage-based
-    let voucherApplied = false; // Flag to check if a voucher has been applied
-
-    const pickupCheckbox = document.getElementById('pickupCheckbox');
-    const deliveryCheckbox = document.getElementById('deliveryCheckbox');
-    const pickupFields = document.getElementById('pickupFields');
-    const deliveryFeeRow = document.getElementById('deliveryFeeRow');
-    const voucherFeeRow = document.getElementById('voucherFeeRow'); // Added for voucher display
-
-    function calculateDeliveryFee(userLat, userLon) {
-    const branchIndex = document.getElementById('branch').selectedIndex;
-    const selectedBranch = grynWasabiSushiBarLocations[branchIndex];
-    const branchLocation = L.latLng(selectedBranch.lat, selectedBranch.lon);
-
-    // Calculate distance in kilometers
-    const distance = L.latLng(userLat, userLon).distanceTo(branchLocation) / 1000;
-
-    // Calculate delivery fee based on distance
-    if (distance <= 10) {
-        deliveryFee = 50; // Base fee
-    } else {
-        const extraDistance = distance - 10;
-        const additionalFee = Math.ceil(extraDistance / 10) * 50;
-        deliveryFee = 50 + additionalFee;
-    }
-
-    localStorage.setItem('deliveryFee', deliveryFee);
-    document.getElementById('delivery-fee').textContent = `₱${deliveryFee}`;
-}
-
-
-    function updateTotal() {
-        let total = storedTotal + (pickupCheckbox.checked ? 0 : deliveryFee);
-
-        if (isPercentageDiscount) {
-            voucherDiscount = total * 0.20; // Apply 20% discount
-        }
-
-        total -= voucherDiscount;
-
-        document.getElementById('subtotal').textContent = `₱${storedTotal.toFixed(2)}`;
-        document.getElementById('total').textContent = `₱${total.toFixed(2)}`;
-
-        // Display voucher row if voucher discount applied
-        if (voucherDiscount > 0) {
-            voucherFeeRow.classList.remove('hidden');
-            document.getElementById('voucher-code').textContent = `-₱${voucherDiscount.toFixed(2)}`;
-        } else {
-            voucherFeeRow.classList.add('hidden');
-        }
-    }
-
-    pickupCheckbox.addEventListener('change', function() {
-        if (pickupCheckbox.checked) {
-            deliveryCheckbox.checked = false;
-            pickupFields.classList.remove('hidden');
-            resetDeliveryFee();
-        }
-        updateTotal();
-    });
-
-    deliveryCheckbox.addEventListener('change', function() {
-        if (deliveryCheckbox.checked) {
-            pickupCheckbox.checked = false;
-            // pickupFields.classList.add('hidden');
-            pickupFields.classList.remove('hidden');
-
-            // Call calculateDeliveryFee with user's location
-            navigator.geolocation.getCurrentPosition(function(position) {
-                var userLat = position.coords.latitude;
-                var userLon = position.coords.longitude;
+            if (deliveryCheckbox.checked) {
                 calculateDeliveryFee(userLat, userLon);
                 updateTotal();
-            }, function(error) {
-                alert('Geolocation failed: ' + error.message);
-            });
-        } else {
+            }
+        });
+
+        const storedTotal = parseFloat(localStorage.getItem('cartTotal')) || 0;
+        let deliveryFee = 0; // Initialize delivery fee
+        let voucherDiscount = 0; // Initialize voucher discount
+        let isPercentageDiscount = false; // Flag to determine if the discount is percentage-based
+        let voucherApplied = false; // Flag to check if a voucher has been applied
+
+        const pickupCheckbox = document.getElementById('pickupCheckbox');
+        const deliveryCheckbox = document.getElementById('deliveryCheckbox');
+        const pickupFields = document.getElementById('pickupFields');
+        const deliveryFeeRow = document.getElementById('deliveryFeeRow');
+        const voucherFeeRow = document.getElementById('voucherFeeRow'); // Added for voucher display
+
+        function calculateDeliveryFee(userLat, userLon) {
+            const branchSelect = document.getElementById('branch');
+            const branchIndex = branchSelect.selectedIndex;
+            if (branchIndex < 0 || branchIndex >= grynWasabiSushiBarLocations.length) {
+                console.error("Invalid branch index or no branch selected");
+                return;
+            }
+            const selectedBranch = grynWasabiSushiBarLocations[branchIndex];
+            const branchLocation = L.latLng(selectedBranch.lat, selectedBranch.lon);
+
+            // Calculate distance in kilometers
+            const distance = L.latLng(userLat, userLon).distanceTo(branchLocation) / 1000;
+
+            // Calculate delivery fee based on distance
+            if (distance <= 10) {
+                deliveryFee = 50; // Base fee
+            } else {
+                const extraDistance = distance - 10;
+                const additionalFee = Math.ceil(extraDistance / 10) * 50;
+                deliveryFee = 50 + additionalFee;
+            }
+
+            localStorage.setItem('deliveryFee', deliveryFee);
+            document.getElementById('delivery-fee').textContent = `₱${deliveryFee}`;
+        }
+
+        function updateTotal() {
+            let total = storedTotal + (pickupCheckbox.checked ? 0 : deliveryFee);
+
+            if (isPercentageDiscount) {
+                voucherDiscount = total * 0.20; // Apply 20% discount
+            }
+
+            total -= voucherDiscount;
+
+            document.getElementById('subtotal').textContent = `₱${storedTotal.toFixed(2)}`;
+            document.getElementById('total').textContent = `₱${total.toFixed(2)}`;
+
+            // Display voucher row if voucher discount applied
+            if (voucherDiscount > 0) {
+                voucherFeeRow.classList.remove('hidden');
+                document.getElementById('voucher-code').textContent = `-₱${voucherDiscount.toFixed(2)}`;
+            } else {
+                voucherFeeRow.classList.add('hidden');
+            }
+        }
+
+        pickupCheckbox.addEventListener('change', function() {
+            if (pickupCheckbox.checked) {
+                deliveryCheckbox.checked = false;
+                resetDeliveryFee();
+            }
             updateTotal();
-        }
-    });
+        });
 
-    document.getElementById('branch').addEventListener('change', function() {
-        // Hide delivery form and reset delivery fee
-        resetDeliveryFee();
+        deliveryCheckbox.addEventListener('change', function() {
+            if (deliveryCheckbox.checked) {
+                pickupCheckbox.checked = false;
+
+                // Call calculateDeliveryFee with user's location
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    var userLat = position.coords.latitude;
+                    var userLon = position.coords.longitude;
+                    calculateDeliveryFee(userLat, userLon);
+                    updateTotal();
+                }, function(error) {
+                    alert('Geolocation failed: ' + error.message);
+                });
+            } else {
+                resetDeliveryFee();
+                updateTotal();
+            }
+        });
+
+        document.getElementById('branch').addEventListener('change', function() {
+            const branchSelect = document.getElementById('branch');
+            if (branchSelect.selectedIndex < 0) {
+                console.error("No branch selected");
+                return;
+            }
+            resetDeliveryFee();
+            updateTotal();
+        });
+
+        // Initially calculate and update the total
         updateTotal();
+
+        // Event listener for the checkbox to use other address
+        document.getElementById('useOtherAddress').addEventListener('change', function() {
+            var otherAddressFields = document.getElementById('otherAddressFields');
+            otherAddressFields.classList.toggle('hidden', !this.checked);
+
+            var pinLocationBtn = document.getElementById('pinLocationBtn');
+            var addressInput = document.getElementById('pinAddress');
+
+            if (this.checked) {
+                pinLocationBtn.disabled = true;
+                addressInput.disabled = true;
+                pinLocationBtn.classList.add('disabled');
+                manualPinningEnabled = false; // Disable manual pinning
+            } else {
+                pinLocationBtn.disabled = false;
+                addressInput.disabled = false;
+                pinLocationBtn.classList.remove('disabled');
+                manualPinningEnabled = true; // Enable manual pinning
+            }
+
+            resetDeliveryFee();
+            updateTotal();
+        });
     });
-
-    // Initially calculate and update the total
-    updateTotal();
-
-    // Event listener for the checkbox to use other address
-    document.getElementById('useOtherAddress').addEventListener('change', function() {
-        var otherAddressFields = document.getElementById('otherAddressFields');
-        otherAddressFields.classList.toggle('hidden', !this.checked);
-
-        var pinLocationBtn = document.getElementById('pinLocationBtn');
-        var addressInput = document.getElementById('pinAddress');
-
-        if (this.checked) {
-            pinLocationBtn.disabled = true;
-            addressInput.disabled = true;
-            pinLocationBtn.classList.add('disabled');
-            manualPinningEnabled = false; // Disable manual pinning
-        } else {
-            pinLocationBtn.disabled = false;
-            addressInput.disabled = false;
-            pinLocationBtn.classList.remove('disabled');
-            manualPinningEnabled = true; // Enable manual pinning
-        }
-
-        resetDeliveryFee();
-        updateTotal();
-        submitForm();
-    });
-});
-
 
     // Function to restrict past dates and times
     function restrictPastDatesAndTimes() {
@@ -703,44 +715,43 @@
     }
 
     restrictPastDatesAndTimes();
-          function toggleDrawer() {
-              var drawer = document.getElementById("mega-menu-full-image");
-              drawer.classList.toggle("hidden");
-              drawer.classList.toggle("block");
-          }
-      
-          window.addEventListener('scroll', function() {
-              var scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
-              var viewportHeight = window.innerHeight;
-              var threshold = viewportHeight / 15;
-              if (scrollPosition > threshold) {
-                  document.getElementById('footer').style.display = 'block';
-              } else {
-                  document.getElementById('footer').style.display = 'none';
-              }
-          });
 
-document.addEventListener("DOMContentLoaded", function() {
-    // Event listener for the checkbox
-    const useOtherAddressCheckbox = document.getElementById('useOtherAddress');
-    const otherAddressFields = document.getElementById('otherAddressFields');
-    
-    useOtherAddressCheckbox.addEventListener('change', () => {
-        if (useOtherAddressCheckbox.checked) {
-            otherAddressFields.classList.remove('hidden');
-            otherAddressFields.querySelectorAll('input').forEach(input => {
-                input.setAttribute('required', 'required');
-            });
+    function toggleDrawer() {
+        var drawer = document.getElementById("mega-menu-full-image");
+        drawer.classList.toggle("hidden");
+        drawer.classList.toggle("block");
+    }
+
+    window.addEventListener('scroll', function() {
+        var scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
+        var viewportHeight = window.innerHeight;
+        var threshold = viewportHeight / 15;
+        if (scrollPosition > threshold) {
+            document.getElementById('footer').style.display = 'block';
         } else {
-            otherAddressFields.classList.add('hidden');
-            otherAddressFields.querySelectorAll('input').forEach(input => {
-                input.removeAttribute('required');
-                
-            });
+            document.getElementById('footer').style.display = 'none';
         }
     });
 
-});
+    document.addEventListener("DOMContentLoaded", function() {
+        // Event listener for the checkbox
+        const useOtherAddressCheckbox = document.getElementById('useOtherAddress');
+        const otherAddressFields = document.getElementById('otherAddressFields');
+        
+        useOtherAddressCheckbox.addEventListener('change', () => {
+            if (useOtherAddressCheckbox.checked) {
+                otherAddressFields.classList.remove('hidden');
+                otherAddressFields.querySelectorAll('input').forEach(input => {
+                    input.setAttribute('required', 'required');
+                });
+            } else {
+                otherAddressFields.classList.add('hidden');
+                otherAddressFields.querySelectorAll('input').forEach(input => {
+                    input.removeAttribute('required');
+                });
+            }
+        });
+    });
       </script>
 </body>
 </html>

@@ -14,6 +14,10 @@ app.use('/checkIfMenuAvailable', checkIfMenuAvailable);
 const { router: createCheckoutSession } = require('./processPayment/checkoutSession');
 app.use('/createCheckoutSession', createCheckoutSession);
 
+// cod transaction
+const manageCODTransaction = require('./processPayment/processCOD');
+app.use('/processCOD', manageCODTransaction);
+
 // get payment id
 const getPaymentIntent = require('./processPayment/checkPaymentIntent');
 app.use('/getPaymentIntent', getPaymentIntent);
@@ -25,7 +29,6 @@ app.use('/deductIngredients', deductIngredients);
 // create user
 const createUsers = require('./createUser/createUser');
 app.use('/createUser', createUsers);
-
 
 // Serve static files
 app.use('/', express.static(path.join(__dirname, "..",)));

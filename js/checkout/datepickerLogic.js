@@ -1,10 +1,14 @@
 // Define the minimum date
 const today = new Date();
 const minDate = today.toISOString().split('T')[0]; // Format as YYYY-MM-DD
+const maxDateObj = new Date();
+maxDateObj.setFullYear(2050);
+const maxDate = maxDateObj.toISOString().split('T')[0]; // Format as YYYY-MM-DD
 
 // Initialize Flatpickr with the minimum date
 const datepicker = flatpickr("#date-picker", {
     minDate: minDate,
+    maxDate: maxDate,
 });
 
 

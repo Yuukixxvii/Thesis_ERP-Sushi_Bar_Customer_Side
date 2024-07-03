@@ -1,10 +1,19 @@
-function trackOrder() {
+import { collection, query, onSnapshot, where, getDocs, doc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { db, auth } from "../firebaseconfig.js";
+
+async function trackOrder() {
     const orderNumber = document.getElementById('reference-number').value;
+
+    const modalContainer = document.getElementById("modalContainer");
 
     if (!orderNumber) {
         alert('Please enter a valid reference number');
+        modalContainer.classList.add("hidden");
         return;
     }
+
+    modalContainer.classList.remove("hidden");
 
     document.getElementById('order-status').innerHTML = `
         <div class="text-center w-full">
@@ -16,60 +25,109 @@ function trackOrder() {
         </div>
     `;
 
-    setTimeout(() => {
-        document.getElementById('order-status').innerHTML = `
-            <h2 class="text-3xl font-bold text-yellow-400 mb-4 text-center">Order Status</h2>
-            <div class="flex flex-col md:flex-row items-center md:items-start md:justify-center md:space-x-6">
-                <div class="flex flex-col items-center mb-4">
-                    <div class="w-12 h-12 rounded-full bg-green-500 flex items-center justify-center text-white font-bold mb-2 shadow-lg">1</div>
-                    <p class="font-semibold text-gray-300 text-center md:text-left">Order Placed</p>
-                    <p class="text-gray-400 text-sm text-center md:text-left">Placed successfully.</p>
-                </div>
-                <div class="flex flex-col items-center mb-4">
-                    <div class="w-12 h-12 rounded-full bg-green-500 flex items-center justify-center text-white font-bold mb-2 shadow-lg">2</div>
-                    <p class="font-semibold text-gray-300 text-center md:text-left">Order Processed</p>
-                    <p class="text-gray-400 text-sm text-center md:text-left">Processing order.</p>
-                </div>
-                <div class="flex flex-col items-center mb-4">
-                    <div class="w-12 h-12 rounded-full bg-yellow-500 flex items-center justify-center text-white font-bold mb-2 shadow-lg">3</div>
-                    <p class="font-semibold text-gray-300 text-center md:text-left">Shipped</p>
-                    <p class="text-gray-400 text-sm text-center md:text-left">Order shipped.</p>
-                </div>
-                <div class="flex flex-col items-center mb-4">
-                    <div class="w-12 h-12 rounded-full bg-gray-300 flex items-center justify-center text-white font-bold mb-2 shadow-lg">4</div>
-                    <p class="font-semibold text-gray-300 text-center md:text-left">Out for Delivery</p>
-                    <p class="text-gray-400 text-sm text-center md:text-left">Out for delivery.</p>
-                </div>
-                <div class="flex flex-col items-center mb-4">
-                    <div class="w-12 h-12 rounded-full bg-gray-300 flex items-center justify-center text-white font-bold mb-2 shadow-lg">5</div>
-                    <p class="font-semibold text-gray-300 text-center md:text-left">Delivered</p>
-                    <p class="text-gray-400 text-sm text-center md:text-left">Order delivered.</p>
-                </div>
-            </div>
-        `;
-    }, 2000);
-}
-function toggleDrawer() {
-  var drawer = document.getElementById("mega-menu-full-image");
-  drawer.classList.toggle("hidden");
-  drawer.classList.toggle("block");
+    onAuthStateChanged(auth, async (user) => {
+        if (user) {
+            const userID = user.uid;
+            const userDocRef = doc(db, `customers/${userID}`);
+            const ordersCollectionRef = collection(userDocRef, 'orders');
+            const q = query(ordersCollectionRef, where('referenceNumber', '==', orderNumber));
+
+            const querySnapshot = await getDocs(q);
+
+            if (querySnapshot.empty) {
+                modalContainer.classList.add("hidden");
+                setTimeout(() => {
+                    alert('No order found with the given reference number');
+                }, 300)
+                return;
+            }
+
+            querySnapshot.forEach((doc) => {
+                const orderData = doc.data();
+                const orderId = doc.id;
+
+                // You can now use orderData and orderId as needed
+
+
+                // Update the UI with order details
+                setTimeout(() => {
+                    document.getElementById('order-status').innerHTML = `
+                        <h2 class="text-3xl font-bold text-yellow-400 mb-4 text-center">Order Status</h2>
+                        <div class="flex flex-col md:flex-row items-center md:items-start md:justify-center md:space-x-6">
+                            <div class="flex flex-col items-center mb-4">
+                                <div class="w-12 h-12 rounded-full bg-green-500 flex items-center justify-center text-white font-bold mb-2 shadow-lg">1</div>
+                                <p class="font-semibold text-gray-300 text-center">Order Placed</p>
+                                <p class="text-gray-400 text-sm text-center">Placed successfully.</p>
+                            </div>
+                            <div class="flex flex-col items-center mb-4">
+                                <div class="w-12 h-12 rounded-full bg-green-500 flex items-center justify-center text-white font-bold mb-2 shadow-lg">2</div>
+                                <p class="font-semibold text-gray-300 text-center ">Order Processed</p>
+                                <p class="text-gray-400 text-sm text-center">Processing order.</p>
+                            </div>
+                            <div class="flex flex-col items-center mb-4">
+                                <div class="w-12 h-12 rounded-full bg-yellow-500 flex items-center justify-center text-white font-bold mb-2 shadow-lg">3</div>
+                                <p class="font-semibold text-gray-300 text-center">Shipped</p>
+                                <p class="text-gray-400 text-sm text-center ">Order shipped.</p>
+                            </div>
+                            <div class="flex flex-col items-center mb-4">
+                                <div class="w-12 h-12 rounded-full bg-gray-300 flex items-center justify-center text-white font-bold mb-2 shadow-lg">4</div>
+                                <p class="font-semibold text-gray-300 text-center">Out for Delivery</p>
+                                <p class="text-gray-400 text-sm text-center">Out for delivery.</p>
+                            </div>
+                            <div class="flex flex-col items-center mb-4">
+                                <div class="w-12 h-12 rounded-full bg-gray-300 flex items-center justify-center text-white font-bold mb-2 shadow-lg">5</div>
+                                <p class="font-semibold text-gray-300 text-center">Delivered</p>
+                                <p class="text-gray-400 text-sm text-center">Order delivered.</p>
+                            </div>
+                        </div>
+                    `;
+
+                    document.getElementById("modalContainer").innerHTML = `
+                        <button class="btn" onclick="my_modal_5.showModal()">View Assigned Driver</button>
+                        <dialog id="my_modal_5" class="modal modal-bottom sm:modal-middle">
+                            <div class="modal-box">
+                                <h3 class="text-lg font-bold">
+                                    ${typeof orderData.assignedDriver === 'object' ? orderData.assignedDriver.driverName : orderData.assignedDriver}
+                                </h3>
+                                <p class="py-4">
+                                    ${typeof orderData.assignedDriver === 'object' ? orderData.assignedDriver.contactNumber : 'Press ESC key or click the button below to close'}
+                                </p>
+                                <div class="modal-action">
+                                    <form method="dialog">
+                                        <button class="btn">Close</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </dialog>
+                    `;
+                }, 2000);
+            });
+        } else {
+            alert('User not logged in');
+        }
+    });
 }
 
+function toggleDrawer() {
+    var drawer = document.getElementById("mega-menu-full-image");
+    drawer.classList.toggle("hidden");
+    drawer.classList.toggle("block");
+}
 
 window.addEventListener('scroll', function() {
+    var scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
+    var viewportHeight = window.innerHeight;
+    var threshold = viewportHeight / 150;
+    if (scrollPosition > threshold) {
+        document.getElementById('footer').style.display = 'block';
+    } else {
+        document.getElementById('footer').style.display = 'none';
+    }
+});
 
-var scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
-
-
-var viewportHeight = window.innerHeight;
-
-
-var threshold = viewportHeight / 150;
-
-
-if (scrollPosition > threshold) {
-document.getElementById('footer').style.display = 'block';
-} else {
-document.getElementById('footer').style.display = 'none';
-}
+document.addEventListener('DOMContentLoaded', () => {
+    const trackOrderBtn = document.getElementById("trackOrderBtn");
+    trackOrderBtn.addEventListener("click", () => {
+        trackOrder();
+    })
 });

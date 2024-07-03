@@ -69,7 +69,6 @@ async function addToCart(event) {
         });
 
         const data = await response.json();
-
         if (data.status === 'out_of_stock') {
             alert(data.message);
             return;

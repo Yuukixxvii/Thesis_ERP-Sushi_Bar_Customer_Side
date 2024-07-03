@@ -7,15 +7,15 @@ const path = require('path');
 const crypto = require('crypto');
 
 // Development
-// const successURL = "http://localhost:8888/paymentSuccessful.html"
-// const failURL = "http://localhost:8888/checkout.html"
-// api_keys
+const successURL = "http://localhost:8888/paymentSuccessful.html"
+const failURL = "http://localhost:8888/checkout.html"
 require('dotenv').config({ path: path.resolve(__dirname, '../../api_keys.env') });
 
 // Production
-const successURL = "https://gryn-wasabi-sushi-bar-test.onrender.com/paymentSuccessful.html"
-const failURL = "https://gryn-wasabi-sushi-bar-test.onrender.com/checkout.html"
-require('dotenv').config({ path: '/etc/secrets/api_keys.env' });
+// const successURL = "https://gryn-wasabi-sushi-bar-test.onrender.com/paymentSuccessful.html"
+// const failURL = "https://gryn-wasabi-sushi-bar-test.onrender.com/checkout.html"
+// require('dotenv').config({ path: '/etc/secrets/api_keys.env' });
+
 const paymongoKey = Buffer.from(process.env.PAYMONGO_API_KEY).toString('base64');
 
 function generateReference(prefix = "REF-") {
@@ -42,7 +42,6 @@ function generateReference(prefix = "REF-") {
 
 router.post("/", async (req, res) => {
     const requestBody = req.body;
-    console.log(requestBody);
 
     const deliveryFee = parseFloat(requestBody.deliveryFee) || 0;
     console.log(deliveryFee);
@@ -107,7 +106,8 @@ router.post("/", async (req, res) => {
                         'paymaya',
                         'brankas_bdo',
                         'brankas_landbank',
-                        'brankas_metrobank'
+                        'brankas_metrobank',
+                        'billease' //cod
                     ],
                     reference_number: generateReference(),
                     success_url: successURL,
@@ -121,8 +121,6 @@ router.post("/", async (req, res) => {
     axios
     .request(options)
     .then(function (response) {
-        console.log(response.data);
-        console.log(response.data.data.attributes.payment_intent);
 
         res.status(200).send({
             checkout_url: response.data.data.attributes.checkout_url,
@@ -147,4 +145,4 @@ router.post("/", async (req, res) => {
 });
 
 
-module.exports = { router, paymongoKey };
+module.exports = { router, paymongoKey, generateReference };
