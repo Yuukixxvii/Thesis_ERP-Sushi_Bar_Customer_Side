@@ -194,6 +194,72 @@ async function trackOrder() {
                             </div>
                             `;
                     }
+                    else if(orderData.orderStatus === "Out For Delivery" && orderData.orderType === "Delivery") {
+                        status5Class = 'bg-gray-300';
+                            statusHtml = `
+                                <h2 class="text-3xl font-bold text-yellow-400 mb-4 text-center">Order Status</h2>
+                                <div class="flex flex-col md:flex-row items-center md:items-start md:justify-center md:space-x-6">
+                                    <div class="flex flex-col items-center mb-4">
+                                        <div class="w-12 h-12 rounded-full bg-green-500 flex items-center justify-center text-white font-bold mb-2 shadow-lg">1</div>
+                                        <p class="font-semibold text-gray-300 text-center">Order Placed</p>
+                                        <p class="text-gray-400 text-sm text-center">Placed successfully.</p>
+                                    </div>
+                                    <div class="flex flex-col items-center mb-4">
+                                        <div class="w-12 h-12 rounded-full bg-green-500 flex items-center justify-center text-white font-bold mb-2 shadow-lg">2</div>
+                                        <p class="font-semibold text-gray-300 text-center">Order Processed</p>
+                                        <p class="text-gray-400 text-sm text-center">Processing order.</p>
+                                    </div>
+                                    <div class="flex flex-col items-center mb-4">
+                                        <div class="w-12 h-12 rounded-full bg-green-500 flex items-center justify-center text-white font-bold mb-2 shadow-lg">3</div>
+                                        <p class="font-semibold text-gray-300 text-center">Shipped</p>
+                                        <p class="text-gray-400 text-sm text-center">Order shipped.</p>
+                                    </div>
+                                    <div class="flex flex-col items-center mb-4">
+                                        <div class="w-12 h-12 rounded-full bg-green-500 flex items-center justify-center text-white font-bold mb-2 shadow-lg">4</div>
+                                        <p class="font-semibold text-gray-300 text-center">Out for Delivery</p>
+                                        <p class="text-gray-400 text-sm text-center">Out for delivery.</p>
+                                    </div>
+                                    <div class="flex flex-col items-center mb-4">
+                                        <div class="w-12 h-12 rounded-full bg-yellow-500 flex items-center justify-center text-white font-bold mb-2 shadow-lg">5</div>
+                                        <p class="font-semibold text-gray-300 text-center">Delivered</p>
+                                        <p class="text-gray-400 text-sm text-center">Order delivered.</p>
+                                    </div>
+                                </div>
+                            `;
+                    }
+                    else if((orderData.orderStatus === "Delivered" || orderData.orderStatus === "Complete" ) && orderData.orderType === "Delivery") {
+                        status5Class = 'bg-gray-300';
+                            statusHtml = `
+                                <h2 class="text-3xl font-bold text-yellow-400 mb-4 text-center">Order Status</h2>
+                                <div class="flex flex-col md:flex-row items-center md:items-start md:justify-center md:space-x-6">
+                                    <div class="flex flex-col items-center mb-4">
+                                        <div class="w-12 h-12 rounded-full bg-green-500 flex items-center justify-center text-white font-bold mb-2 shadow-lg">1</div>
+                                        <p class="font-semibold text-gray-300 text-center">Order Placed</p>
+                                        <p class="text-gray-400 text-sm text-center">Placed successfully.</p>
+                                    </div>
+                                    <div class="flex flex-col items-center mb-4">
+                                        <div class="w-12 h-12 rounded-full bg-green-500 flex items-center justify-center text-white font-bold mb-2 shadow-lg">2</div>
+                                        <p class="font-semibold text-gray-300 text-center">Order Processed</p>
+                                        <p class="text-gray-400 text-sm text-center">Processing order.</p>
+                                    </div>
+                                    <div class="flex flex-col items-center mb-4">
+                                        <div class="w-12 h-12 rounded-full bg-green-500 flex items-center justify-center text-white font-bold mb-2 shadow-lg">3</div>
+                                        <p class="font-semibold text-gray-300 text-center">Shipped</p>
+                                        <p class="text-gray-400 text-sm text-center">Order shipped.</p>
+                                    </div>
+                                    <div class="flex flex-col items-center mb-4">
+                                        <div class="w-12 h-12 rounded-full bg-green-500 flex items-center justify-center text-white font-bold mb-2 shadow-lg">4</div>
+                                        <p class="font-semibold text-gray-300 text-center">Out for Delivery</p>
+                                        <p class="text-gray-400 text-sm text-center">Out for delivery.</p>
+                                    </div>
+                                    <div class="flex flex-col items-center mb-4">
+                                        <div class="w-12 h-12 rounded-full bg-green-500 flex items-center justify-center text-white font-bold mb-2 shadow-lg">5</div>
+                                        <p class="font-semibold text-gray-300 text-center">Delivered</p>
+                                        <p class="text-gray-400 text-sm text-center">Order delivered.</p>
+                                    </div>
+                                </div>
+                            `;
+                    }
                     else {
                         // bg-yellow-500 for shipped.
                         status3Class = 'bg-yellow-500';
@@ -241,6 +307,9 @@ async function trackOrder() {
                                     <p class="py-4">
                                         ${typeof orderData.assignedDriver === 'object' ? orderData.assignedDriver.contactNumber : 'Press ESC key or click the button below to close'}
                                     </p>
+                                    ${orderData.orderType === "Delivery" && orderData.orderStatus === "Out For Delivery" ? `
+                                      <p class="py-4"> The driver will deliver the product within the day. Please keep your lines open. </p>
+                                    ` : ''}
                                     <div class="modal-action">
                                         <form method="dialog">
                                             <button class="btn">Close</button>
