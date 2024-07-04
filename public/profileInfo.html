@@ -28,9 +28,9 @@
         <div class="flex flex-wrap items-center justify-between mx-auto max-w-screen-xl p-4">
     <div class="flex items-center space-x-4">
         <!-- Shopping cart button with item count -->
-        <button onclick="toggleShoppingCart()" type="button" class="text-black justify-center hover:text-yellow-500 relative">
-            <svg class="w-10 h-10" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 4h14M11 17a1 1 0 11-2 0 1 1 0 012 0zm6 0a1 1 0 11-2 0 1 1 0 012 0z" />
+        <button onclick="window.location.href='view-cart.html'" type="button" class="text-black justify-center hover:text-yellow-500 relative">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
             </svg>
             <span id="cartCount" class="absolute -top-2 -right-3 h-6 w-6 bg-red-500 rounded-full flex items-center justify-center text-white text-lg">0</span>
         </button>
@@ -138,55 +138,88 @@
 
         <!-- Horizontal Navigation -->
         
-        <div class="flex justify-start space-x-4 mt-6">
-            <a href="#account-settings" class="mt-5 cursor-pointer border-b-2 border-b-blue-700 px-2 py-2 font-semibold text-blue-700 transition hover:border-b-blue-700 hover:text-blue-700 horizontal-nav-item active" data-section="account-settings">
+        <div class="flex justify-start space-x-4 mt-6 overflow-x-auto">
+            <a href="#account-settings" class="whitespace-nowrap mt-5 cursor-pointer border-b-2 border-b-blue-700 px-2 py-2 font-semibold text-blue-700 transition hover:border-b-blue-700 hover:text-blue-700 horizontal-nav-item active" data-section="account-settings">
                 Profile Account
             </a>
-            <a href="#order-history" class="mt-5 cursor-pointer border-b-2 border-transparent px-2 py-2 font-semibold transition hover:border-b-blue-700 hover:text-blue-700 horizontal-nav-item" data-section="order-history">
+            <a href="#order-history" class="whitespace-nowrap mt-5 cursor-pointer border-b-2 border-transparent px-2 py-2 font-semibold transition hover:border-b-blue-700 hover:text-blue-700 horizontal-nav-item" data-section="order-history">
                 Order History
             </a>
-            <a href="#voucher" class="mt-5 cursor-pointer border-b-2 border-transparent px-2 py-2 font-semibold transition hover:border-b-blue-700 hover:text-blue-700 horizontal-nav-item" data-section="voucher">
+            <a href="#voucher" class="whitespace-nowrap mt-5 cursor-pointer border-b-2 border-transparent px-2 py-2 font-semibold transition hover:border-b-blue-700 hover:text-blue-700 horizontal-nav-item" data-section="voucher">
                 Voucher
             </a>
         </div>
-
+        
         <div id="account-settings" class="section col-span-8 overflow-hidden rounded-xl sm:bg-gray-50 sm:px-8 sm:shadow mt-8">
             <div class="pt-4">
+                <div class="flex items-center py-2">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" class="mt-2 w-10 h-10" viewBox="0 0 30 30" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 0 1 1.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.559.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.894.149c-.424.07-.764.383-.929.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 0 1-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.398.165-.71.505-.781.929l-.149.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 0 1-.12-1.45l.527-.737c.25-.35.272-.806.108-1.204-.165-.397-.506-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.108-1.204l-.526-.738a1.125 1.125 0 0 1 .12-1.45l.773-.773a1.125 1.125 0 0 1 1.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894Z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                  </svg>
+                  
                 <h1 class="py-2 text-2xl font-semibold">Account settings</h1>
+                </div>
             </div>
-            <hr class="mt-4 mb-8" />
+            <hr class="mt-4 mb-4" />
     
             <!-- First Name and Last Name -->
-            <p class="py-2 text-xl font-semibold">Name</p>
+            <div class="flex items-center py-2">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" class="mt-2 w-10 h-10" viewBox="0 0 30 30" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+                </svg>
+                <p class="text-xl font-semibold">Name</p>
+            </div>
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
                 <p class="text-gray-600">Your name is <strong id="user-name">Loading...</strong></p>
             </div>
-            <hr class="mt-4 mb-8" />
+            <hr class="mt-4 mb-4" />
     
             <!-- Email Address -->
-            <p class="py-2 text-xl font-semibold">Email Address</p>
+            <div class="flex items-center py-2">
+                <svg class="mr-2" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2.81501 8.75L10.1985 13.6191C12.8358 15.2015 14.1544 15.9927 15.6032 15.9582C17.0519 15.9237 18.3315 15.0707 20.8905 13.3647L27.185 8.75M12.5 25H17.5C22.214 25 24.5711 25 26.0355 23.5355C27.5 22.0711 27.5 19.714 27.5 15C27.5 10.286 27.5 7.92893 26.0355 6.46447C24.5711 5 22.214 5 17.5 5H12.5C7.78595 5 5.42893 5 3.96447 6.46447C2.5 7.92893 2.5 10.286 2.5 15C2.5 19.714 2.5 22.0711 3.96447 23.5355C5.42893 25 7.78595 25 12.5 25Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                </svg>
+                <p class="text-xl font-semibold">Email Address</p>
+            </div>
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
                 <p class="text-gray-600">Your email address is <strong id="user-email">Loading...</strong></p>
                 <button class="inline-flex text-sm font-semibold text-blue-600 underline decoration-2">Change</button>
             </div>
-            <hr class="mt-4 mb-8" />
+            <hr class="mt-4 mb-4" />
     
             <!-- Phone Number -->
+            <div class="flex items-center py-2">
+            <svg class="mr-2" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M22.3092 18.3098C22.0157 18.198 21.8689 18.1421 21.7145 18.1287C21.56 18.1154 21.4058 18.1453 21.0975 18.205L17.8126 18.8416C17.4392 18.9139 17.2525 18.9501 17.0616 18.9206C16.8707 18.891 16.7141 18.8058 16.4008 18.6353C13.8644 17.2551 12.1853 15.6617 11.1192 13.3695C10.9964 13.1055 10.935 12.9735 10.9133 12.8017C10.8917 12.6298 10.9218 12.4684 10.982 12.1456L11.6196 8.72559C11.6759 8.42342 11.7041 8.27233 11.6908 8.12115C11.6775 7.96998 11.6234 7.82612 11.5153 7.5384L10.6314 5.18758C10.37 4.49217 10.2392 4.14447 9.95437 3.94723C9.6695 3.75 9.29804 3.75 8.5551 3.75H5.85778C4.58478 3.75 3.58264 4.8018 3.77336 6.06012C4.24735 9.20085 5.64674 14.8966 9.73544 18.9853C14.0295 23.2794 20.2151 25.1426 23.6187 25.884C24.9335 26.1696 26.0993 25.1448 26.0993 23.7985V21.2824C26.0993 20.5428 26.0993 20.173 25.9034 19.8888C25.7076 19.6046 25.362 19.4729 24.6708 19.2096L22.3092 18.3098Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
             <p class="py-2 text-xl font-semibold">Phone Number</p>
+            </div>
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
                 <p class="text-gray-600">Your phone number is <strong id="user-phone">Loading...</strong></p>
             </div>
-            <hr class="mt-4 mb-8" />
+            <hr class="mt-4 mb-4" />
     
             <!-- Address -->
+            <div class="flex items-center py-2">
+            <svg class="mr-2" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M25 12.9169C25 17.716 21.1939 21.5832 18.2779 24.9828C16.8385 26.6609 16.1188 27.5 15 27.5C13.8812 27.5 13.1615 26.6609 11.7221 24.9828C8.80612 21.5832 5 17.716 5 12.9169C5 10.1542 6.05357 7.5046 7.92893 5.55105C9.8043 3.59749 12.3478 2.5 15 2.5C17.6522 2.5 20.1957 3.59749 22.0711 5.55105C23.9464 7.5046 25 10.1542 25 12.9169Z" stroke="currentColor" stroke-width="2"></path>
+                <path d="M17.5 11.6148C17.5 13.0531 16.3807 14.219 15 14.219C13.6193 14.219 12.5 13.0531 12.5 11.6148C12.5 10.1765 13.6193 9.01058 15 9.01058C16.3807 9.01058 17.5 10.1765 17.5 11.6148Z" stroke="currentColor" stroke-width="2"></path>
+            </svg>
             <p class="py-2 text-xl font-semibold">Address</p>
+            </div>
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
                 <p class="text-gray-600">Your address is <strong id="user-address">Loading...</strong></p>
             </div>
-            <hr class="mt-4 mb-8" />
+            <hr class="mt-4 mb-4" />
     
             <!-- Password -->
+            <div class="flex items-center py-2">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" class="mt-1 mr-1" width="30" height="30" viewBox="0 0 30 30" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 0 1 3 3m3 0a6 6 0 0 1-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1 1 21.75 8.25Z" />
+              </svg>
             <p class="py-2 text-xl font-semibold">Password</p>
+            </div>
             <div class="flex items-center">
                 <div class="flex flex-col space-y-2 sm:flex-row sm:space-y-0 sm:space-x-3">
                     <label for="current-password">
@@ -207,8 +240,8 @@
             </div>
             <p class="mt-2">Can't remember your current password? <a class="text-sm font-semibold text-blue-600 underline decoration-2" href="forgetpass.html">Recover Account</a></p>
             <button id="save-password" class="mt-4 rounded-lg bg-blue-600 px-4 py-2 text-white">Save Password</button>
-            <hr class="mt-4 mb-8" />
-            <button id="logout-button">logout</button>
+            <hr class="mt-4 mb-2"/>
+            <button id="logout-button" class="mb-2 font-extrabold font-serif bg-green-500 border-2 border-green-600 text-white rounded-lg w-24 h-10 hover:bg-yellow-500 hover:border-yellow-600 hover:text-gray-200">Log Out</button>
         </div>
 <!-- Order History Section -->
 <section id="order-history" class="section hidden bg-gray-100 container px-4 py-8 mx-auto rounded-lg">
