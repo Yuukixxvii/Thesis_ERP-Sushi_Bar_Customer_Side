@@ -1,3 +1,5 @@
+// generateMenu.js
+
 import { collection, query, onSnapshot, where } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import { db } from "../firebaseconfig.js";
 
@@ -18,48 +20,58 @@ function generateListItems(category) {
         querySnapshot.forEach((doc) => {
             const menuData = doc.data();
 
-            const li = document.createElement("li");
-            li.classList.add("group", "mt-2");
-            li.setAttribute("data-menu-id", doc.id); // Set the data-menu-id attribute
-            li.innerHTML = `
-                  <div class="overflow-hidden border-2 border-yellow-500 shadow-md transition duration-300 transform-gpu hover:shadow-lg hover:scale-105 h-80 flex flex-col">
-                <div class="flex-1 flex items-center justify-center">
-                    <img src="${menuData.menuImageURL}" alt="Product Image" class="product-image max-h-full max-w-full transition-transform duration-500 transform-gpu">
-                </div>
-                <div class="p-2 bg-yellow-500 font-extrabold font-serif transition-all duration-300 border-t border-gray-200">
-                    <h3 class="product-name text-sm text-black group-hover:text-black group-hover:underline group-hover:underline-offset-4 cursor-pointer">${menuData.menuName}</h3>
-                    <p>
-                    <span class="sr-only">Regular Price</span>
-                    <span class="product-price tracking-wider text-black">₱${menuData.price}</span>
-                    </p>
-                </div>
-                <div class="absolute inset-0 bg-black bg-opacity-50 opacity-0 flex items-center justify-center transition-opacity duration-300 group-hover:opacity-100">
-                    <button class="add-to-cart-button bg-white px-4 py-2 rounded-md text-sm font-medium text-black hover:bg-green-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-600 relative overflow-hidden">
-                    Add to Cart
-                    </button>
-                </div>
-                </div>
-              <!-- Repeat similar structure for additional product cards, with unique IDs -->
-            `;
-            categoryContainer.appendChild(li);
+            const itemContainer = document.createElement("a");
+            itemContainer.classList.add("group", "cursor-pointer", "bg-transparent", "transition-all", "duration-500", "border-2", "border-gray-400", "hover:bg-yellow-500", "hover:border-yellow-500", "transform", "hover:scale-105");
+            itemContainer.setAttribute("data-menu-id", doc.id); // Set the data-menu-id attribute
 
-            // Attach event listener to the "Add to Cart" button
-            const addToCartButton = li.querySelector('.add-to-cart-button');
+            itemContainer.innerHTML = `
+                <div id="product-image" class="relative w-full overflow-hidden aspect-square">
+                    <img src="${menuData.menuImageURL}" alt="" class="w-full h-auto object-cover">
+                </div>
+                <div class="mt-3 bg-gray-300 border-t-2 border-gray-400 hover:border-yellow-500">
+                    <dt id="product-name" class="font-bold text-sm sm:text-md text-center leading-6 sm:leading-8 text-black transition-all duration-500">${menuData.menuName}</dt>
+                    <div class="flex items-center justify-center mt-1 sm:mt-2">
+                        <h6 id="product-price" class="font-extrabold font-sans text-sm sm:text-lg leading-6 sm:leading-8" style="color: #f97316;">₱${menuData.price}</h6>
+                        <button class="ml-2 w-20 sm:w-24 bg-yellow-500 text-white rounded-lg text-sm sm:text-lg font-extrabold font-serif hover:bg-blue-500 hover:text-black buy-now-button">Buy Now</button>
+                    </div>
+                    <dd id="product-description" class="px-3 py-2 mb-auto mt-1 sm:mt-2 text-xs sm:text-sm text-gray-500">
+                        ${menuData.description}
+                    </dd>
+                    <div class="flex items-center justify-center mt-1 sm:mt-2">
+                        <button class="ml-2 mr-1 w-full sm:w-full bg-green-500 text-white rounded-lg text-sm sm:text-lg font-extrabold font-serif mb-1 sm:mb-2 hover:bg-blue-500 hover:text-black add-to-cart-button flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="mr-1 sm:mr-2 h-5 sm:h-6 w-5 sm:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                            </svg>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            categoryContainer.appendChild(itemContainer);
+
+            // Attach event listeners
+            const addToCartButton = itemContainer.querySelector('.add-to-cart-button');
+            const buyNowButton = itemContainer.querySelector('.buy-now-button');
+
             addToCartButton.addEventListener('click', addToCart);
+            buyNowButton.addEventListener('click', async () => {
+                console.log('Buy Now clicked for menu ID:', doc.id); // Check menu ID
+                await handleBuyNow(menuData);
+            });
         });
     });
 }
 
-export { generateListItems };
-
 async function addToCart(event) {
-    const productCard = event.target.closest('li');
-    const productName = productCard.querySelector('.product-name').textContent;
-    const productPrice = productCard.querySelector('.product-price').textContent.replace('₱', '');
-    const productImage = productCard.querySelector('.product-image').src;
+    const productCard = event.target.closest('a');
+    const productName = productCard.querySelector('#product-name').textContent;
+    const productPrice = productCard.querySelector('#product-price').textContent.replace('₱', '');
+    const productImage = productCard.querySelector('img').src;
     const menuId = productCard.dataset.menuId;
-    // Fetch request to check stock
+
     try {
+        // Check if menu item is available
         const response = await fetch('/checkIfMenuAvailable', {
             method: 'POST',
             headers: {
@@ -69,11 +81,13 @@ async function addToCart(event) {
         });
 
         const data = await response.json();
+        console.log('Add to Cart response:', data); // Log response data
         if (data.status === 'out_of_stock') {
             alert(data.message);
             return;
         }
 
+        // Construct item object
         const item = {
             name: productName,
             price: productPrice,
@@ -81,19 +95,59 @@ async function addToCart(event) {
             quantity: 1
         };
 
+        // Add or update item in cart
         const existingItem = cartItems.find(cartItem => cartItem.name === item.name);
-
         if (existingItem) {
             existingItem.quantity += 1;
         } else {
             cartItems.push(item);
         }
 
+        // Render and update cart
         renderCartItems();
         updateCartCount();
         localStorage.setItem('cartItems', JSON.stringify(cartItems));
         successNotif('Item added to cart!');
     } catch (error) {
-        console.error('Error checking stock:', error);
+        console.error('Error adding to cart:', error);
     }
 }
+
+async function handleBuyNow(menuData) {
+    const menuId = menuData.id;
+
+    try {
+        // Check if menu item is available
+        const response = await fetch('/checkIfMenuAvailable', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ menuId })
+        });
+
+        const data = await response.json();
+        console.log('Buy Now response:', data); // Log response data
+        if (data.status === 'out_of_stock') {
+            alert(data.message);
+            return;
+        }
+
+        const item = {
+            name: menuData.menuName,
+            price: menuData.price,
+            image: menuData.menuImageURL,
+            quantity: 1
+        };
+
+         // Clear existing cart items except the one added via "Buy Now"
+         cartItems = [item];
+
+         localStorage.setItem('cartItems', JSON.stringify(cartItems));
+         window.location.href = '/view-cart.html';
+     } catch (error) {
+         console.error('Error handling buy now:', error);
+     }
+}
+
+export { generateListItems };

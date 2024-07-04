@@ -11,8 +11,7 @@ const datepicker = flatpickr("#date-picker", {
     maxDate: maxDate,
 });
 
-
-// styling the date picker
+// Styling the date picker
 const calendarContainer = datepicker.calendarContainer;
 const calendarMonthNav = datepicker.monthNav;
 const calendarNextMonthNav = datepicker.nextMonthNav;
@@ -28,3 +27,13 @@ calendarNextMonthNav.className = `${calendarNextMonthNav.className} absolute !to
 calendarPrevMonthNav.className = `${calendarPrevMonthNav.className} absolute !top-2.5 !left-1.5 h-6 w-6 bg-transparent hover:bg-blue-gray-50 !p-1 rounded-md transition-colors duration-300`;
 
 calendarDaysContainer.className = `${calendarDaysContainer.className} [&_span.flatpickr-day]:!rounded-md [&_span.flatpickr-day.selected]:!bg-gray-900 [&_span.flatpickr-day.selected]:!border-gray-900`;
+
+// Form validation to require date picker input
+document.getElementById('checkoutForm').addEventListener('submit', function (event) {
+    const dateInput = document.getElementById('date-picker');
+    if (!dateInput.value) {
+        event.preventDefault();
+        alert('Please choose a delivery date.');
+        dateInput.focus();
+    }
+});

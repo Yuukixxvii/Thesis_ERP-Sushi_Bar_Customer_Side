@@ -24,3 +24,8 @@ function toggleShoppingCart() {
     shoppingCart.classList.toggle("hidden");
     shoppingCart.classList.toggle("block");
 }
+
+function toggleDropdown() {
+    const dropdownMenu = document.getElementById('dropdown-menu');
+    dropdownMenu.classList.toggle('hidden');
+}

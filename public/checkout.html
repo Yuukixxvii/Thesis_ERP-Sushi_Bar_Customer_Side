@@ -19,7 +19,6 @@
     <link rel="stylesheet" href="../node_modules/flatpickr/dist/flatpickr.min.css" />
     <script src="../node_modules/flatpickr/dist/flatpickr.js"></script>
     <script type="module" src="../js/check-auth.js" defer></script>
-    <script src="../js/homePageJS/toggle.js"></script>
 </head>
 <header class="sticky top-0 z-50">
   <nav class="bg-gray-200 border-gray-200 dark:border-gray-600 dark:bg-gray-900">
@@ -37,7 +36,7 @@
                   </svg>
               </button>
           </div>
-          <div id="mega-menu-full-image" class="hidden sm:block md:block lg:block items-center justify-between w-full md:flex md:w-auto md:order-1">
+          <div id="mega-menu-full-image" class="items-center justify-between w-full md:flex md:w-auto md:order-1">
             <ul class="flex flex-col mt-4 font-medium md:flex-row md:mt-0 md:space-x-8 rtl:space-x-reverse">
                 <li>
                     <a href="SpecificUserHomePage.html" class="block py-2 px-3 text-black border-b border-yellow-500 hover:bg-gray-50 md:hover:bg-transparent md:border-0 md:hover:text-yellow-500 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-yellow-500 md:dark:hover:bg-transparent dark:border-gray-700" aria-current="page">Home</a>
@@ -58,7 +57,7 @@
                   <a href="orderTracking.html" class="block py-2 px-3 text-black border-b border-yellow-500 hover:bg-gray-50 md:hover:bg-transparent md:border-0 md:hover:text-yellow-500 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-yellow-500 md:dark:hover:bg-transparent dark:border-gray-700">Order Tracking</a>
                 </li>
                 <li>
-                  <a href="contact.html" class="block py-2 px-3 text-black border-b border-yellow-500 hover:bg-gray-50 md:hover:bg-transparent md:border-0 md:hover:text-yellow-500 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-yellow-500 md:dark:hover:bg-transparent dark:border-gray-700">Contact</a>
+                  <a href="#" class="block py-2 px-3 text-black border-b border-yellow-500 hover:bg-gray-50 md:hover:bg-transparent md:border-0 md:hover:text-yellow-500 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-yellow-500 md:dark:hover:bg-transparent dark:border-gray-700">Contact</a>
                 </li>
             </ul>
         </div>
@@ -96,7 +95,6 @@
                 </li>
             </ol>
         </center>
-        </form>
         <section>
             <form id="checkoutForm">
             <div id="map"></div>
@@ -187,19 +185,7 @@
                           <div id = "branchContainer">
                               <label for="branch" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white"> Pickup/Deliver Branch Name </label>
                               <select id="branch" name="branch" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500">
-                                <option value="Angeles">Angeles Branch</option>
-                                <option value="Valenzuela">Valenzuela Branch</option>
-                                <option value="Kamias, QC">Kamias, QC Branch</option>
-                                <option value="Pasig">Pasig Branch</option>
-                                <option value="Mandaluyong">Mandaluyong Branch</option>
-                                <option value="Makati / Pasay">Makati / Pasay Branch</option>
-                                <option value="Las Piñas">Las Piñas Branch</option>
-                                <option value="Imus">Imus Branch</option>
-                                <option value="Tunasan / San Pedro">Tunasan / San Pedro Branch</option>
-                                <option value="Santa Rosa">Santa Rosa Branch</option>
-                                <option value="Dasmariñas">Dasmariñas Branch</option>
-                                <option value="Calamba">Calamba Branch</option>
-                                <option value="Tagaytay">Tagaytay Branch</option>
+                                
                             </select>
                           </div>
                           <br>
@@ -223,24 +209,17 @@
                             </div>
                         </div>
                         <div id="pickupFields" class="mt-5">
-                          <label for="date-picker" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white">Select Date:</label>
-                          <div class="relative max-w-sm">
-                              <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
-                                  <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
-                                      <path d="M20 4a2 2 0 0 0-2-2h-2V1a1 1 0 0 0-2 0v1h-3V1a1 1 0 0 0-2 0v1H6V1a1 1 0 0 0-2 0v1H2a2 2 0 0 0-2 2v2h20V4ZM0 18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8H0v10Zm5-8h10a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2Z" />
-                                  </svg>
-                              </div>
- 
-                        <div class="relative h-10 w-full min-w-[200px]">
-
-                          <input
-                            id="date-picker"
-                            class="peer h-full w-full rounded-[7px] border border-blue-gray-200 border-t-transparent bg-transparent px-3 py-2.5 font-sans text-sm font-normal text-blue-gray-700 outline outline-0 transition-all placeholder-shown:border placeholder-shown:border-blue-gray-200 placeholder-shown:border-t-blue-gray-200 focus:border-2 focus:border-gray-900 focus:border-t-transparent focus:outline-0 disabled:border-0 disabled:bg-blue-gray-50 text-center"
-                            placeholder="Pick the date"
-                          />
-
-                        </div>
-                          </div>
+                            <label for="date-picker" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white">Select Date:</label>
+                                <div class="relative max-w-sm">
+                                    <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+                                        <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M20 4a2 2 0 0 0-2-2h-2V1a1 1 0 0 0-2 0v1h-3V1a1 1 0 0 0-2 0v1H6V1a1 1 0 0 0-2 0v1H2a2 2 0 0 0-2 2v2h20V4ZM0 18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8H0v10Zm5-8h10a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2Z" />
+                                        </svg>
+                                    </div>
+                                    <div class="relative h-10 w-full min-w-[200px]">
+                                        <input id="date-picker" class="peer h-full w-full rounded-[7px] border border-blue-gray-200 border-t-transparent bg-transparent px-3 py-2.5 font-sans text-sm font-normal text-blue-gray-700 outline outline-0 transition-all placeholder-shown:border placeholder-shown:border-blue-gray-200 placeholder-shown:border-t-blue-gray-200 focus:border-2 focus:border-gray-900 focus:border-t-transparent focus:outline-0 disabled:border-0 disabled:bg-blue-gray-50 text-center" placeholder="Pick the date" required />
+                                    </div>
+                                </div>
                           <br>
                           <form>
                               <label for="pickupTime" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Select Time:</label>
@@ -391,7 +370,8 @@
     </footer>
       <br>
       <br>
-</section>
+</body>
+
 <script type="module" src="../js/checkout/datepickerLogic.js"></script>
 
 <script type="module" src="../js/checkout/mappingLogic.js"></script>
@@ -576,30 +556,37 @@
         const voucherFeeRow = document.getElementById('voucherFeeRow'); // Added for voucher display
 
         function calculateDeliveryFee(userLat, userLon) {
-            const branchSelect = document.getElementById('branch');
-            const branchIndex = branchSelect.selectedIndex;
-            if (branchIndex < 0 || branchIndex >= grynWasabiSushiBarLocations.length) {
-                console.error("Invalid branch index or no branch selected");
-                return;
-            }
-            const selectedBranch = grynWasabiSushiBarLocations[branchIndex];
-            const branchLocation = L.latLng(selectedBranch.lat, selectedBranch.lon);
+    const branchSelect = document.getElementById('branch');
+    const branchIndex = branchSelect.selectedIndex;
+    if (branchIndex < 0 || branchIndex >= grynWasabiSushiBarLocations.length) {
+        console.error("Invalid branch index or no branch selected");
+        return;
+    }
 
-            // Calculate distance in kilometers
-            const distance = L.latLng(userLat, userLon).distanceTo(branchLocation) / 1000;
+    const selectedBranch = grynWasabiSushiBarLocations[branchIndex];
+    const branchLocation = L.latLng(selectedBranch.lat, selectedBranch.lon);
 
-            // Calculate delivery fee based on distance
-            if (distance <= 10) {
-                deliveryFee = 50; // Base fee
-            } else {
-                const extraDistance = distance - 10;
-                const additionalFee = Math.ceil(extraDistance / 10) * 50;
-                deliveryFee = 50 + additionalFee;
-            }
+    // Calculate distance in kilometers
+    const distance = L.latLng(userLat, userLon).distanceTo(branchLocation) / 1000;
 
-            localStorage.setItem('deliveryFee', deliveryFee);
-            document.getElementById('delivery-fee').textContent = `₱${deliveryFee}`;
-        }
+    // Define distance thresholds and fees
+    const baseFee = 50; // Base fee within 10 km
+    const additionalFeePer10Km = 50;
+    const distanceThreshold = 10; // Distance threshold in km
+
+    // Calculate delivery fee based on distance
+    let deliveryFee;
+    if (distance <= distanceThreshold) {
+        deliveryFee = baseFee;
+    } else {
+        const extraDistance = distance - distanceThreshold;
+        const additionalFee = Math.ceil(extraDistance / 10) * additionalFeePer10Km;
+        deliveryFee = baseFee + additionalFee;
+    }
+
+    localStorage.setItem('deliveryFee', deliveryFee);
+    document.getElementById('delivery-fee').textContent = `₱${deliveryFee}`;
+}
 
         function updateTotal() {
             let total = storedTotal + (pickupCheckbox.checked ? 0 : deliveryFee);
@@ -753,5 +740,4 @@
         });
     });
       </script>
-</body>
 </html>
