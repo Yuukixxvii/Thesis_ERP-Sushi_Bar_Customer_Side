@@ -166,7 +166,7 @@ export { generateListItems };
 // Modal pop-up
 const modalHTML = `
 <div id="description-modal" class="fixed inset-0 hidden z-50 overflow-y-auto bg-black bg-opacity-50">
-    <div class="flex items-center justify-center min-h-screen">
+    <div class="flex items-center justify-center min-h-screen w-96">
         <div class="bg-white rounded-lg p-4 shadow-lg relative">
             <button id="close-modal" class="absolute top-2 right-2 text-gray-500 hover:text-gray-700">&times;</button>
             <h2 class="text-xl font-bold mb-4">Product Description</h2>
