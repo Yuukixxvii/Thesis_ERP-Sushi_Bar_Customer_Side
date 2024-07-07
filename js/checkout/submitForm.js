@@ -34,6 +34,12 @@ function submitForm() {
 
         // Get the voucher discount from localStorage
         let voucherDiscount = parseFloat(localStorage.getItem("voucherDiscount")) || 0;
+        let isPercentageDiscount = localStorage.getItem('isPercentageDiscount') === 'true';
+        let cartTotal = parseFloat(localStorage.getItem('cartTotal')) || 0;
+        
+        if (isPercentageDiscount) {
+            voucherDiscount = cartTotal * voucherDiscount;
+        }
         voucherDiscount *= 100; //convert to centavos
 
         // GET THE CART ITEMS FROM LOCAL STORAGE
