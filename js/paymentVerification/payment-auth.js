@@ -1,4 +1,4 @@
-import { collection, query, onSnapshot, where, addDoc, doc, setDoc, orderBy, limit, getDocs, serverTimestamp  } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { collection, query, onSnapshot, where, addDoc, doc, setDoc, updateDoc, orderBy, limit, getDocs, serverTimestamp, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import { getAuth, onAuthStateChanged, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import { db, auth } from "../firebaseconfig.js";
 
@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const name = localStorage.getItem("name");
     const billingEmail = localStorage.getItem("billingEmail");
     const paymentMethod = localStorage.getItem("paymentMethod");
-    const orderAmount = localStorage.getItem("cartTotal");
+    const orderAmount = parseFloat(localStorage.getItem("cartTotal")); // Ensure orderAmount is a number
     const paymentStatus = localStorage.getItem("paymentStatus");
     const paidAtDate = localStorage.getItem("paidAtDate");
 
@@ -38,30 +38,88 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById("orderMethod").innerText = `${orderData.orderType}`;
     }
 
-    // Function to save order data to Firebase
-    function saveOrderDataToFirebase(orderData, userID) {
+    // Function to save order data to Firebase and update branch sales
+    async function saveOrderDataToFirebase(orderData, userID) {
         const userDocRef = doc(db, `customers/${userID}`);
         const ordersCollectionRef = collection(userDocRef, 'orders');
 
-        setDoc(userDocRef, {}, { merge: true })
-            .then(() => addDoc(ordersCollectionRef, orderData))
-            .then(() => {
-                // Deduct the ingredients here
-                return fetch('/deductIngredients', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({ cartItems: cartItemsConverted })
-                });
-            })
-            .then(response => response.json())
-            .then(data => {
-                console.log(data.message);
-            })
-            .catch(error => {
-                console.error('Error deducting ingredients:', error);
+        try {
+            await setDoc(userDocRef, {}, { merge: true });
+            await addDoc(ordersCollectionRef, orderData);
+
+            // Deduct the ingredients here
+            const response = await fetch('/deductIngredients', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ cartItems: cartItemsConverted })
             });
+
+            const data = await response.json();
+            console.log(data.message);
+
+            // Update branch sales
+            const branchDocRef = doc(db, 'branches', branch);
+            const branchDoc = await getDoc(branchDocRef);
+
+            if (branchDoc.exists()) {
+                const branchData = branchDoc.data();
+                const currentTotalSales = branchData.totalSales || 0;
+                const newTotalSales = currentTotalSales + orderAmount;
+
+                await updateDoc(branchDocRef, { totalSales: newTotalSales });
+            } else {
+                await setDoc(branchDocRef, { totalSales: orderAmount });
+            }
+
+            // Update detailed sales data
+            await updateSalesData(branch, orderAmount);
+        } catch (error) {
+            console.error('Error processing order:', error);
+        }
+    }
+
+    // Function to update detailed sales data
+    async function updateSalesData(branch, orderAmount) {
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = now.getMonth() + 1; // getMonth() returns 0-11
+        const day = now.getDate();
+        const week = getWeekOfYear(now);
+        const quarter = Math.floor((month - 1) / 3) + 1;
+
+        const salesCollectionRef = collection(db, `branches/${branch}/sales`);
+
+        await updateSalesRecord(salesCollectionRef, `${year}`, orderAmount);
+        await updateSalesRecord(salesCollectionRef, `${year}-Q${quarter}`, orderAmount);
+        await updateSalesRecord(salesCollectionRef, `${year}-${month}`, orderAmount);
+        await updateSalesRecord(salesCollectionRef, `${year}-W${week}`, orderAmount);
+        await updateSalesRecord(salesCollectionRef, `${year}-${month}-${day}`, orderAmount);
+    }
+
+    // Function to get the week of the year
+    function getWeekOfYear(date) {
+        const start = new Date(date.getFullYear(), 0, 1);
+        const diff = date - start + (start.getTimezoneOffset() - date.getTimezoneOffset()) * 60 * 1000;
+        const oneWeek = 7 * 24 * 60 * 60 * 1000;
+        return Math.floor(diff / oneWeek) + 1;
+    }
+
+    // Function to update a specific sales record
+    async function updateSalesRecord(salesCollectionRef, period, amount) {
+        const periodDocRef = doc(salesCollectionRef, period);
+        const periodDoc = await getDoc(periodDocRef);
+
+        if (periodDoc.exists()) {
+            const periodData = periodDoc.data();
+            const currentTotalSales = periodData.totalSales || 0;
+            const newTotalSales = currentTotalSales + amount;
+
+            await updateDoc(periodDocRef, { totalSales: newTotalSales });
+        } else {
+            await setDoc(periodDocRef, { totalSales: amount, timestamp: serverTimestamp() });
+        }
     }
 
     // Function to process COD transactions
@@ -98,6 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+
     // Fetch the latest order and update the DOM
     onAuthStateChanged(auth, (user) => {
         if (user) {
@@ -162,4 +221,3 @@ document.addEventListener('DOMContentLoaded', () => {
         processCODTransaction();
     }
 });
-
