@@ -51,11 +51,11 @@ router.post("/", async (req, res) => {
 
             if (ingredient.uom === 'Milliliters' && inventoryData.uom === 'Liters') {
                 requiredAmount = requiredAmount / 1000; // Convert to Liters
-            } else if (ingredient.uom === 'Grams' && inventoryData.uom === 'Kilogram') {
+            } else if (ingredient.uom === 'Grams' && inventoryData.uom === 'Kilograms') {
                 requiredAmount = requiredAmount / 1000; // Convert to Kilograms
             } else if (inventoryData.uom === 'Milliliters' && ingredient.uom === 'Liters') {
                 requiredAmount = requiredAmount * 1000; // Convert to Milliliters
-            } else if (inventoryData.uom === 'Grams' && ingredient.uom === 'Kilogram') {
+            } else if (inventoryData.uom === 'Grams' && ingredient.uom === 'Kilograms') {
                 requiredAmount = requiredAmount * 1000; // Convert to Grams
             }
 
