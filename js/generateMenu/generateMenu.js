@@ -34,9 +34,9 @@ function generateListItems(category) {
                         <h6 id="product-price" class="font-extrabold font-sans text-sm sm:text-lg leading-6 sm:leading-8" style="color: #f97316;">₱${menuData.price}</h6>
                         <button class="ml-2 w-20 sm:w-24 bg-yellow-500 text-white rounded-lg text-sm sm:text-lg font-extrabold font-serif hover:bg-blue-500 hover:text-black buy-now-button">Buy Now</button>
                     </div>
-                    <dd id="product-description" class="px-3 py-2 mb-auto mt-1 sm:mt-2 text-xs sm:text-sm text-gray-500">
-                        ${menuData.description}
-                    </dd>
+                    <div class="flex items-center justify-center mt-2 mb-4">
+                        <button class="product-description-button whitespace-nowrap center w-56 sm:w-24 bg-yellow-500 text-white rounded-lg text-sm sm:text-lg font-extrabold font-serif hover:bg-blue-500 hover:text-black" data-description="${menuData.description}">Product Description</button>
+                    </div>
                     <div class="flex items-center justify-center mt-1 sm:mt-2">
                         <button class="ml-2 mr-1 w-full sm:w-full bg-green-500 text-white rounded-lg text-sm sm:text-lg font-extrabold font-serif mb-1 sm:mb-2 hover:bg-blue-500 hover:text-black add-to-cart-button flex items-center justify-center">
                             <svg xmlns="http://www.w3.org/2000/svg" class="mr-1 sm:mr-2 h-5 sm:h-6 w-5 sm:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -53,11 +53,18 @@ function generateListItems(category) {
             // Attach event listeners
             const addToCartButton = itemContainer.querySelector('.add-to-cart-button');
             const buyNowButton = itemContainer.querySelector('.buy-now-button');
+            const descriptionButton = itemContainer.querySelector('.product-description-button');
 
             addToCartButton.addEventListener('click', addToCart);
             buyNowButton.addEventListener('click', async () => {
                 console.log('Buy Now clicked for menu ID:', doc.id); // Check menu ID
                 await handleBuyNow(menuData);
+            });
+
+            descriptionButton.addEventListener('click', () => {
+                const description = descriptionButton.getAttribute('data-description');
+                document.getElementById('modal-description').textContent = description;
+                document.getElementById('description-modal').classList.remove('hidden');
             });
         });
     });
@@ -150,4 +157,24 @@ async function handleBuyNow(menuData) {
      }
 }
 
+document.getElementById('close-modal').addEventListener('click', function() {
+    document.getElementById('description-modal').classList.add('hidden');
+});
+
 export { generateListItems };
+
+// Modal pop-up
+const modalHTML = `
+<div id="description-modal" class="fixed inset-0 hidden z-50 overflow-y-auto bg-black bg-opacity-50">
+    <div class="flex items-center justify-center min-h-screen">
+        <div class="bg-white rounded-lg p-4 shadow-lg relative">
+            <button id="close-modal" class="absolute top-2 right-2 text-gray-500 hover:text-gray-700">&times;</button>
+            <h2 class="text-xl font-bold mb-4">Product Description</h2>
+            <p id="modal-description" class="text-gray-700"></p>
+        </div>
+    </div>
+</div>
+`;
+
+// Append modal HTML to the body
+document.body.insertAdjacentHTML('beforeend', modalHTML);
