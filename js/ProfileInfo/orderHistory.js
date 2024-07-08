@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         allOrders = [];
         ordersSnapshot.forEach((doc) => {
             const orderData = { id: doc.id, ...doc.data() };
-            if (orderData.orderStatus.toLowerCase() === 'complete' || orderData.orderStatus.toLowerCase() === 'received') {
+            if (orderData.orderStatus.toLowerCase() === 'delivered' || orderData.orderStatus.toLowerCase() === 'complete' || orderData.orderStatus.toLowerCase() === 'received') {
                 allOrders.push(orderData);
             }
         });
