@@ -6,11 +6,13 @@ const {
   Filter,
 } = require("firebase-admin/firestore");
 const { getAuth } = require("firebase-admin/auth");
-// Development
-const serviceAccount = require("../../firebaseSA.json");
-// Production
 
-// let serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
+// variable for production/development mode
+const serviceAccount =
+  process.env.NODE_ENV === "production"
+    ? JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT)
+    : require("../../firebaseSA.json");
+
 require("dotenv").config({ path: "/etc/secrets/algolia_keys.env" });
 
 const admin = require("firebase-admin");
@@ -47,11 +49,9 @@ router.post("/", async (req, res) => {
       const ingredientSnapshot = await ingredientQuery.get();
 
       if (ingredientSnapshot.empty) {
-        return res
-          .status(404)
-          .json({
-            message: `Ingredient ${ingredient.ingredientsName} not found in inventory`,
-          });
+        return res.status(404).json({
+          message: `Ingredient ${ingredient.ingredientsName} not found in inventory`,
+        });
       }
 
       const ingredientDoc = ingredientSnapshot.docs[0];
@@ -85,12 +85,10 @@ router.post("/", async (req, res) => {
       );
 
       if (remainingAmount < 0) {
-        return res
-          .status(200)
-          .json({
-            status: "out_of_stock",
-            message: `${menuData.menuName} is out of stock`,
-          });
+        return res.status(200).json({
+          status: "out_of_stock",
+          message: `${menuData.menuName} is out of stock`,
+        });
       }
     }
 
