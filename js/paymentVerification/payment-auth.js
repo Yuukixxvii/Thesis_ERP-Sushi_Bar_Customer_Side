@@ -11,6 +11,7 @@ import {
   limit,
   getDocs,
   serverTimestamp,
+  Timestamp,
   getDoc,
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import {
@@ -176,6 +177,25 @@ document.addEventListener("DOMContentLoaded", () => {
     onAuthStateChanged(auth, (user) => {
       const orderStatus = `Not yet ready for ${orderType}`;
       const assignedDriver = "none";
+      // Convert date and time strings into a single JavaScript Date object
+      const fullDate = new Date(`${wantedDate} ${wantedTime}`);
+      const fireStoreTimestamp = Timestamp.fromDate(fullDate);
+
+      // Convert Firestore Timestamp to JavaScript Date object
+      const dateObject = fireStoreTimestamp.toDate();
+      // THis is for wantedDateString
+      const options = {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        hour: "numeric",
+        minute: "numeric",
+        hour12: true, // This will make it 12-hour format with AM/PM
+      };
+
+      const formattedDate = new Intl.DateTimeFormat("en-US", options).format(
+        dateObject
+      );
 
       const orderData = {
         billingName: name,
@@ -196,6 +216,8 @@ document.addEventListener("DOMContentLoaded", () => {
         customerID: user.uid,
         referenceNumber: referenceNumber,
         createdAt: serverTimestamp(),
+        wantedDateTimestamp: fireStoreTimestamp,
+        wantedDateString: formattedDate,
       };
 
       if (user) {
@@ -237,6 +259,28 @@ document.addEventListener("DOMContentLoaded", () => {
       fetch(`/getPaymentIntent/${paymentIntentID}`)
         .then((response) => response.json())
         .then((response) => {
+          // Convert date and time strings into a single JavaScript Date object
+          const fullDate = new Date(`${wantedDate} ${wantedTime}`);
+          const fireStoreTimestamp = Timestamp.fromDate(fullDate);
+
+          // Convert Firestore Timestamp to JavaScript Date object
+          const dateObject = fireStoreTimestamp.toDate();
+
+          // THis is for wantedDateString
+          const options = {
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+            hour: "numeric",
+            minute: "numeric",
+            hour12: true, // This will make it 12-hour format with AM/PM
+          };
+
+          const formattedDate = new Intl.DateTimeFormat(
+            "en-US",
+            options
+          ).format(dateObject);
+
           const orderData = {
             paymentID: response.paymentID,
             billingName: response.billingName,
@@ -257,6 +301,8 @@ document.addEventListener("DOMContentLoaded", () => {
             referenceNumber: referenceNumber,
             customerID: user.uid,
             createdAt: serverTimestamp(),
+            wantedDateTimestamp: fireStoreTimestamp,
+            wantedDateString: formattedDate,
           };
           if (user) {
             saveOrderDataToFirebase(orderData, "paidOrders");
