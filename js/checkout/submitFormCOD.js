@@ -1,120 +1,125 @@
-import { formatTimeTo12Hour } from './submitForm.js';
+import { formatTimeTo12Hour } from "./submitForm.js";
 
 function submitFormCOD() {
-    const form = document.querySelector("form");
-    form.addEventListener("submit", (event) => {
-        event.preventDefault();
-        // Full total of order
-        const totalAmount = parseFloat(localStorage.getItem("cartTotal"));
-        if (totalAmount <= 0) {
-            alert("You can't checkout if you did not add anything to the cart!")
-            return;
-        }
+  const form = document.querySelector("form");
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    // Full total of order
+    const totalAmount = parseFloat(localStorage.getItem("cartTotal"));
+    if (totalAmount <= 0) {
+      alert("You can't checkout if you did not add anything to the cart!");
+      return;
+    }
 
-        // form fields
-        const firstName = document.getElementById("firstName").value;
-        const lastName = document.getElementById("lastName").value;
-        const email = document.getElementById("email").value;
-        const phoneNumber = document.getElementById("phoneNumber").value;
-        const fullAddress = document.getElementById("fullAddress").value;
-        const pinAddress = document.getElementById("pinAddress").value;
-        const date = document.getElementById("date-picker").value;
-        const timeValue = document.getElementById("time").value;
+    if (totalAmount >= 999999) {
+      alert("Order amount exceeded, enter a valid amount");
+      return;
+    }
 
-        const time = formatTimeTo12Hour(timeValue);
+    // form fields
+    const firstName = document.getElementById("firstName").value;
+    const lastName = document.getElementById("lastName").value;
+    const email = document.getElementById("email").value;
+    const phoneNumber = document.getElementById("phoneNumber").value;
+    const fullAddress = document.getElementById("fullAddress").value;
+    const pinAddress = document.getElementById("pinAddress").value;
+    const date = document.getElementById("date-picker").value;
+    const timeValue = document.getElementById("time").value;
 
-        // checkbox
-        const deliveryCheckbox = document.getElementById("deliveryCheckbox");
-        let selectedOption = "";
+    const time = formatTimeTo12Hour(timeValue);
 
-        if (deliveryCheckbox.checked) {
-            selectedOption = deliveryCheckbox.value;
-        }
-        const useOtherAddressCheckbox = document.getElementById('useOtherAddress');
+    // checkbox
+    const deliveryCheckbox = document.getElementById("deliveryCheckbox");
+    let selectedOption = "";
 
-        let addressToUse = fullAddress;
+    if (deliveryCheckbox.checked) {
+      selectedOption = deliveryCheckbox.value;
+    }
+    const useOtherAddressCheckbox = document.getElementById("useOtherAddress");
 
-        if (useOtherAddressCheckbox.checked) {
-            const streetAddress = document.getElementById("streetAddress").value;
-            const barangay = document.getElementById("barangay").value;
-            const city = document.getElementById("city").value;
-            const province = document.getElementById("province").value;
+    let addressToUse = fullAddress;
 
-            addressToUse = `${streetAddress}, ${barangay}, ${city}, ${province}`;
-        }
+    if (useOtherAddressCheckbox.checked) {
+      const streetAddress = document.getElementById("streetAddress").value;
+      const barangay = document.getElementById("barangay").value;
+      const city = document.getElementById("city").value;
+      const province = document.getElementById("province").value;
 
-        // selected branch
-        const selectBranch = document.getElementById('branch');
-        const selectedBranch = selectBranch.value;
+      addressToUse = `${streetAddress}, ${barangay}, ${city}, ${province}`;
+    }
 
-        // Get the voucher discount from localStorage
-        let voucherDiscount = parseFloat(localStorage.getItem("voucherDiscount")) || 0;
+    // selected branch
+    const selectBranch = document.getElementById("branch");
+    const selectedBranch = selectBranch.value;
 
-        // GET THE CART ITEMS FROM LOCAL STORAGE
-        const deliveryFee = parseFloat(localStorage.getItem("deliveryFee")) || 0;
+    // Get the voucher discount from localStorage
+    let voucherDiscount =
+      parseFloat(localStorage.getItem("voucherDiscount")) || 0;
 
-        // get the cart items (json format)
-        const cartItemsJSON = localStorage.getItem("cartItems");
-        // Convert to an object
-        const cartItemsConverted = JSON.parse(cartItemsJSON);
+    // GET THE CART ITEMS FROM LOCAL STORAGE
+    const deliveryFee = parseFloat(localStorage.getItem("deliveryFee")) || 0;
 
-        fetch("/processCOD", {
-            method: "POST",
-            body: JSON.stringify({
-                // Pass over the values
-                firstName,
-                lastName,
-                email,
-                phoneNumber,
-                deliveryFee,
-                cartItemsConverted,
-                voucherDiscount,  // Include the voucher discount
-                fullAddress: addressToUse,
-                pinAddress,
-                time,
-                selectedBranch,
-                selectedOption,
-                date,
-                totalAmount
+    // get the cart items (json format)
+    const cartItemsJSON = localStorage.getItem("cartItems");
+    // Convert to an object
+    const cartItemsConverted = JSON.parse(cartItemsJSON);
 
-            }),
-            headers: {
-                "Content-Type": "application/json",
-            }
-        })
-        .then(response => response.json())
-        .then((data) => {
-            // set to local storage
-            localStorage.setItem("name", data.name);
-            localStorage.setItem("billingEmail", email);
-            localStorage.setItem('phoneNumber', phoneNumber);
-            localStorage.setItem("paymentMethod", data.paymentMethod);
-            localStorage.setItem("paymentStatus", data.paymentStatus);
-            localStorage.setItem("paidAtDate", data.paidAtDate);
-            localStorage.setItem("codTransaction", true);
-            // newly added
-            localStorage.setItem('fullAddress', addressToUse);
-            localStorage.setItem('branch', selectedBranch);
-            localStorage.setItem('wantedTime', time);
-            localStorage.setItem('wantedDate', date);
-            localStorage.setItem('orderType', selectedOption);
-            localStorage.setItem('referenceNumber', data.referenceNumber);
+    fetch("/processCOD", {
+      method: "POST",
+      body: JSON.stringify({
+        // Pass over the values
+        firstName,
+        lastName,
+        email,
+        phoneNumber,
+        deliveryFee,
+        cartItemsConverted,
+        voucherDiscount, // Include the voucher discount
+        fullAddress: addressToUse,
+        pinAddress,
+        time,
+        selectedBranch,
+        selectedOption,
+        date,
+        totalAmount,
+      }),
+      headers: {
+        "Content-Type": "application/json",
+      },
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        // set to local storage
+        localStorage.setItem("name", data.name);
+        localStorage.setItem("billingEmail", email);
+        localStorage.setItem("phoneNumber", phoneNumber);
+        localStorage.setItem("paymentMethod", data.paymentMethod);
+        localStorage.setItem("paymentStatus", data.paymentStatus);
+        localStorage.setItem("paidAtDate", data.paidAtDate);
+        localStorage.setItem("codTransaction", true);
+        // newly added
+        localStorage.setItem("fullAddress", addressToUse);
+        localStorage.setItem("branch", selectedBranch);
+        localStorage.setItem("wantedTime", time);
+        localStorage.setItem("wantedDate", date);
+        localStorage.setItem("orderType", selectedOption);
+        localStorage.setItem("referenceNumber", data.referenceNumber);
 
-            // if there is payment intent id, remove it since this is cod transaction
-            localStorage.removeItem("paymentIntentID");
-            // change value of cartTotal
-            localStorage.removeItem("cartTotal");
-            localStorage.setItem('cartTotal', data.orderAmount);
+        // if there is payment intent id, remove it since this is cod transaction
+        localStorage.removeItem("paymentIntentID");
+        // change value of cartTotal
+        localStorage.removeItem("cartTotal");
+        localStorage.setItem("cartTotal", data.orderAmount);
 
-            // needs to set the local storage first before redirect.
-            setTimeout(() => {
-                window.location.href ='/paymentSuccessful.html';
-            }, 1000)
-        })
-        .catch((error) => {
-            console.log(error);
-        })
-    });
+        // needs to set the local storage first before redirect.
+        setTimeout(() => {
+          window.location.href = "/paymentSuccessful.html";
+        }, 1000);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  });
 }
 
 export { submitFormCOD };

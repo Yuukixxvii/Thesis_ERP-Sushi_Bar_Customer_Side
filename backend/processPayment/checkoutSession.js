@@ -96,7 +96,7 @@ router.post("/", async (req, res) => {
       data: {
         attributes: {
           billing: {
-            name: requestBody.firstName + requestBody.lastName,
+            name: `${requestBody.firstName} ${requestBody.lastName}`,
             email: requestBody.email,
             phone: requestBody.phoneNumber,
           },
