@@ -197,14 +197,20 @@
         </button>
     </nav>
     
-    <div class="alert text-green-800 bg-green-200 hidden opacity-0 w-full max-w-xs mx-auto p-4 rounded-md shadow-md flex items-center" role="alert" id="successNotif">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2">
+   
+
+<!-- Success Notification Modal -->
+<!-- Main Cart Success Notification -->
+<div id="cart-success-notif" class="success-modal hidden opacity-0 fixed inset-0 flex items-center justify-center z-50 w-full h-full bg-black/50 transition-opacity duration-300 ease-in-out">
+    <div class="flex items-center justify-center bg-white p-4 rounded-md shadow-md">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-green-500 mr-2">
             <polyline points="20 6 9 17 4 12"></polyline>
         </svg>
-        <p id="successText">User successfully added!</p>
+        <p id="cart-success-text">Item successfully added to cart!</p>
     </div>
-    
-    <!-- Modal -->
+</div>
+
+
     <!-- Modal -->
 <div id="description-modal" class="fixed inset-0 hidden z-50 overflow-y-auto bg-black bg-opacity-50 flex justify-center">
     <div class="flex items-center justify-between min-h-screen w-96">
@@ -214,9 +220,56 @@
             <p id="modal-description" class="text-gray-700"></p>
         </div>
     </div>
+</div>                       
+
+<!-- Product Overview Modal -->
+<div id="product-overview-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 hidden">
+    <div class="bg-white rounded-lg p-6 w-full max-w-lg relative flex flex-col items-center">
+        <!-- Close Button -->
+        <button id="close-overview-modal" class="absolute top-3 right-3 text-black hover:text-red-500">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+        </button>
+        
+        <!-- Modal Content -->
+        <div class="flex flex-col sm:flex-row items-center w-full">
+            <!-- Product Image -->
+            <div class="w-full sm:w-1/2 mb-4 sm:mb-0">
+                <img id="modal-product-image" src="" alt="Product Image" class="w-full h-auto object-cover rounded-lg shadow-md">
+            </div>
+            <div class="w-full sm:w-1/2 sm:pl-4">
+                <!-- Product Name -->
+                <h3 id="modal-product-name" class="text-lg sm:text-xl font-bold text-gray-800 mb-2">Product Name</h3>
+                <!-- Product Price -->
+                <p id="modal-product-price" class="text-orange-600 text-lg sm:text-2xl font-extrabold mb-2">₱0.00</p>
+                <!-- Product Description -->
+                <p id="modal-product-description" class="text-gray-700 text-sm sm:text-md leading-relaxed mb-4">Product Description</p>
+                <!-- Action Buttons -->
+                <div class="flex space-x-2">
+                    <button id="modal-add-to-cart-button" class="flex-1 bg-green-500 text-white rounded-lg px-4 py-2 font-semibold hover:bg-green-700">
+                        Add to Cart
+                    </button>
+                    <button id="modal-buy-now-button" class="flex-1 bg-yellow-500 text-white rounded-lg px-4 py-2 font-semibold hover:bg-yellow-700">
+                        Buy Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 
-                                    
+
+<!-- Product Overview Success Notification -->
+<div id="overview-success-notif" class="success-modal hidden opacity-0 fixed inset-0 flex items-center justify-center z-50 w-full h-full bg-black/50 transition-opacity duration-300 ease-in-out">
+    <div class="flex items-center justify-center bg-white p-4 rounded-md shadow-md">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-green-500 mr-2">
+            <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <p id="overview-success-text">Item successfully added from product overview!</p>
+    </div>
+</div>
+
 <section id="PURE CALIFORNIA MAKI" class="category-section py-4 bg-gray-200" x-show="activeCategory === 'PURE CALIFORNIA MAKI'">
     <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <h2 class="category-title font-manrope font-bold font-serif italic text-2xl sm:text-3xl lg:text-3xl text-yellow-500 text-center mb-6 sm:mb-6">
@@ -620,7 +673,31 @@
     </div>
   </footer>
 <script>
-    
+// Function to show the success notification
+function showSuccessNotif(message) {
+    var notif = document.getElementById('successNotif');
+    var notifText = document.getElementById('successText');
+
+    // Set the notification message
+    notifText.innerText = message;
+
+    // Show the notification
+    notif.classList.remove('hidden', 'opacity-0');
+    notif.classList.add('opacity-100');
+
+    // Hide the notification after 3 seconds
+    setTimeout(function() {
+        notif.classList.add('opacity-0');
+        setTimeout(function() {
+            notif.classList.add('hidden');
+        }, 300); // Match this duration with the transition duration
+    }, 3000);
+}
+
+// Example usage
+// Trigger the refresh modal before showing the add-to-cart notification
+
+
 </script>
 <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.4.2/dist/cdn.min.js" defer></script>               
 <script src="../js/addToCart/cartFunctions.js" defer></script>

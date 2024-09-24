@@ -25,13 +25,13 @@ function generateListItems(category) {
             itemContainer.setAttribute("data-menu-id", doc.id); // Set the data-menu-id attribute
 
             itemContainer.innerHTML = `
-                <div id="product-image" class="relative w-full overflow-hidden aspect-square">
-                    <img src="${menuData.menuImageURL}" alt="" class="w-full h-auto object-cover">
+                <div class="relative w-full overflow-hidden aspect-square">
+                    <img src="${menuData.menuImageURL}" alt="" class="w-full h-auto object-cover product-image">
                 </div>
                 <div class="mt-3 bg-gray-300 border-t-2 border-gray-400 hover:border-yellow-500">
-                    <dt id="product-name" class="font-bold text-sm sm:text-md text-center leading-6 sm:leading-8 text-black transition-all duration-500">${menuData.menuName}</dt>
+                    <dt class="font-bold text-sm sm:text-md text-center leading-6 sm:leading-8 text-black transition-all duration-500">${menuData.menuName}</dt>
                     <div class="flex items-center justify-center mt-1 sm:mt-2">
-                        <h6 id="product-price" class="font-extrabold font-sans text-sm sm:text-lg leading-6 sm:leading-8" style="color: #f97316;">₱${menuData.price}</h6>
+                        <h6 class="font-extrabold font-sans text-sm sm:text-lg leading-6 sm:leading-8" style="color: #f97316;">₱${menuData.price}</h6>
                         <button class="ml-2 w-20 sm:w-24 bg-yellow-500 text-white rounded-lg text-sm sm:text-lg font-extrabold font-serif hover:bg-blue-500 hover:text-black buy-now-button">Buy Now</button>
                     </div>
                     <div class="flex items-center justify-center mt-2 mb-4">
@@ -54,8 +54,9 @@ function generateListItems(category) {
             const addToCartButton = itemContainer.querySelector('.add-to-cart-button');
             const buyNowButton = itemContainer.querySelector('.buy-now-button');
             const descriptionButton = itemContainer.querySelector('.product-description-button');
+            const productImage = itemContainer.querySelector('.product-image');
 
-            addToCartButton.addEventListener('click', addToCart);
+            addToCartButton.addEventListener('click', (event) => addToCart(event, menuData));
             buyNowButton.addEventListener('click', async () => {
                 console.log('Buy Now clicked for menu ID:', doc.id); // Check menu ID
                 await handleBuyNow(menuData);
@@ -66,16 +67,40 @@ function generateListItems(category) {
                 document.getElementById('modal-description').textContent = description;
                 document.getElementById('description-modal').classList.remove('hidden');
             });
+
+            // Open modal on image click
+            productImage.addEventListener('click', () => {
+                // Populate modal with product details
+                document.getElementById('modal-product-image').src = menuData.menuImageURL;
+                document.getElementById('modal-product-name').textContent = menuData.menuName;
+                document.getElementById('modal-product-price').textContent = `₱${menuData.price}`;
+                document.getElementById('modal-product-description').textContent = menuData.description;
+
+                // Show the modal
+                document.getElementById('product-overview-modal').classList.remove('hidden');
+
+                // Set up the 'Add to Cart' and 'Buy Now' buttons in modal
+                document.getElementById('modal-add-to-cart-button').onclick = () => addToCart({ target: document.getElementById('modal-add-to-cart-button') }, menuData);
+                document.getElementById('modal-buy-now-button').onclick = async () => {
+                    console.log('Buy Now clicked for menu ID:', doc.id); // Check menu ID
+                    await handleBuyNow(menuData);
+                };
+            });
         });
     });
 }
 
-async function addToCart(event) {
-    const productCard = event.target.closest('a');
-    const productName = productCard.querySelector('#product-name').textContent;
-    const productPrice = productCard.querySelector('#product-price').textContent.replace('₱', '');
-    const productImage = productCard.querySelector('img').src;
-    const menuId = productCard.dataset.menuId;
+// Close modal when clicking the 'X' button
+document.getElementById('close-overview-modal').addEventListener('click', () => {
+    document.getElementById('product-overview-modal').classList.add('hidden');
+});
+
+
+async function addToCart(event, menuData) {
+    const productName = menuData.menuName;
+    const productPrice = menuData.price;
+    const productImage = menuData.menuImageURL;
+    const menuId = menuData.id;
 
     try {
         // Check if menu item is available
@@ -114,11 +139,20 @@ async function addToCart(event) {
         renderCartItems();
         updateCartCount();
         localStorage.setItem('cartItems', JSON.stringify(cartItems));
-        successNotif('Item added to cart!');
+        if (event.target.closest('#product-overview-modal')) {
+            successNotifOverview(); // Show notification for product overview
+        } else {
+            successNotifCart(); // Show notification for main cart
+        }
     } catch (error) {
         console.error('Error adding to cart:', error);
     }
 }
+document.getElementById('modal-add-to-cart-button').onclick = () => {
+    addToCart({ target: document.getElementById('modal-add-to-cart-button') }, menuData);
+};
+
+
 
 async function handleBuyNow(menuData) {
     const menuId = menuData.id;
@@ -178,3 +212,29 @@ const modalHTML = `
 
 // Append modal HTML to the body
 document.body.insertAdjacentHTML('beforeend', modalHTML);
+
+function showNotification(notifId, textId, message) {
+    const notif = document.getElementById(notifId);
+    const text = document.getElementById(textId);
+    text.textContent = message;
+    
+    notif.classList.remove('hidden');
+    notif.classList.remove('opacity-0');
+    notif.classList.add('opacity-100');
+
+    setTimeout(() => {
+        notif.classList.remove('opacity-100');
+        notif.classList.add('opacity-0');
+        setTimeout(() => notif.classList.add('hidden'), 300); // Hide after fade-out transition
+    }, 3000); // Show for 3 seconds
+}
+
+// Call this function for cart success notification
+function successNotifCart() {
+    showNotification('cart-success-notif', 'cart-success-text', 'Item added to cart!');
+}
+
+// Call this function for product overview success notification
+function successNotifOverview() {
+    showNotification('overview-success-notif', 'overview-success-text', 'Item added from product overview!');
+}

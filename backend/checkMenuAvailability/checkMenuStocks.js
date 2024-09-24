@@ -2,10 +2,10 @@ const { initializeApp, applicationDefault } = require('firebase-admin/app');
 const { getFirestore, Timestamp, FieldValue, Filter } = require('firebase-admin/firestore');
 const { getAuth } = require('firebase-admin/auth');
 // Development
-// const serviceAccount = require("../../firebaseSA.json");
+const serviceAccount = require("../../firebaseSA.json");
 // Production
 
-let serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
+// let serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
 require('dotenv').config({ path: '/etc/secrets/algolia_keys.env' });
 
 const admin = require("firebase-admin");
