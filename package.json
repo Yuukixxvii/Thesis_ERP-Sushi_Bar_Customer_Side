@@ -6,7 +6,8 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "tailwind": "npx tailwindcss -i ./css/input.css -o ./css/output.css --watch",
-    "start": "nodemon ./backend/server.js"
+    "start": "nodemon ./backend/server.js",
+    "github": "git add . && git commit . && git push origin Rhod"
   },
   "keywords": [],
   "author": "",
