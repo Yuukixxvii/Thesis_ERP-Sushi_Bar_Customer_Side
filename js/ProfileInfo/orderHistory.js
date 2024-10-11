@@ -12,13 +12,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   const ordersContainer = document.getElementById("order-history-tbody");
   const modal = document.getElementById("order-details-modal");
   const closeModalButton = document.getElementById("close-modal");
-  const searchInput = document.getElementById("search-input");
-  const previousPageButton = document.getElementById("previous-page");
-  const nextPageButton = document.getElementById("next-page");
 
   let currentPage = 1;
-  const ordersPerPage = 4;
-  let filteredOrders = [];
+  const ordersPerPage = 5;
   let selectedRating = null;
   // Combine both results
   let allOrders = [];
@@ -146,30 +142,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   closeModalButton.addEventListener("click", () => {
     modal.classList.add("hidden");
-  });
-
-  previousPageButton.addEventListener("click", () => {
-    if (currentPage > 1) {
-      currentPage--;
-      renderOrders(filteredOrders, currentPage, ordersPerPage);
-    }
-  });
-
-  nextPageButton.addEventListener("click", () => {
-    const totalPages = Math.ceil(filteredOrders.length / ordersPerPage);
-    if (currentPage < totalPages) {
-      currentPage++;
-      renderOrders(filteredOrders, currentPage, ordersPerPage);
-    }
-  });
-
-  searchInput.addEventListener("input", () => {
-    const searchTerm = searchInput.value.toLowerCase();
-    filteredOrders = allOrders.filter((order) =>
-      order.referenceNumber.toLowerCase().includes(searchTerm)
-    );
-    currentPage = 1;
-    renderOrders(filteredOrders, currentPage, ordersPerPage);
   });
 
   await onAuthStateChanged(auth, async (user) => {

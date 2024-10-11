@@ -5,7 +5,7 @@ import {
   updateDoc,
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-import { db } from "../../firebaseconfig.js";
+import { db, auth } from "../../firebaseconfig.js";
 
 export async function markOrderAsReceived(orderId, user) {
   const userDetails = auth.currentUser;

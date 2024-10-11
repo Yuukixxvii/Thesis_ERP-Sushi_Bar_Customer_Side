@@ -6,27 +6,16 @@ import { updatePagination } from "./updatePagination.js";
 
 export function renderOrders(filteredOrders, currentPage, ordersPerPage, user) {
   const ordersContainer = document.getElementById("order-history-tbody");
-
+  ordersContainer.innerHTML = ""; // Clear the container before rendering
   const startIndex = (currentPage - 1) * ordersPerPage;
   const endIndex = startIndex + ordersPerPage;
   const ordersToDisplay = filteredOrders.slice(startIndex, endIndex);
 
   ordersToDisplay.forEach((orderData) => {
-    const orderRow = document.querySelector(
-      `[data-order-id='${orderData.id}']`
-    );
-
-    // Check if the order row already exists
-    if (orderRow) {
-      // Update the existing row
-      orderRow.innerHTML = orderHistoryTableData(orderData);
-    } else {
-      // Create a new row if it doesn't exist
-      const newRow = document.createElement("tr");
-      newRow.setAttribute("data-order-id", orderData.id);
-      newRow.innerHTML = orderHistoryTableData(orderData);
-      ordersContainer.appendChild(newRow);
-    }
+    const newRow = document.createElement("tr");
+    newRow.setAttribute("data-order-id", orderData.id);
+    newRow.innerHTML = orderHistoryTableData(orderData);
+    ordersContainer.appendChild(newRow);
   });
 
   // Re-attach event listeners after rendering

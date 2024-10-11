@@ -1,28 +1,6 @@
-const { initializeApp, applicationDefault } = require("firebase-admin/app");
-const {
-  getFirestore,
-  Timestamp,
-  FieldValue,
-  Filter,
-} = require("firebase-admin/firestore");
-const { getAuth } = require("firebase-admin/auth");
-
-// variable for production/development mode
-const serviceAccount =
-  process.env.NODE_ENV === "production"
-    ? JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT)
-    : require("../../firebaseSA.json");
-
 require("dotenv").config({ path: "/etc/secrets/algolia_keys.env" });
 
-const admin = require("firebase-admin");
-
-admin.initializeApp({
-  credential: admin.credential.cert(serviceAccount),
-});
-
-const db = getFirestore();
-db.settings({ ignoreUndefinedProperties: true });
+const { db } = require("../firebaseAdmin.js");
 
 const express = require("express");
 const router = express.Router();
