@@ -35,9 +35,10 @@
 
     <script>
       const FIXED_SPEED_KMH = 30; // Assumed speed for ETA calculations
+      const ZOOM_LEVEL = 16; // Desired zoom level for tracking the rider
 
       // Initialize the map
-      var map = L.map("map").setView([10.3142, 120.956], 12); // Default center
+      var map = L.map("map").setView([10.3142, 120.956], ZOOM_LEVEL); // Default center and zoom
 
       // Use OpenStreetMap tiles
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -55,17 +56,17 @@
         .bindPopup("Delivery Location")
         .openPopup();
 
-      // Routing control setup
+      // Routing control setup (No automatic fit of selected routes)
       var routingControl = L.Routing.control({
         waypoints: [
           L.latLng(10.3142, 120.956), // Placeholder initial location
           L.latLng(deliveryLat, deliveryLng),
         ],
         routeWhileDragging: false,
-        fitSelectedRoutes: true, // Fit to bounds
         show: true, // Show route instructions
         addWaypoints: false,
         draggableWaypoints: false,
+        fitSelectedRoutes: false, // Prevent map zooming out on route update
       }).addTo(map);
 
       // Function to update the rider's position and route
@@ -101,8 +102,8 @@
             "Distance to destination: " + distanceInKilometers + " km";
         });
 
-        // Center map on the rider's updated position
-        map.setView([lat, lng], map.getZoom(), { animate: true });
+        // Keep map centered on the rider's location at a constant zoom
+        map.setView([lat, lng], ZOOM_LEVEL, { animate: true });
       }
 
       // Function to handle GPS position updates
