@@ -19,7 +19,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.4.1/css/glide.core.min.css">
     <script src="../js/franchiseJS/franchise.js"></script>
     <script src="../js/homePageJS/toggle.js"></script>
-    <script src="../tailwind.config.js"></script>
     <script type="module" src="../js/ProfileInfo/accounts.js"></script>
     <script type="module" src="../js/ProfileInfo/orderHistory.js"></script>
     <script type="module" src="../js/check-auth.js" defer></script>
@@ -290,7 +289,12 @@
                                 <th scope="col" class="px-4 py-3.5 text-sm font-bold font-sans text-left rtl:text-right text-gray-500 dark:text-gray-400">Payment Method</th>
                                 <th scope="col" class="px-4 py-3.5 text-sm font-bold font-sans text-left rtl:text-right text-gray-500 dark:text-gray-400">Total Amount</th>
                                 <th scope="col" class="px-4 py-3.5 text-sm font-bold font-sans text-left rtl:text-right text-gray-500 dark:text-gray-400">Order Details</th>
+                                <th scope="col" class="px-4 py-3.5 text-sm font-bold font-sans text-left rtl:text-right text-gray-500 dark:text-gray-400">Branch</th>
+                                <th scope="col" class="px-4 py-3.5 text-sm font-bold font-sans text-left rtl:text-right text-gray-500 dark:text-gray-400">Wanted Date</th>
+                                <th scope="col" class="px-4 py-3.5 text-sm font-bold font-sans text-left rtl:text-right text-gray-500 dark:text-gray-400">Wanted Time</th>
                                 <th scope="col" class="px-4 py-3.5 text-sm font-bold font-sans text-left rtl:text-right text-gray-500 dark:text-gray-400">Order Received</th>
+                                <th scope="col" class="px-4 py-3.5 text-sm font-bold font-sans text-left rtl:text-right text-gray-500 dark:text-gray-400">Cancel Order</th>
+
                             </tr>
                         </thead>
                         <tbody id="order-history-tbody" class="bg-white divide-y divide-gray-200 dark:divide-gray-700 dark:bg-gray-900">
@@ -306,18 +310,18 @@
             Page <span class="font-semibold text-lg text-black dark:text-gray-100" id="current-page">1</span> of <span id="total-pages">1</span>
         </div>
         <div class="flex items-center mt-4 gap-x-4 sm:mt-0">
-            <a id="previous-page" class="flex items-center justify-center w-1/2 px-5 py-2 text-sm text-gray-700 capitalize transition-colors duration-200 bg-white border rounded-md sm:w-auto gap-x-2 hover:bg-gray-100 dark:bg-gray-900 dark:text-gray-200 dark:border-gray-700 dark:hover:bg-gray-800">
+            <button id="previous-page" class="flex items-center justify-center w-1/2 px-5 py-2 text-sm text-gray-700 capitalize transition-colors duration-200  border rounded-md sm:w-auto gap-x-2  dark:bg-gray-900 dark:text-gray-200 dark:border-gray-700 dark:hover:bg-gray-800">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 rtl:-scale-x-100">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 15.75L3 12m0 0l3.75-3.75M3 12h18" />
                 </svg>
                 <span>Previous</span>
-            </a>
-            <a id="next-page" class="flex items-center justify-center w-1/2 px-5 py-2 text-sm text-gray-700 capitalize transition-colors duration-200 bg-white border rounded-md sm:w-auto gap-x-2 hover:bg-gray-100 dark:bg-gray-900 dark:text-gray-200 dark:border-gray-700 dark:hover:bg-gray-800">
+            </button>
+            <button id="next-page" class="flex items-center justify-center w-1/2 px-5 py-2 text-sm text-gray-700 capitalize transition-colors duration-200  border rounded-md sm:w-auto gap-x-2 dark:bg-gray-900 dark:text-gray-200 dark:border-gray-700 dark:hover:bg-gray-800">
                 <span>Next</span>
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 rtl:-scale-x-100">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3" />
                 </svg>
-            </a>
+            </button>
         </div>
     </div>
 </section>
@@ -334,7 +338,7 @@
                 </svg>
             </button>
         </div>
-        <div id="order-details-content">
+        <div id="order-details-content" class="max-h-96 overflow-y-auto">
             <!-- Order details will be populated here by JavaScript -->
         </div>
     </div>
@@ -366,7 +370,7 @@
                 <a href="javascript:void(0)" class="transition-colors duration-300 hover:text-emerald-500 focus:text-emerald-600"> Privacy </a>
               </li>
               <li class="mb-2 leading-right-1 mr-2 inline-block">
-                <a href="javascript:void(0)" class="transition-colors duration-300 hover:text-emerald-500 focus:text-emerald-600"> Terms & Conditions </a>
+                <a href="termsAndConditions.html" class="transition-colors duration-300 hover:text-emerald-500 focus:text-emerald-600"> Terms & Conditions </a>
               </li>
             </ul>
           </nav>
@@ -431,6 +435,7 @@
       </div>
     </div>
   </footer>
+  <!-- clipboard component -->
   <script type="module" src="../js/ProfileInfo/generateVoucher.js"></script>
 
   <script>
@@ -478,5 +483,6 @@
         });
     });
     </script>
+       <script src="./node_modules/clipboard/dist/clipboard.min.js"></script>
     </body>             
 </html>

@@ -72,8 +72,8 @@
       </div>
   </nav>
 </header>
-<body class="bg-gray-300">
-  <section class="mt-8 bg-gray-300 antialiased dark:bg-gray-900">
+<body>
+  <section class="bg-gray-300 antialiased dark:bg-gray-900">
     <form action="#" class="mx-auto max-w-screen-xl px-4 2xl:px-0">
         <center>
             <ol class="flex flex-col sm:flex-row w-full max-w-2xl text-center text-sm font-medium text-gray-500 dark:text-gray-400 sm:text-base items-center space-y-4 sm:space-y-0 sm:space-x-6">
@@ -147,11 +147,9 @@
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
                                           </svg>
-                                          
                                     </button>
                                 </div>
                             </div>
-                            
                               <!-- Checkbox for other address -->
                               <div class="flex items-center">
                                   <input type="checkbox" id="useOtherAddress" class="mr-2" />
@@ -232,7 +230,7 @@
                           <form>
                               <label for="pickupTime" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Select Time:</label>
                               <div class="relative max-w-sm">
-                                  <input type="time" id="time" class="bg-gray-50 border leading-none border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" min="09:00" max="17:00" value="00:00" />
+                                  <input type="time" required id="time" class="bg-gray-50 border leading-none border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" min="09:00" max="17:00" value="00:00" />
                               </div>
                           </form>
                       </div>
@@ -264,8 +262,16 @@
                               <dl class="flex items-center justify-between gap-4 py-3">
                                   <dt class="text-base font-bold text-gray-900 dark:text-white">Total</dt>
                                   <dd class="text-base font-bold text-gray-900 dark:text-white" id="total">₱</dd>
+                                  <!-- checkbox for terms and condition -->
                               </dl>
-                          </div>
+                            </div>
+                            <div class="flex items-center mt-4">
+                                    <input id="checked-checkbox" type="checkbox" required value="" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
+                                    <label for="checked-checkbox" class="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">
+                                    I have read and agree to the 
+                                    <a href="termsAndConditions.html" class="text-blue-500 underline">Terms and Conditions</a>.
+                                    </label>
+                            </div>
                       </div>
                       <div class="space-y-3">
                         <button type="submit" id="checkoutBtn" class="flex w-full items-center justify-center rounded-lg bg-gray-300 px-5 py-2.5 text-sm font-extrabold font-serif border-2 border-b-4 border-yellow-500 text-black hover:bg-yellow-700 hover:text-white focus:outline-none focus:ring-4 focus:ring-yellow-400 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">Checkout</button>
@@ -275,7 +281,8 @@
               </div>
           </form>
           <br>
-      </section>  
+      </section>
+
   <footer class="text-white bg-gray-300">
       <div class="pt-4 pb-4 text-sm border-t-2 border-yellow-600 bg-green-600">
         <center><img class="ml-4" src="https://e4dmf5ahtyo.exactdn.com/wp-content/uploads/2020/10/site-logo.png?strip=all&lossy=1&ssl=1" alt=""></center>
@@ -292,7 +299,7 @@
                   <a href="javascript:void(0)" class="transition-colors duration-300 hover:text-emerald-500 focus:text-emerald-600"> Privacy </a>
                 </li>
                 <li class="mb-2 leading-right-1 mr-2 inline-block">
-                  <a href="javascript:void(0)" class="transition-colors duration-300 hover:text-emerald-500 focus:text-emerald-600"> Terms & Conditions </a>
+                    <a href="termsAndConditions.html" class="transition-colors duration-300 hover:text-emerald-500 focus:text-emerald-600"> Terms & Conditions </a>
                 </li>
               </ul>
             </nav>
@@ -357,6 +364,7 @@
         </div>
       </div>
     </footer>
+  
 </body>
 <script type="module" src="../js/checkout/datepickerLogic.js"></script>
 <script type="module" src="../js/checkout/mappingLogic.js"></script>
@@ -694,16 +702,7 @@
         drawer.classList.toggle("block");
     }
 
-    window.addEventListener('scroll', function() {
-        var scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
-        var viewportHeight = window.innerHeight;
-        var threshold = viewportHeight / 15;
-        if (scrollPosition > threshold) {
-            document.getElementById('footer').style.display = 'block';
-        } else {
-            document.getElementById('footer').style.display = 'none';
-        }
-    });
+
 
     document.addEventListener("DOMContentLoaded", function() {
         // Event listener for the checkbox
