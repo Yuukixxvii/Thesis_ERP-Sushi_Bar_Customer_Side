@@ -27,6 +27,7 @@ export function fetchOrderHistory(
   const nextPageButton = document.getElementById("next-page");
   const paidOrdersRef = collection(db, "paidOrders");
   const codOrdersRef = collection(db, "codOrders");
+  const completedOrdersRef = collection(db, "completeOrders");
 
   allOrders = []; // Clear previous orders
 
@@ -70,6 +71,39 @@ export function fetchOrderHistory(
   );
 
   onSnapshot(codOrdersQuery, (snapshot) => {
+    let dataChanged = false;
+
+    snapshot.docChanges().forEach((change) => {
+      const orderData = { id: change.doc.id, ...change.doc.data() };
+
+      if (change.type === "added") {
+        allOrders.push(orderData);
+        dataChanged = true;
+      } else if (change.type === "modified") {
+        const index = allOrders.findIndex((order) => order.id === orderData.id);
+        if (index !== -1) {
+          allOrders[index] = orderData;
+          dataChanged = true;
+        }
+      } else if (change.type === "removed") {
+        allOrders = allOrders.filter((order) => order.id !== orderData.id);
+        dataChanged = true;
+      }
+    });
+
+    if (dataChanged) {
+      currentPage = 1; // Reset to the first page on data changes
+      updateAndRenderOrders(allOrders, user, currentPage, ordersPerPage);
+    }
+  });
+
+  const completeOrdersQuery = query(
+    completedOrdersRef,
+    where("customerID", "==", userID),
+    orderBy("createdAt", "desc")
+  );
+
+  onSnapshot(completeOrdersQuery, (snapshot) => {
     let dataChanged = false;
 
     snapshot.docChanges().forEach((change) => {
