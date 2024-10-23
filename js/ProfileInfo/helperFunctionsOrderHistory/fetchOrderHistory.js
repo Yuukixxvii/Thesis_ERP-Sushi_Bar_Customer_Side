@@ -22,9 +22,9 @@ export function fetchOrderHistory(
   currentPage,
   ordersPerPage
 ) {
-  const searchInput = document.getElementById("search-input");
+  const searchInput = document.getElementById("search-input1");
   const previousPageButton = document.getElementById("previous-page");
-  const nextPageButton = document.getElementById("next-page");
+  const nextPageButton = document.getElementById("next-page1");
   const paidOrdersRef = collection(db, "paidOrders");
   const codOrdersRef = collection(db, "codOrders");
   const completedOrdersRef = collection(db, "completeOrders");

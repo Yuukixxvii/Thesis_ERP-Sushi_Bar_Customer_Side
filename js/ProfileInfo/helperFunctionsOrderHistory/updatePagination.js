@@ -2,7 +2,7 @@ export function updatePagination(filteredOrders, currentPage, ordersPerPage) {
   const currentPageSpan = document.getElementById("current-page");
   const totalPagesSpan = document.getElementById("total-pages");
   const previousPageButton = document.getElementById("previous-page");
-  const nextPageButton = document.getElementById("next-page");
+  const nextPageButton = document.getElementById("next-page1");
 
   const totalPages = Math.ceil(filteredOrders.length / ordersPerPage);
   totalPagesSpan.textContent = totalPages;
@@ -36,6 +36,7 @@ export function updatePagination(filteredOrders, currentPage, ordersPerPage) {
 
   // Disable and add Tailwind classes when at the last page
   nextPageButton.disabled = currentPage === totalPages;
+  console.log(nextPageButton.disabled);
   if (currentPage === totalPages) {
     nextPageButton.classList.add(
       "bg-gray-300",

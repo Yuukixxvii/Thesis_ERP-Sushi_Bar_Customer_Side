@@ -4,7 +4,8 @@ const { db } = require("../firebaseAdmin.js");
 
 const express = require("express");
 const router = express.Router();
-
+//TODO: remove this once not needed. THis logic is for checking for menu availability but removed because
+//TODO: its too unreliable, we don't know which branch to order from yet, so can't determine whether its out of stock or not.
 router.post("/", async (req, res) => {
   const { menuId } = req.body;
 

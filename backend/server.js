@@ -24,10 +24,6 @@ app.use("/processCOD", manageCODTransaction);
 const getPaymentIntent = require("./processPayment/checkPaymentIntent");
 app.use("/getPaymentIntent", getPaymentIntent);
 
-// get payment id
-const deductIngredients = require("./deductionOfStocks/deductionToInventory");
-app.use("/deductIngredients", deductIngredients);
-
 // create user
 const createUsers = require("./createUser/createUser");
 app.use("/createUser", createUsers);

@@ -8,6 +8,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import { db } from "../firebaseconfig.js";
 
+//TODO: this is where add to cart function is
 function generateListItems(category) {
   console.log(category);
   let categoryContainer = document.getElementById(category);
@@ -28,6 +29,11 @@ function generateListItems(category) {
   onSnapshot(readQuery, (querySnapshot) => {
     querySnapshot.forEach((doc) => {
       const menuData = doc.data();
+
+      const menuDataWithID = {
+        ...menuData,
+        id: doc.id,
+      };
 
       const itemContainer = document.createElement("a");
       itemContainer.classList.add(
@@ -82,7 +88,7 @@ function generateListItems(category) {
       const productImage = itemContainer.querySelector(".product-image");
 
       addToCartButton.addEventListener("click", (event) =>
-        addToCart(event, menuData)
+        addToCart(event, menuDataWithID)
       );
       buyNowButton.addEventListener("click", async () => {
         console.log("Buy Now clicked for menu ID:", doc.id); // Check menu ID
@@ -142,22 +148,7 @@ async function addToCart(event, menuData) {
   const menuId = menuData.id;
 
   try {
-    // Check if menu item is available
-    const response = await fetch("/checkIfMenuAvailable", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ menuId }),
-    });
-
-    const data = await response.json();
-    console.log("Add to Cart response:", data); // Log response data
-    if (data.status === "out_of_stock") {
-      alert(data.message);
-      return;
-    }
-
+    //TODO: Removed the check for menu availability since its too illogical, we dont know which branch to order from yet, so we cant check the availability here.
     // Construct item object
     const item = {
       name: productName,
@@ -268,7 +259,7 @@ function showNotification(notifId, textId, message) {
     notif.classList.remove("opacity-100");
     notif.classList.add("opacity-0");
     setTimeout(() => notif.classList.add("hidden"), 300); // Hide after fade-out transition
-  }, 3000); // Show for 3 seconds
+  }, 500); // Show for 3 seconds
 }
 
 // Call this function for cart success notification
