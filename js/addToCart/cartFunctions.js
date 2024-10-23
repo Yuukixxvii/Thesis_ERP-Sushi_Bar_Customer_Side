@@ -1,61 +1,63 @@
 function toggleDrawer() {
-      var drawer = document.getElementById("mega-menu-full-image");
-      drawer.classList.toggle("hidden");
-      drawer.classList.toggle("block");
-  }
+  var drawer = document.getElementById("mega-menu-full-image");
+  drawer.classList.toggle("hidden");
+  drawer.classList.toggle("block");
+}
 
-  function toggleShoppingCart() {
-      var shoppingCart = document.getElementById("shopping-cart");
-      shoppingCart.classList.toggle("hidden");
-      shoppingCart.classList.toggle("block");
-  }
+function toggleShoppingCart() {
+  var shoppingCart = document.getElementById("shopping-cart");
+  shoppingCart.classList.toggle("hidden");
+  shoppingCart.classList.toggle("block");
+}
 
-  // Success Notification function
-  function successNotif(message) {
-      const successModal = document.getElementById("successModal");
-      const successMessage = document.getElementById("successMessage");
+// Success Notification function
+function successNotif(message) {
+  const successModal = document.getElementById("successModal");
+  const successMessage = document.getElementById("successMessage");
 
-      successMessage.innerText = message;
+  successMessage.innerText = message;
 
-      successModal.classList.remove("hidden");
-      successModal.classList.add("flex");
+  successModal.classList.remove("hidden");
+  successModal.classList.add("flex");
 
-      setTimeout(() => {
-          successModal.classList.remove("flex");
-          successModal.classList.add("hidden");
-      }, 3000); // Hide after 3 seconds
-  }
+  setTimeout(() => {
+    successModal.classList.remove("flex");
+    successModal.classList.add("hidden");
+  }, 3000); // Hide after 3 seconds
+}
 
-  // Initialize cart items from localStorage
+// Initialize cart items from localStorage
 
-  let cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+let cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
+renderCartItems();
+
+function removeItemFromCart(index) {
+  cartItems.splice(index, 1);
+  localStorage.setItem("cartItems", JSON.stringify(cartItems));
   renderCartItems();
+  updateCartCount();
+}
 
-  function removeItemFromCart(index) {
-      cartItems.splice(index, 1);
-      localStorage.setItem('cartItems', JSON.stringify(cartItems));
-      renderCartItems();
-      updateCartCount();
-  }
+function updateQuantity(index, delta) {
+  cartItems[index].quantity += delta;
+  if (cartItems[index].quantity < 1) cartItems[index].quantity = 1;
+  localStorage.setItem("cartItems", JSON.stringify(cartItems));
+  renderCartItems();
+}
 
-  function updateQuantity(index, delta) {
-      cartItems[index].quantity += delta;
-      if (cartItems[index].quantity < 1) cartItems[index].quantity = 1;
-      localStorage.setItem('cartItems', JSON.stringify(cartItems));
-      renderCartItems();
-  }
+function renderCartItems() {
+  const cartList = document.getElementById("cart-list");
+  cartList.innerHTML = "";
 
-  function renderCartItems() {
-    const cartList = document.getElementById('cart-list');
-    cartList.innerHTML = '';
-
-    cartItems.forEach((item, index) => {
-        const totalItemPrice = parseFloat(item.price.replace('₱', '')) * item.quantity;
-        const cartItem = document.createElement('li');
-        cartItem.classList.add('py-6', 'flex');
-        cartItem.innerHTML = `
+  cartItems.forEach((item, index) => {
+    const totalItemPrice = parseFloat(item.price) * item.quantity;
+    const cartItem = document.createElement("li");
+    cartItem.classList.add("py-6", "flex");
+    cartItem.innerHTML = `
             <div class="h-24 w-24 flex-shrink-0 overflow-hidden rounded-md border border-gray-200">
-                <img src="${item.image}" alt="Product Image" class="h-full w-full object-cover object-center">
+                <img src="${
+                  item.image
+                }" alt="Product Image" class="h-full w-full object-cover object-center">
             </div>
             <div class="ml-4 flex-1 flex flex-col">
                 <div>
@@ -71,7 +73,9 @@ function toggleDrawer() {
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 12H6" />
                             </svg>
                         </button>
-                        <span id="quantity-${index}" class="text-gray-900">${item.quantity}</span>
+                        <span id="quantity-${index}" class="text-gray-900">${
+      item.quantity
+    }</span>
                         <button type="button" class="text-gray-400 hover:text-gray-500" onclick="updateQuantity(${index}, 1)">
                             <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v12m6-6H6" />
@@ -84,70 +88,82 @@ function toggleDrawer() {
                 </div>
             </div>
         `;
-        cartList.appendChild(cartItem);
-    });
+    cartList.appendChild(cartItem);
+  });
 
-    updateSubtotal();
-    updateCartCount();
+  updateSubtotal();
+  updateCartCount();
+}
+
+function updateCartCount() {
+  const cartCount = cartItems.reduce((count, item) => count + item.quantity, 0);
+  const cartCountElement = document.getElementById("cartCount");
+  if (cartCount === 0) {
+    cartCountElement.style.display = "none";
+  } else {
+    cartCountElement.style.display = "flex";
+    cartCountElement.textContent = cartCount;
   }
+}
+//TODO: fix the item.price.replace peso sign error here.
+function updateSubtotal() {
+  let subtotal = cartItems.reduce(
+    (sum, item) => sum + parseFloat(item.price) * item.quantity,
+    0
+  );
+  document.getElementById("subtotal").textContent = `₱${subtotal.toFixed(2)}`;
+  localStorage.setItem("cartTotal", subtotal.toFixed(2));
+  updateTotal(subtotal);
+}
 
-  function updateCartCount() {
-      const cartCount = cartItems.reduce((count, item) => count + item.quantity, 0);
-      const cartCountElement = document.getElementById('cartCount');
-      if (cartCount === 0) {
-          cartCountElement.style.display = 'none';
-      } else {
-          cartCountElement.style.display = 'flex';
-          cartCountElement.textContent = cartCount;
-      }
-  }
+function updateTotal(subtotal) {
+  let total = subtotal;
+  document.getElementById("total").textContent = `₱${total.toFixed(2)}`;
+  localStorage.setItem("cartTotal", total.toFixed(2));
+}
 
-  function updateSubtotal() {
-    let subtotal = cartItems.reduce((sum, item) => sum + parseFloat(item.price.replace('₱', '')) * item.quantity, 0);
-    document.getElementById('subtotal').textContent = `₱${subtotal.toFixed(2)}`;
-    localStorage.setItem('cartTotal', subtotal.toFixed(2));
-    updateTotal(subtotal);
-  }
+function successNotif(message) {
+  const divSuccessNotif = document.getElementById("successNotif");
+  const successText = document.getElementById("successText");
 
-  function updateTotal(subtotal) {
-    let total = subtotal;
-    document.getElementById('total').textContent = `₱${total.toFixed(2)}`;
-    localStorage.setItem('cartTotal', total.toFixed(2));
-  }
+  if (divSuccessNotif.classList.contains("hidden")) {
+    divSuccessNotif.classList.remove("hidden");
 
+    // Add initial classes for transition
+    divSuccessNotif.classList.add(
+      "transition",
+      "ease-in-out",
+      "delay-150",
+      "duration-1000",
+      "opacity-0",
+      "translate-y-5"
+    );
 
-  function successNotif(message) {
-const divSuccessNotif = document.getElementById("successNotif");
-const successText = document.getElementById("successText");
+    // Trigger reflow to enable the transition effect
+    void divSuccessNotif.offsetWidth;
 
-if (divSuccessNotif.classList.contains("hidden")) {
-divSuccessNotif.classList.remove("hidden");
-
-// Add initial classes for transition
-divSuccessNotif.classList.add("transition", "ease-in-out", "delay-150", "duration-1000", "opacity-0", "translate-y-5");
-
-// Trigger reflow to enable the transition effect
-void divSuccessNotif.offsetWidth;
-
-// Add a small delay before making it visible for a smoother transition
-setTimeout(() => {
-    divSuccessNotif.classList.remove("opacity-0", "translate-y-5");
-    divSuccessNotif.classList.add("opacity-100", "translate-y-0");
-
-    // Hide after 2 seconds
+    // Add a small delay before making it visible for a smoother transition
     setTimeout(() => {
+      divSuccessNotif.classList.remove("opacity-0", "translate-y-5");
+      divSuccessNotif.classList.add("opacity-100", "translate-y-0");
+
+      // Hide after 2 seconds
+      setTimeout(() => {
         divSuccessNotif.classList.remove("opacity-100", "translate-y-0");
         divSuccessNotif.classList.add("opacity-0", "translate-y-5");
         setTimeout(() => {
-            divSuccessNotif.classList.add("hidden");
-            divSuccessNotif.classList.remove("transition", "ease-in-out", "delay-150", "duration-1000", "opacity-0", "translate-y-5");
+          divSuccessNotif.classList.add("hidden");
+          divSuccessNotif.classList.remove(
+            "transition",
+            "ease-in-out",
+            "delay-150",
+            "duration-1000",
+            "opacity-0",
+            "translate-y-5"
+          );
         }, 1000); // Match this duration to the Tailwind duration-1000
-    }, 2000); // 2 seconds before starting the exit transition
-}, 150); // Delay before starting the entry transition
+      }, 2000); // 2 seconds before starting the exit transition
+    }, 150); // Delay before starting the entry transition
+  }
+  successText.innerText = message;
 }
-successText.innerText = message;
-}
-
-
-
-
