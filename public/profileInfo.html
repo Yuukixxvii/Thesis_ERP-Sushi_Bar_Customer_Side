@@ -22,6 +22,24 @@
     <script type="module" src="../js/ProfileInfo/accounts.js"></script>
     <script type="module" src="../js/ProfileInfo/orderHistory.js"></script>
     <script type="module" src="../js/check-auth.js" defer></script>
+    <style>
+      /* Add animation for modal appearance */
+      @keyframes fadeIn {
+          from {
+              transform: scale(0.8);
+              opacity: 0;
+          }
+          to {
+              transform: scale(1);
+              opacity: 1;
+          }
+      }
+      
+      .animate-fadeIn {
+          animation: fadeIn 0.3s ease-out forwards;
+      }
+  </style>
+  
 <header class="sticky top-0 z-50">
     <nav class="bg-gray-200 border-gray-200 dark:border-gray-600 dark:bg-gray-900">
         <div class="flex flex-wrap items-center justify-between mx-auto max-w-screen-xl p-4">
@@ -161,6 +179,9 @@
             </a>
             <a href="#report" class="whitespace-nowrap mt-5 cursor-pointer border-b-2 border-transparent px-2 py-2 font-semibold transition hover:border-b-blue-700 hover:text-blue-700 horizontal-nav-item" data-section="report">
               Customer Report
+          </a>
+          <a href="#tableReport" class="whitespace-nowrap mt-5 cursor-pointer border-b-2 border-transparent px-2 py-2 font-semibold transition hover:border-b-blue-700 hover:text-blue-700 horizontal-nav-item" data-section="tableReport">
+            Report Update
           </a>
         </div>
         
@@ -353,66 +374,163 @@
         </section>
 
         <!-- Customer Report Section -->
-<div id="report" class="section hidden col-span-8 rounded-xl sm:bg-gray-50 sm:px-8 sm:shadow mt-8">
-  <div class="pt-4">
-    <div class="flex items-center py-2">
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" class="mt-2 w-10 h-10" viewBox="0 0 30 30" stroke-width="1.5" stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M6 4h12a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>
-        <path stroke-linecap="round" stroke-linejoin="round" d="M8 8h8M8 12h8M8 16h5"/>
-      </svg>
-      <h1 class="py-2 text-2xl font-semibold">Customer Report</h1>
-    </div>
-  </div>
-  <hr class="mt-4 mb-4" />
-
-  <!-- Form Section -->
-  <div class="p-6 border border-gray-300 sm:rounded-md">
-    <form>
-      <h2 class="text-2xl font-extrabold text-center font-serif text-black mb-8">Submit a Report</h2>
-      <label class="block mb-6">
-        <span class="text-gray-700">Your Full Name</span>
-        <input
-          name="name"
-          type="text"
-          class="block w-full mt-1 border-gray-300 rounded-md shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
-          placeholder="Enter your name"
-        />
-      </label>
-      <label class="block mb-6">
-        <span class="text-gray-700">Email address</span>
-        <input
-          name="email"
-          type="email"
-          class="block w-full mt-1 border-gray-300 rounded-md shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
-          placeholder="youremail@gmail.com"
-        />
-      </label>
-      <label class="block mb-6">
-        <span class="text-gray-700">Upload your Receipt</span>
-        <input
-          name="receipt"
-          type="file"
-          class="block w-full mt-1 focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
-        />
-      </label>
-      <label class="block mb-6">
-        <span class="text-gray-700">What's wrong?</span>
-        <textarea
-          name="message"
-          class="block w-full mt-1 border-gray-300 rounded-md shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
-          rows="3"
-          placeholder="Please describe your problem"
-        ></textarea>
-      </label>
-      <div class="mb-6">
-        <button
-          type="submit"
-          class="h-10 px-5 text-white font-extrabold bg-yellow-500 rounded-lg transition-colors duration-150 focus:shadow-outline hover:bg-yellow-600 hover:text-black"
-        >
-          Submit Report
-        </button>
+        <div id="report" class="section hidden col-span-8 rounded-xl sm:bg-gray-50 sm:px-8 sm:shadow mt-8">
+          <div class="pt-4">
+            <div class="flex items-center py-2">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" class="mt-2 w-10 h-10" viewBox="0 0 30 30" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 4h12a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 8h8M8 12h8M8 16h5"/>
+              </svg>
+              <h1 class="py-2 text-2xl font-semibold">Customer Report</h1>
+            </div>
+          </div>
+          <hr class="mt-4 mb-4" />
+        
+          <!-- Form Section -->
+          <div class="p-6 border border-gray-300 sm:rounded-md">
+            <form>
+              <h2 class="text-2xl font-extrabold text-center font-serif text-black mb-8">Submit a Report</h2>
+              <label class="block mb-6">
+                <span class="text-gray-700">Your Full Name</span>
+                <input
+                  name="name"
+                  type="text"
+                  class="block w-full mt-1 border-gray-300 rounded-md shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+                  placeholder="Enter your name"
+                />
+              </label>
+              <label class="block mb-6">
+                <span class="text-gray-700">Email address</span>
+                <input
+                  name="email"
+                  type="email"
+                  class="block w-full mt-1 border-gray-300 rounded-md shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+                  placeholder="youremail@gmail.com"
+                />
+              </label>
+              <label class="block mb-6">
+                <span class="text-gray-700">Select Your Completed Order</span>
+                <select
+                  id="ordersSelect"
+                  name="order"
+                  class="block w-full mt-1 border-gray-300 rounded-md shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+                >
+                  <option value="">Loading...</option>
+                </select>
+              </label>
+              
+              <label class="block mb-6">
+                <span class="text-gray-700">What's wrong?</span>
+                <textarea
+                  name="message"
+                  class="block w-full mt-1 border-gray-300 rounded-md shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+                  rows="3"
+                  placeholder="Please describe your problem"
+                ></textarea>
+              </label>
+              <div class="mb-6">
+                <button
+                  type="submit"
+                  class="h-10 px-5 text-white font-extrabold bg-yellow-500 rounded-lg transition-colors duration-150 focus:shadow-outline hover:bg-yellow-600 hover:text-black"
+                >
+                  Submit Report
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+        
+        <!-- Success Modal -->
+        <div id="successModal" class="fixed inset-0 z-50 flex items-center justify-center hidden bg-black bg-opacity-50">
+          <div class="bg-white rounded-lg p-6 text-center shadow-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" class="mx-auto h-12 w-12 text-green-500 mb-4" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <h2 class="text-xl font-semibold">Report Submitted Successfully!</h2>
+            <p class="mt-2 text-gray-600">Your report has been submitted. Thank you for your feedback.</p>
+            <button id="closeModalButton" class="mt-4 h-10 px-5 text-white font-bold bg-blue-500 rounded-lg hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400">
+              Close
+            </button>
+          </div>
+        </div>
+        
+        <section id="tableReport" class="section hidden bg-gray-100 container px-4 py-8 mx-auto rounded-lg">
+          <div class="sm:flex sm:items-center sm:justify-between">
+              <div>
+                  <div class="flex items-center gap-x-3 mt-4">
+                      <h2 class="text-3xl font-extrabold text-gray-800 dark:text-white">Customer Reports</h2>
+                  </div>
+                  <p class="mt-1 text-sm text-gray-500 dark:text-gray-300">This is the history of all your reports submitted to us.</p>
+              </div>
+              <div class="relative flex items-center mt-4 md:mt-0">
+                  <span class="absolute">
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 mx-3 text-gray-400 dark:text-gray-600">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                      </svg>
+                  </span>
+                  <input type="text" id="search-input" placeholder="Search by Reference Number" class="block text-center w-full py-1.5 pr-5 text-gray-700 bg-white border border-gray-200 md:w-80 placeholder-gray-400/70 pl-11 rtl:pr-11 rtl:pl-5 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-600 focus:border-yellow-400 dark:focus:border-yellow-300 focus:ring-yellow-300 focus:outline-none focus:ring focus:ring-opacity-40">
+              </div>
+          </div>
+          <div class="flex flex-col mt-6">
+              <div class="-mx-4 -my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
+                  <div class="inline-block min-w-full py-2 align-middle md:px-6 lg:px-8">
+                      <div class="overflow-hidden border border-gray-200 dark:border-gray-700 md:rounded-lg">
+                          <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+                              <thead class="bg-gray-50 dark:bg-gray-800">
+                                  <tr>
+                                      <th scope="col" class="py-3.5 px-4 text-sm font-bold font-sans text-left rtl:text-right text-gray-500 dark:text-gray-400">
+                                          <button class="flex items-center gap-x-3 focus:outline-none">
+                                              <span>Reference Number</span>
+                                          </button>
+                                      </th>
+                                      <th scope="col" class="px-12 py-3.5 text-sm font-bold font-sans text-left rtl:text-right text-gray-500 dark:text-gray-400">Customer Name</th>
+                                      <th scope="col" class="px-4 py-3.5 text-sm font-bold font-sans text-left rtl:text-right text-gray-500 dark:text-gray-400">View Report</th>
+                                  </tr>
+                              </thead>
+                              <tbody id="reports-tbody" class="bg-white divide-y divide-gray-200 dark:divide-gray-700 dark:bg-gray-900">
+                                  <!-- Reports will be populated here by JavaScript -->
+                                  
+                              </tbody>
+                          </table>
+                      </div>
+                  </div>
+              </div>
+          </div>
+          <div class="mt-6 sm:flex sm:items-center sm:justify-between">
+              <div id="page-info" class="text-md text-gray-600 font-extrabold dark:text-gray-900">
+                  Page <span class="font-semibold text-lg text-black dark:text-gray-100" id="current-page">1</span> of <span id="total-pages">1</span>
+              </div>
+              <div class="flex items-center mt-4 gap-x-4 sm:mt-0">
+                  <button id="previous-page" class="flex items-center justify-center w-1/2 px-5 py-2 text-sm text-gray-700 capitalize transition-colors duration-200 border rounded-md sm:w-auto gap-x-2 dark:bg-gray-900 dark:text-gray-200 dark:border-gray-700 dark:hover:bg-gray-800">
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 rtl:-scale-x-100">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 15.75L3 12m0 0l3.75-3.75M3 12h18" />
+                      </svg>
+                      Previous
+                  </button>
+                  <button id="next-page" class="flex items-center justify-center w-1/2 px-5 py-2 text-sm text-gray-700 capitalize transition-colors duration-200 border rounded-md sm:w-auto gap-x-2 dark:bg-gray-900 dark:text-gray-200 dark:border-gray-700 dark:hover:bg-gray-800">
+                      Next
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 15.75L21 12m0 0l-3.75-3.75M21 12H3" />
+                      </svg>
+                  </button>
+              </div>
+          </div>
+      </section>
+      
+ <!-- Modal for Report Details -->
+<div id="report-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
+  <div class="bg-white rounded-lg shadow-lg w-full max-w-md mx-4 relative overflow-hidden max-h-[90vh]">
+      <button id="closemodal" class="absolute top-3 right-3 p-1 text-gray-400 hover:text-gray-600 focus:outline-none">
+          <!-- SVG for Close Icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+      </button>
+      <h3 class="text-lg font-bold text-gray-800 p-4 border-b" id="modal-title">Report Details</h3>
+      <div class="p-4 overflow-auto max-h-[60vh]">
+          <p id="modal-report-description" class="mt-2 text-gray-600"><strong></strong></p>
+          <p id="modal-report-submitted-at" class="mt-2 text-gray-600"><strong></strong></p>
       </div>
-    </form>
   </div>
 </div>
 
@@ -643,8 +761,10 @@
     </div>
   </footer>
   <!-- clipboard component -->
+  
   <script type="module" src="../js/ProfileInfo/generateVoucher.js"></script>
-
+  <script type="module" src="../js/ProfileInfo/customerReports.js"></script>
+  <script type="module" src="../js/ProfileInfo/fetchCustomerReports.js"></script>
   <script>
     // Function to toggle section visibility based on navigation click
     function toggleSection(sectionId) {

@@ -29,11 +29,24 @@ async function trackOrder() {
     onAuthStateChanged(auth, async (user) => {
         if (user) {
             const userID = user.uid;
-            const userDocRef = doc(db, `customers/${userID}`);
-            const ordersCollectionRef = collection(userDocRef, 'orders');
-            const q = query(ordersCollectionRef, where('referenceNumber', '==', orderNumber));
 
-            const querySnapshot = await getDocs(q);
+            // Helper function to search for an order in a specified collection
+            async function searchOrderInCollection(collectionName) {
+                const collectionRef = collection(db, collectionName);
+                const q = query(
+                    collectionRef,
+                    where('customerID', '==', userID),
+                    where('referenceNumber', '==', orderNumber)
+                );
+
+                return await getDocs(q);
+            }
+
+            // Try to find the order in both 'paidOrders' and 'codOrders'
+            let querySnapshot = await searchOrderInCollection('paidOrders');
+            if (querySnapshot.empty) {
+                querySnapshot = await searchOrderInCollection('codOrders');
+            }
 
             if (querySnapshot.empty) {
                 modalContainer.classList.add("hidden");
@@ -43,6 +56,7 @@ async function trackOrder() {
                 return;
             }
 
+            // Process the order if found
             querySnapshot.forEach((doc) => {
                 const orderData = doc.data();
                 const orderId = doc.id;
@@ -341,27 +355,33 @@ document.addEventListener('DOMContentLoaded', () => {
         trackOrder();
     });
 
-    // Populate dropdown with user's order reference numbers
+    // Function to populate dropdown with orders from the specified collection
+    async function populateOrders(referenceNumberSelect, collectionName, customerID) {
+        const ordersCollectionRef = collection(db, collectionName);
+        const q = query(ordersCollectionRef, where("customerID", "==", customerID), orderBy('createdAt', 'desc'));
+        const ordersSnapshot = await getDocs(q);
+
+        ordersSnapshot.forEach((doc) => {
+            const orderData = doc.data();
+            if (orderData.orderStatus !== 'received') {
+                const option = document.createElement('option');
+                option.value = orderData.referenceNumber;
+                option.textContent = orderData.referenceNumber;
+                referenceNumberSelect.appendChild(option);
+            }
+        });
+    }
+
+    // Populate dropdown with user's order reference numbers from both paidOrders and codOrders collections
     onAuthStateChanged(auth, async (user) => {
         if (user) {
-            const userID = user.uid;
-            const userDocRef = doc(db, `customers/${userID}`);
-            const ordersCollectionRef = collection(userDocRef, 'orders');
-            const q = query(ordersCollectionRef, orderBy('createdAt', 'desc'));
-            const ordersSnapshot = await getDocs(q);
-
+            const customerID = user.uid;
             const referenceNumberSelect = document.getElementById('reference-number');
             referenceNumberSelect.innerHTML = '<option value="">Select your order reference number</option>'; // Default option
 
-            ordersSnapshot.forEach((doc) => {
-                const orderData = doc.data();
-                if (orderData.orderStatus !== 'received') {
-                    const option = document.createElement('option');
-                    option.value = orderData.referenceNumber;
-                    option.textContent = orderData.referenceNumber;
-                    referenceNumberSelect.appendChild(option);
-                }
-            });
+            // Populate orders from both collections
+            await populateOrders(referenceNumberSelect, 'paidOrders', customerID);
+            await populateOrders(referenceNumberSelect, 'codOrders', customerID);
         } else {
             console.log('User not logged in');
         }
