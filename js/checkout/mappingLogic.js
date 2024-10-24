@@ -157,6 +157,7 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   // Voucher code application logic
+  //TODO: return here for voucher logic, this is where the voucher logic comes.
   document
     .getElementById("voucher-form")
     .addEventListener("submit", function (event) {
@@ -191,10 +192,10 @@ document.addEventListener("DOMContentLoaded", function () {
           let voucherDiscount = 0;
           let isPercentageDiscount = false;
 
-          if (appliedVoucher.voucherType === "Gift") {
+          if (appliedVoucher.voucherCategory === "Amount") {
             voucherDiscount = parseFloat(appliedVoucher.amount); // Set voucher discount amount
             isPercentageDiscount = false;
-          } else if (appliedVoucher.voucherType === "Discount") {
+          } else if (appliedVoucher.voucherCategory === "Percentage") {
             voucherDiscount = parseFloat(appliedVoucher.amount) / 100; // Set voucher discount percentage
             isPercentageDiscount = true;
           }
@@ -251,7 +252,6 @@ document.addEventListener("DOMContentLoaded", function () {
             );
             await updateDoc(voucherRef, {
               usedBy,
-              activatedBy: updatedActivatedBy,
             });
           }
         });

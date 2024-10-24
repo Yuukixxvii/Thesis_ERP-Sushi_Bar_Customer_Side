@@ -36,7 +36,6 @@ export function updatePagination(filteredOrders, currentPage, ordersPerPage) {
 
   // Disable and add Tailwind classes when at the last page
   nextPageButton.disabled = currentPage === totalPages;
-  console.log(nextPageButton.disabled);
   if (currentPage === totalPages) {
     nextPageButton.classList.add(
       "bg-gray-300",
