@@ -11,22 +11,63 @@ router.put("/", async (req, res) => {
 
     const ticketRef = db.collection("reports").doc(ticketDetails.documentID);
 
-    const timestamp = Timestamp.now();
+    const docSnapshot = await ticketRef.get();
 
-    const newMessage = {
-      ...ticketDetails,
-      id: chatID,
-      timestamp: timestamp.toDate().toLocaleString(),
-      submittedAt: timestamp,
-    };
+    if (docSnapshot.exists) {
+      const ticketData = docSnapshot.data();
 
-    await ticketRef.update({
-      chatHistory: FieldValue.arrayUnion(newMessage),
-    });
+      if (ticketData.status === "resolved") {
+        return res
+          .status(403)
+          .send(
+            `This ticket is resolved. Create a new ticket if there are other concerns.`
+          );
+      }
 
-    res.status(200).json({
-      message: "Success!",
-    });
+      if (ticketData.status === "closed") {
+        return res
+          .status(403)
+          .send(
+            `This ticket is closed. Create a new ticket if there are other concerns.`
+          );
+      }
+
+      const timestamp = Timestamp.now();
+
+      const options = {
+        timeZone: "Asia/Manila", // Replace with the desired Asia time zone
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true, // Use 24-hour format, set to true if you prefer 12-hour format with AM/PM
+      };
+      const formattedTimestamp = new Intl.DateTimeFormat(
+        "en-US",
+        options
+      ).format(timestamp.toDate());
+
+      const newMessage = {
+        ...ticketDetails,
+        id: chatID,
+        timestamp: formattedTimestamp, // Now explicitly formatted in the Asia time zone
+        submittedAt: timestamp,
+      };
+
+      await ticketRef.update({
+        chatHistory: FieldValue.arrayUnion(newMessage),
+      });
+
+      res.status(200).json({
+        message: "Success!",
+      });
+    } else {
+      console.log(
+        `Document with ID ${ticketDetails.documentID} does not exist.`
+      );
+    }
   } catch (error) {
     console.error(error);
     res

@@ -52,6 +52,7 @@ export async function fetchCustomerReports(
       reports.push({
         id: doc.id,
         ticketID: reportData.ticketID,
+        status: reportData.status,
         reportSubject: reportData.reportSubject,
         reportCategory: reportData.reportCategory,
         reportDescription: reportData.reportDescription,
@@ -84,6 +85,9 @@ export async function fetchCustomerReports(
                      <td class="px-12 py-3.5 text-gray-600">${
                        report.reportCategory || "N/A"
                      }</td>
+                      <td class="px-12 py-3.5 text-gray-600">${
+                        report.status || "N/A"
+                      }</td>
                     <td class="px-4 py-3.5">
                         <button class="text-blue-500 hover:underline" onclick="openReportModal( '${
                           report.ticketID

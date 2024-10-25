@@ -12,6 +12,7 @@ import {
   ref,
   uploadBytes,
   getDownloadURL,
+  deleteObject,
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
 
 import { fetchRequestComponent } from "../../fetchRequestComponent.js";
@@ -122,17 +123,29 @@ const sendingNewMessage = async (documentData, user) => {
       scrollToBottom();
     } catch (error) {
       console.error("Error sending message:", error);
-      alert("Failed to send message. Please try again.");
+
+      // Delete the image if it results in an error
+      if (fileDownloadURL && fileDownloadURL.imageID) {
+        const fileRef = ref(storage, "chatFiles/" + fileDownloadURL.imageID);
+        try {
+          await deleteObject(fileRef);
+        } catch (deleteError) {
+          console.error("Failed to delete uploaded file:", deleteError);
+        }
+      }
+
+      setIsSending(false);
+      alert(error.message);
     } finally {
       // Re-enable input and button, restore button text
       chatMessage.disabled = false;
       sendMsgBtn.disabled = false;
       sendMsgBtn.innerHTML = `
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5" />
-      </svg>
-      Send
-    `;
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5" />
+        </svg>
+        Send
+      `;
       isSending = false; // Reset the flag
       chatMessage.focus();
     }

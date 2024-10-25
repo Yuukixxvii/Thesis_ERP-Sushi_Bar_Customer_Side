@@ -12,6 +12,7 @@ import { db } from "../../firebaseconfig.js";
 const activeListeners = new Map();
 
 // Function to open the chat history modal
+// TODO: this is where chat history page real time render happens
 export async function openViewResponseModal(ticketID, submittedAt, user) {
   // Check if there's already an active listener for this ticketID
   if (activeListeners.has(ticketID)) {
@@ -56,11 +57,11 @@ export async function openViewResponseModal(ticketID, submittedAt, user) {
                     <span class="flex-1">${
                       message.senderName
                     }<span class="text-sm font-normal text-slate-500"> sent a message</span></span>
-                    <span class="text-xs font-normal text-slate-400">${
+                    <span class="text-sm font-bold text-blue-500 ">${
                       message.timestamp
                     }</span>
                   </h4>
-                  <p class="text-sm text-slate-500 break-words">${
+                  <p class="text-md text-black break-words">${
                     message.content
                   }</p>
                    ${
