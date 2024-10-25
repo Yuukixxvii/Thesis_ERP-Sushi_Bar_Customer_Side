@@ -21,7 +21,6 @@ document.addEventListener("DOMContentLoaded", async function () {
 
   onAuthStateChanged(auth, async (user) => {
     if (user) {
-      console.log(user.uid);
       userId = user.uid;
       await fetchVouchers(userId);
     }

@@ -7,6 +7,8 @@ const PORT = process.env.PORT || 8888;
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+const { verifyToken } = require("./middleware/verifyIdToken.js");
+
 // Import routes
 const checkIfMenuAvailable = require("./checkMenuAvailability/checkMenuStocks");
 app.use("/checkIfMenuAvailable", checkIfMenuAvailable);
@@ -31,6 +33,13 @@ app.use("/createUser", createUsers);
 // log customer action for orders
 const cancelOrder = require("./customerActionsToBeLogged/cancelOrders.js");
 app.use("/cancelOrder", cancelOrder);
+
+// ticket actions
+const addTicket = require("./ticketReportFunctions/addCustomerTicket.js");
+app.use("/addCustomerTicket", verifyToken, addTicket);
+
+const sendNewMessage = require("./ticketReportFunctions/sendNewMessageToConversation.js");
+app.use("/sendNewMessage", verifyToken, sendNewMessage);
 
 // Serve static files
 app.use("/", express.static(path.join(__dirname, "..")));

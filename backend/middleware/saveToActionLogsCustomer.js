@@ -10,13 +10,11 @@ const saveToCustomerActionLogs = async (user, description, pageLink) => {
     timestamp.toDate()
   );
 
-  console.log("hello save customer");
-
   // Add to the customerActions collection
   await db.collection("customerActions").add({
-    displayName: user.displayName,
-    role: user.role,
-    branch: user.branch,
+    displayName: user.name,
+    role: user.role || "customer",
+    branch: user.branch || "N/A",
     email: user.email,
     uid: user.uid,
     description: description,
@@ -24,7 +22,6 @@ const saveToCustomerActionLogs = async (user, description, pageLink) => {
     createdAt: timestamp,
     modifiedAtString: convertedTimestampDateString,
   });
-  console.log("hello save customer 2");
 };
 
 module.exports = {

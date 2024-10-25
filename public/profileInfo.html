@@ -178,7 +178,7 @@
                 Voucher
             </a>
             <a href="#report" class="whitespace-nowrap mt-5 cursor-pointer border-b-2 border-transparent px-2 py-2 font-semibold transition hover:border-b-blue-700 hover:text-blue-700 horizontal-nav-item" data-section="report">
-              Customer Report
+              Customer Ticket
           </a>
           <a href="#tableReport" class="whitespace-nowrap mt-5 cursor-pointer border-b-2 border-transparent px-2 py-2 font-semibold transition hover:border-b-blue-700 hover:text-blue-700 horizontal-nav-item" data-section="tableReport">
             Report Update
@@ -381,7 +381,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M6 4h12a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 8h8M8 12h8M8 16h5"/>
               </svg>
-              <h1 class="py-2 text-2xl font-semibold">Customer Report</h1>
+              <h1 class="py-2 text-2xl font-semibold">Customer Ticket</h1>
             </div>
           </div>
           <hr class="mt-4 mb-4" />
@@ -389,12 +389,13 @@
           <!-- Form Section -->
           <div class="p-6 border border-gray-300 sm:rounded-md">
             <form>
-              <h2 class="text-2xl font-extrabold text-center font-serif text-black mb-8">Submit a Report</h2>
+              <h2 class="text-2xl font-extrabold text-center font-serif text-black mb-8">Submit a Ticket</h2>
               <label class="block mb-6">
                 <span class="text-gray-700">Your Full Name</span>
                 <input
                   name="name"
                   type="text"
+                  id="customerFullName"
                   class="block w-full mt-1 border-gray-300 rounded-md shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
                   placeholder="Enter your name"
                 />
@@ -404,21 +405,41 @@
                 <input
                   name="email"
                   type="email"
+                  id="ticketEmailAddress"
                   class="block w-full mt-1 border-gray-300 rounded-md shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
                   placeholder="youremail@gmail.com"
                 />
               </label>
+                <label class="block mb-6">
+                <span class="text-gray-700">Subject</span>
+                <input
+                  name="text"
+                  type="text"
+                  id="ticketSubject"
+                  class="block w-full mt-1 border-gray-300 rounded-md shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+                  placeholder="REF-12345... - Enter your reference number here if related to order."
+                />
+              </label>
+
+              <!-- category -->
               <label class="block mb-6">
-                <span class="text-gray-700">Select Your Completed Order</span>
+                <span class="text-gray-700">Select Category</span>
                 <select
-                  id="ordersSelect"
+                  id="categorySelect"
                   name="order"
                   class="block w-full mt-1 border-gray-300 rounded-md shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
                 >
-                  <option value="">Loading...</option>
+                  <option value="order-issues">Order Issues</option>
+                  <option value="delivery-issues">Delivery Issues</option>
+                  <option value="payment-issues">Payment Issues</option>
+                  <option value="account-issues">Account Issues</option>
+                  <option value="product-quality">Product Quality</option>
+                  <option value="franchising">Franchise</option>
+                  <option value="feedback-suggestions">Feedback & Suggestions</option>
+                  <option value="others">Others</option>
                 </select>
               </label>
-              
+
               <label class="block mb-6">
                 <span class="text-gray-700">What's wrong?</span>
                 <textarea
@@ -433,7 +454,7 @@
                   type="submit"
                   class="h-10 px-5 text-white font-extrabold bg-yellow-500 rounded-lg transition-colors duration-150 focus:shadow-outline hover:bg-yellow-600 hover:text-black"
                 >
-                  Submit Report
+                  Submit Ticket
                 </button>
               </div>
             </form>
@@ -480,11 +501,14 @@
                                   <tr>
                                       <th scope="col" class="py-3.5 px-4 text-sm font-bold font-sans text-left rtl:text-right text-gray-500 dark:text-gray-400">
                                           <button class="flex items-center gap-x-3 focus:outline-none">
-                                              <span>Reference Number</span>
+                                              <span>Ticket ID</span>
                                           </button>
                                       </th>
-                                      <th scope="col" class="px-12 py-3.5 text-sm font-bold font-sans text-left rtl:text-right text-gray-500 dark:text-gray-400">Customer Name</th>
+                                      <th scope="col" class="px-12 py-3.5 text-sm font-bold font-sans text-left rtl:text-right text-gray-500 dark:text-gray-400">Subject</th>
+                                      <th scope="col" class="px-12 py-3.5 text-sm font-bold font-sans text-left rtl:text-right text-gray-500 dark:text-gray-400">Category</th>
                                       <th scope="col" class="px-4 py-3.5 text-sm font-bold font-sans text-left rtl:text-right text-gray-500 dark:text-gray-400">View Report</th>
+                                      <th scope="col" class="px-4 py-3.5 text-sm font-bold font-sans text-left rtl:text-right text-gray-500 dark:text-gray-400">Chat With Us</th>
+
                                   </tr>
                               </thead>
                               <tbody id="reports-tbody" class="bg-white divide-y divide-gray-200 dark:divide-gray-700 dark:bg-gray-900">
@@ -533,6 +557,69 @@
       </div>
   </div>
 </div>
+
+<!-- modal for chat history -->
+<div id="chatHistory-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 ">
+
+    <div class="bg-white rounded-lg shadow-lg max-w-2xl w-full mx-4 relative overflow-hidden max-h-[90vh] overflow-y-auto">
+          <button id="chathistorymodal" class="absolute top-3 right-3 p-1 text-gray-400 hover:text-gray-600 focus:outline-none" >
+            <!-- SVG for Close Icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+        <h3 class="text-lg font-bold text-gray-800 p-4 border-b" id="modal-title1">Response Details</h3>
+            <h2 class="text-2xl font-bold text-center mt-4 mb-4">Chat History</h2>
+            <hr>
+        <div>
+          <div  id="chatcontainerdiv" class="max-h-[60vh] p-4 overflow-auto">
+          <ul aria-label="User feed" role="feed" id="chatHistoryContainer" class="relative flex flex-col gap-12 py-12 pl-6 before:absolute before:top-0 before:left-6 before:h-full before:border before:-translate-x-1/2 before:border-slate-200 before:border-dashed after:absolute after:top-6 after:left-6 after:bottom-6 after:border after:-translate-x-1/2 after:border-slate-200">
+
+            <!-- Chat items will be inserted here by JavaScript -->
+          </ul>
+        </div>
+        </div>
+
+        <!-- Updated layout for the file button, textarea, and send button -->
+       <!-- todo: Sending of message -->
+        <div class="flex items-center gap-2 p-4 mt-4">
+          <label for="file-upload-chat" class="btn btn-dark p-2 flex-shrink-0 cursor-pointer bg-black text-white hover:text-black">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13" />
+              </svg>
+          </label>
+          <input type="file" id="file-upload-chat" class="hidden">
+
+          <textarea name="chatMessage" id="chatMessage" class="block flex-1 mt-1 border-gray-300 rounded-md shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" rows="1" placeholder="Type a message..."></textarea>
+
+          <button class="btn btn-dark p-2 flex-shrink-0 bg-black text-white hover:text-black" id="sendNewChatMessage">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5" />
+              </svg>
+              Send
+          </button>
+      </div>
+        <div class="flex flex-col items-center justify-center mt-4 relative">
+          <img id="file-preview" src="" alt="Image Preview" class="hidden max-w-xs max-h-40 rounded-md object-cover">
+          <button id="remove-file-preview" class="absolute top-2 right-2 rounded-full p-1 text-white hover:text-white hidden bg-red-500">
+              <!-- SVG for X Icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+          </button>
+      </div>
+
+
+        <div class="flex justify-center items-center mb-5">
+           <p id="modal-report-submitted-at1" class="mt-2 text-gray-600"><strong></strong></p>
+        </div>
+      
+    </div>
+ 
+</div>
+
+
+
 
     </div>
     <br>

@@ -34,6 +34,7 @@
     "nodejs": "^0.0.0",
     "nodemailer": "^6.9.14",
     "nodemon": "^3.1.4",
-    "tailwind": "^4.0.0"
+    "tailwind": "^4.0.0",
+    "uuid": "^10.0.0"
   }
 }

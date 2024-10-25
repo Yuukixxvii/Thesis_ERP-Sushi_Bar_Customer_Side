@@ -17,8 +17,6 @@ router.put("/", async (req, res) => {
 
     let orderDoc = await orderRef.get();
 
-    console.log(customerDetails);
-
     // If not found in 'paidOrders', search in 'codOrders'
     if (!orderDoc.exists) {
       orderRef = db.collection("codOrders").doc(orderId);
@@ -32,6 +30,7 @@ router.put("/", async (req, res) => {
     console.log(orderData);
     let customerInfo = {
       ...customerDetails,
+      name: customerDetails.displayName,
       role: "customer",
       branch: orderData.branch,
     };
