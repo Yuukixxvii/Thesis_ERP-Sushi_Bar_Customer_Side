@@ -41,106 +41,92 @@ function generateListItems(category) {
           return;
       }
 
-      querySnapshot.forEach((doc) => {
-          const menuData = doc.data();
+      // Inside the forEach loop
+querySnapshot.forEach((doc) => {
+  const menuData = doc.data();
 
-          const itemContainer = document.createElement("a");
-          itemContainer.classList.add(
-              "group",
-              "cursor-pointer",
-              "bg-transparent",
-              "transition-all",
-              "duration-500",
-              "border-2",
-              "border-gray-400",
-              "hover:bg-yellow-500",
-              "hover:border-yellow-500",
-              "transform",
-              "hover:scale-105",
-              "flex",
-              "flex-col",
-              "items-center", // Center items horizontally
-              "p-4" // Add padding around the item
-          );
-          itemContainer.setAttribute("data-menu-id", doc.id);
+  const itemContainer = document.createElement("a");
+  itemContainer.classList.add(
+      "group",
+      "cursor-pointer",
+      "bg-transparent",
+      "transition-all",
+      "duration-500",
+      "border-2",
+      "border-gray-400",
+      "hover:bg-yellow-500",
+      "hover:border-yellow-500",
+      "transform",
+      "hover:scale-105",
+      "flex",
+      "flex-col",
+      "items-center", // Center items horizontally
+      "p-4" // Add padding around the item
+  );
+  itemContainer.setAttribute("data-menu-id", doc.id);
 
-          itemContainer.innerHTML = `
-              <div class="relative overflow-hidden w-full h-56 max-w-xs"> <!-- Set a max width and height -->
-                  <img src="${menuData.menuImageURL}" alt=""
-                      class="w-full h-full object-cover product-image" style="border: 2px solid gray;"> <!-- Use CSS for the border -->
-              </div>
-              <div class="mt-3 bg-gray-300 border-2 border-gray-400 hover:border-yellow-500 w-full"> <!-- Full width for text container -->
-                  <dt class="font-bold text-sm sm:text-md text-center leading-6 sm:leading-8 text-black transition-all duration-500">${menuData.menuName}</dt>
-                  <div class="flex items-center justify-center mt-1 sm:mt-2">
-                      <h6 class="font-extrabold font-sans text-sm sm:text-lg leading-6 sm:leading-8" style="color: #f97316;">₱${menuData.price}</h6>
-                      <button class="ml-2 w-20 sm:w-24 bg-yellow-500 text-white rounded-lg text-sm sm:text-lg font-extrabold font-serif hover:bg-blue-500 hover:text-black buy-now-button">Buy Now</button>
-                  </div>
-                  <div class="flex items-center justify-center mt-2 mb-4">
-                      <button class="product-description-button whitespace-nowrap center w-40 sm:w-24 bg-yellow-500 text-white rounded-lg text-sm sm:text-lg font-extrabold font-serif hover:bg-blue-500 hover:text-black" data-description="${menuData.description}">Product Description</button>
-                  </div>
-                  <div class="flex items-center justify-center mt-1 sm:mt-2">
-                      <button class="ml-2 mr-1 w-full sm:w-full bg-green-500 text-white rounded-lg text-sm sm:text-lg font-extrabold font-serif mb-1 sm:mb-2 hover:bg-blue-500 hover:text-black add-to-cart-button flex items-center justify-center">
-                          <svg xmlns="http://www.w3.org/2000/svg" class="mr-1 sm:mr-2 h-5 sm:h-6 w-5 sm:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-                          </svg>
-                          Add to Cart
-                      </button>
-                  </div>
-              </div>
-          `;
+  itemContainer.innerHTML = `
+      <div class="relative overflow-hidden w-full h-56 max-w-xs">
+          <img src="${menuData.menuImageURL}" alt=""
+              class="w-full h-full object-cover product-image" style="border: 2px solid gray;">
+      </div>
+      <div class="mt-3 bg-gray-300 border-2 border-gray-400 hover:border-yellow-500 w-full">
+          <dt class="font-bold text-sm sm:text-md text-center leading-6 sm:leading-8 text-black transition-all duration-500">${menuData.menuName}</dt>
+          <div class="flex items-center justify-center mt-1 sm:mt-2">
+              <h6 class="font-extrabold font-sans text-sm sm:text-lg leading-6 sm:leading-8" style="color: #f97316;">₱${menuData.price}</h6>
+              <button class="ml-2 w-20 sm:w-24 bg-yellow-500 text-white rounded-lg text-sm sm:text-lg font-extrabold font-serif hover:bg-blue-500 hover:text-black buy-now-button">Buy Now</button>
+          </div>
+          <div class="flex items-center justify-center mt-2 mb-4">
+              <button class="product-description-button whitespace-nowrap center w-40 sm:w-24 bg-yellow-500 text-white rounded-lg text-sm sm:text-lg font-extrabold font-serif hover:bg-blue-500 hover:text-black" data-description="${menuData.description}">Product Description</button>
+          </div>
+          <div class="flex items-center justify-center mt-1 sm:mt-2">
+              <button class="ml-2 mr-1 w-full sm:w-full bg-green-500 text-white rounded-lg text-sm sm:text-lg font-extrabold font-serif mb-1 sm:mb-2 hover:bg-blue-500 hover:text-black add-to-cart-button flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="mr-1 sm:mr-2 h-5 sm:h-6 w-5 sm:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                  </svg>
+                  Add to Cart
+              </button>
+          </div>
+      </div>
+  `;
 
-          categoryContainer.appendChild(itemContainer);
+  categoryContainer.appendChild(itemContainer);
 
-      // Attach event listeners
-      const addToCartButton = itemContainer.querySelector(
-        ".add-to-cart-button"
-      );
-      const buyNowButton = itemContainer.querySelector(".buy-now-button");
-      const descriptionButton = itemContainer.querySelector(
-        ".product-description-button"
-      );
-      const productImage = itemContainer.querySelector(".product-image");
+  // Attach event listeners
+  const addToCartButton = itemContainer.querySelector(".add-to-cart-button");
+  const buyNowButton = itemContainer.querySelector(".buy-now-button");
+  const descriptionButton = itemContainer.querySelector(".product-description-button");
+  const productImage = itemContainer.querySelector(".product-image");
 
-      addToCartButton.addEventListener("click", (event) =>
-        addToCart(event, menuDataWithID)
-      );
-      buyNowButton.addEventListener("click", async () => {
-        console.log("Buy Now clicked for menu ID:", doc.id); // Check menu ID
-        await handleBuyNow(menuData);
-      });
+  // Pass the correct menuData object here
+  addToCartButton.addEventListener("click", (event) => addToCart(event, menuData));
+  buyNowButton.addEventListener("click", async () => {
+      console.log("Buy Now clicked for menu ID:", doc.id);
+      await handleBuyNow(menuData);
+  });
 
-      descriptionButton.addEventListener("click", () => {
-        const description = descriptionButton.getAttribute("data-description");
-        document.getElementById("modal-description").textContent = description;
-        document.getElementById("description-modal").classList.remove("hidden");
-      });
+  descriptionButton.addEventListener("click", () => {
+      const description = descriptionButton.getAttribute("data-description");
+      document.getElementById("modal-description").textContent = description;
+      document.getElementById("description-modal").classList.remove("hidden");
+  });
 
-      // Open modal on image click
-      productImage.addEventListener("click", () => {
-        // Populate modal with product details
-        document.getElementById("modal-product-image").src =
-          menuData.menuImageURL;
-        document.getElementById("modal-product-name").textContent =
-          menuData.menuName;
-        document.getElementById(
-          "modal-product-price"
-        ).textContent = `₱${menuData.price}`;
-        document.getElementById("modal-product-description").textContent =
-          menuData.description;
+  // Open modal on image click
+  productImage.addEventListener("click", () => {
+      document.getElementById("modal-product-image").src = menuData.menuImageURL;
+      document.getElementById("modal-product-name").textContent = menuData.menuName;
+      document.getElementById("modal-product-price").textContent = `₱${menuData.price}`;
+      document.getElementById("modal-product-description").textContent = menuData.description;
 
-        // Show the modal
-        document
-          .getElementById("product-overview-modal")
-          .classList.remove("hidden");
+      document.getElementById("product-overview-modal").classList.remove("hidden");
 
-        // Set up the 'Add to Cart' and 'Buy Now' buttons in modal
-        document.getElementById("modal-add-to-cart-button").onclick = () =>
+      document.getElementById("modal-add-to-cart-button").onclick = () => 
           addToCart(
-            { target: document.getElementById("modal-add-to-cart-button") },
-            menuData
+              { target: document.getElementById("modal-add-to-cart-button") },
+              menuData
           );
-        document.getElementById("modal-buy-now-button").onclick = async () => {
-          console.log("Buy Now clicked for menu ID:", doc.id); // Check menu ID
+      document.getElementById("modal-buy-now-button").onclick = async () => {
+          console.log("Buy Now clicked for menu ID:", doc.id);
           await handleBuyNow(menuData);
         };
       });
