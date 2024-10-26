@@ -619,6 +619,15 @@
                     // Reverse geocode to set the address input
                     reverseGeocode(userLat, userLon, function(data) {
                         document.getElementById('pinAddress').value = data.display_name;
+                        const coordinates = {
+                        lat: userLat,
+                        lng: userLon,
+                      };
+
+                      localStorage.setItem('coordinates', JSON.stringify(coordinates));
+                      localStorage.setItem('pinAddress', document.getElementById('pinAddress').value);
+
+
                     });
 
                     if (deliveryCheckbox.checked) {

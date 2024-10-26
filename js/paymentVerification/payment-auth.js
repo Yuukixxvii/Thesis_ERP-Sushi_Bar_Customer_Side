@@ -41,6 +41,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const paymentStatus = localStorage.getItem("paymentStatus");
   const paidAtDate = localStorage.getItem("paidAtDate");
 
+  // delivery locations
+  const storedCoordinates = JSON.parse(localStorage.getItem("coordinates"));
+  const pinAddress = localStorage.getItem("pinAddress");
+
   // Function to convert date string to timestamp
   function convertToTimestamp(dateStr) {
     return new Date(dateStr).getTime();
@@ -115,6 +119,8 @@ document.addEventListener("DOMContentLoaded", () => {
         cartItems: cartItemsConverted,
         orderStatus: orderStatus,
         assignedDriver: assignedDriver,
+        coordinates: storedCoordinates,
+        pinAddress: pinAddress,
         fullAddress: fullAddress,
         branch: branch,
         wantedTime: wantedTime,
@@ -200,6 +206,8 @@ document.addEventListener("DOMContentLoaded", () => {
             cartItems: cartItemsConverted,
             orderStatus: `Not yet ready for ${orderType}`,
             assignedDriver: "none",
+            coordinates: storedCoordinates,
+            pinAddress: pinAddress,
             fullAddress: fullAddress,
             branch: branch,
             wantedTime: wantedTime,
