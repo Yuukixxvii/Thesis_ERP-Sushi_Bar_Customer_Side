@@ -25,6 +25,9 @@ function submitFormCOD() {
     const pinAddress = document.getElementById("pinAddress").value;
     const date = document.getElementById("date-picker").value;
     const timeValue = document.getElementById("time").value;
+    const landmark = document.getElementById("landmark").value;
+
+    console.log(landmark);
 
     const time = formatTimeTo12Hour(timeValue);
 
@@ -61,6 +64,7 @@ function submitFormCOD() {
 
     // get the cart items (json format)
     const cartItemsJSON = localStorage.getItem("cartItems");
+
     // Convert to an object
     const cartItemsConverted = JSON.parse(cartItemsJSON);
 
@@ -104,6 +108,7 @@ function submitFormCOD() {
         localStorage.setItem("wantedDate", date);
         localStorage.setItem("orderType", selectedOption);
         localStorage.setItem("referenceNumber", data.referenceNumber);
+        localStorage.setItem("landmark", landmark);
 
         // if there is payment intent id, remove it since this is cod transaction
         localStorage.removeItem("paymentIntentID");

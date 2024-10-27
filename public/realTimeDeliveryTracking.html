@@ -33,12 +33,19 @@
     <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
     <script src="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.js"></script>
 
-    <script>
+    <script type="module">
+      import { listenToDriverLocation } from "../js/ProfileInfo/realTimeDeliveryTracking/listenToDriverLocation.js";
       const FIXED_SPEED_KMH = 30; // Assumed speed for ETA calculations
       const ZOOM_LEVEL = 16; // Desired zoom level for tracking the rider
 
+      // Parse URL parameters to get reference number and delivery coordinates
+      const urlParams = new URLSearchParams(window.location.search);
+      const referenceNumber = urlParams.get("referenceNumber");
+      const deliveryLat = parseFloat(urlParams.get("customerLat"));
+      const deliveryLng = parseFloat(urlParams.get("customerLng"));
+
       // Initialize the map
-      var map = L.map("map").setView([10.3142, 120.956], ZOOM_LEVEL); // Default center and zoom
+      var map = L.map("map").setView([deliveryLat, deliveryLng], ZOOM_LEVEL);
 
       // Use OpenStreetMap tiles
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -48,31 +55,29 @@
       // Rider's initial position marker (starts null)
       var riderMarker = null;
 
-      // Delivery location coordinates
-      var deliveryLat = 14.2000003;
-      var deliveryLng = 120.9402626;
+      // Delivery location marker
       var deliveryMarker = L.marker([deliveryLat, deliveryLng])
         .addTo(map)
         .bindPopup("Delivery Location")
         .openPopup();
 
-      // Routing control setup (No automatic fit of selected routes)
+      // Routing control setup
       var routingControl = L.Routing.control({
         waypoints: [
-          L.latLng(10.3142, 120.956), // Placeholder initial location
+          L.latLng(deliveryLat, deliveryLng), // Placeholder for rider's initial location
           L.latLng(deliveryLat, deliveryLng),
         ],
         routeWhileDragging: false,
-        show: true, // Show route instructions
+        show: true,
         addWaypoints: false,
         draggableWaypoints: false,
-        fitSelectedRoutes: false, // Prevent map zooming out on route update
+        fitSelectedRoutes: false,
       }).addTo(map);
 
       // Function to update the rider's position and route
       function updateRiderLocation(lat, lng) {
         if (riderMarker) {
-          riderMarker.setLatLng([lat, lng]); // Move the rider marker
+          riderMarker.setLatLng([lat, lng]);
         } else {
           riderMarker = L.marker([lat, lng])
             .addTo(map)
@@ -88,50 +93,26 @@
 
         // Listen for 'routesfound' event to update ETA and distance
         routingControl.on("routesfound", function (e) {
-          var routes = e.routes;
-          var summary = routes[0].summary;
+          const summary = e.routes[0].summary;
+          const distanceInKilometers = (summary.totalDistance / 1000).toFixed(
+            2
+          );
+          const etaInHours = distanceInKilometers / FIXED_SPEED_KMH;
+          const durationInMinutes = Math.round(etaInHours * 60);
 
-          var distanceInKilometers = (summary.totalDistance / 1000).toFixed(2); // Distance in km
-          var etaInHours = distanceInKilometers / FIXED_SPEED_KMH; // ETA based on assumed speed
-          var durationInMinutes = Math.round(etaInHours * 60); // ETA in minutes
-
-          // Update the UI with ETA and distance
+          // Update ETA and distance
           document.getElementById("eta").innerText =
             "Estimated arrival: " + durationInMinutes + " minutes";
           document.getElementById("distance").innerText =
             "Distance to destination: " + distanceInKilometers + " km";
         });
 
-        // Keep map centered on the rider's location at a constant zoom
+        // Center map on rider's position
         map.setView([lat, lng], ZOOM_LEVEL, { animate: true });
       }
 
-      // Function to handle GPS position updates
-      function trackRiderPosition() {
-        navigator.geolocation.watchPosition(
-          function (position) {
-            var riderLat = position.coords.latitude;
-            var riderLng = position.coords.longitude;
-
-            // Log the current GPS position for debugging
-            console.log("Current position:", riderLat, riderLng);
-
-            // Update rider's position and calculate new route
-            updateRiderLocation(riderLat, riderLng);
-          },
-          function (error) {
-            console.error("Error getting GPS position:", error);
-          },
-          {
-            enableHighAccuracy: true, // Requests the most accurate location (more battery use)
-            timeout: 10000, // Maximum wait time to get a position (10 seconds)
-            maximumAge: 0, // Ensure that the position is not cached
-          }
-        );
-      }
-
-      // Start tracking the rider's position
-      trackRiderPosition();
+      // Start listening to driver's location in real-time
+      listenToDriverLocation(referenceNumber, updateRiderLocation);
     </script>
   </body>
 </html>

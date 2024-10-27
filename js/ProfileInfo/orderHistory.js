@@ -18,6 +18,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   let selectedRating = null;
   // Combine both results
   let allOrders = [];
+  // TODO: fix this show review modal, it does not work.
 
   async function showReviewModal(orderId) {
     const orderDoc = await getDoc(

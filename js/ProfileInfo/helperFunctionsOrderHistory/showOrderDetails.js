@@ -9,6 +9,8 @@ export async function showOrderDetails(orderId, allOrders) {
     order.orderType === "Delivery" &&
     (order.orderStatus === "Delivered" || order.orderStatus === "Complete");
 
+  const outForDelivery = order.orderStatus === "Out for Delivery";
+
   let orderDetailsHTML = ` 
   <p class="mb-2"><strong>Reference Number:</strong> ${
     order.referenceNumber
@@ -20,6 +22,16 @@ export async function showOrderDetails(orderId, allOrders) {
     <p class="mb-2"><strong>Proof of Delivery Image:</strong></p>
     <p>View the image <a href="${order.proofOfDeliveryImage}" target="_blank" class="text-blue-600 underline">here</a>.</p>
   `
+      : ""
+  }
+  ${
+    outForDelivery
+      ? `
+      <p class="mb-2"><strong>Realtime Location:</strong> ${order.assignedDriver.driverName} </p>
+      <a href="realTimeDeliveryTracking.html?driverId=${order.assignedDriver.driverId}&referenceNumber=${order.referenceNumber}&customerLat=${order.coordinates.lat}&customerLng=${order.coordinates.lng}" class="text-blue-600 underline" target="_blank">
+        View driver's location in real time
+      </a>
+`
       : ""
   }
   <p class="mb-2"><strong>Billing Name:</strong> ${order.billingName}</p>

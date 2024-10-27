@@ -12,6 +12,7 @@ function submitForm() {
     const pinAddress = document.getElementById("pinAddress").value;
     const date = document.getElementById("date-picker").value;
     const timeValue = document.getElementById("time").value;
+    const landmark = document.getElementById("landmark").value;
 
     const time = formatTimeTo12Hour(timeValue);
 
@@ -103,6 +104,7 @@ function submitForm() {
     })
       .then((response) => response.json())
       .then((response) => {
+        console.log(landmark);
         // Save to local storage
         localStorage.setItem("paymentIntentID", response.paymentIntentID);
         localStorage.setItem("fullAddress", addressToUse);
@@ -112,6 +114,7 @@ function submitForm() {
         localStorage.setItem("orderType", selectedOption);
         localStorage.setItem("referenceNumber", response.referenceNumber);
         localStorage.setItem("phoneNumber", phoneNumber);
+        localStorage.setItem("landmark", landmark);
 
         window.location.href = response.checkout_url;
       })

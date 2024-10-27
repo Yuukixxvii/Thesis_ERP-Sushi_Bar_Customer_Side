@@ -35,8 +35,7 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.4.1/css/glide.core.min.css"
     />
     <script type="module" src="../js/orderTrackingJS/orderTracking.js"></script>
-    <script src="../tailwind.config.js"></script>
-    <script src="../js/orderTrackingJS/orderTracking.js"></script>
+    <script src="../js/orderTrackingJS/orderTracking.js" type="module"></script>
     <script src="../js/homePageJS/toggle.js"></script>
   </head>
   <header class="sticky top-0 z-50">
@@ -211,10 +210,7 @@
           <!-- Order status will be displayed here -->
         </div>
         <!-- Open the modal using ID.showModal() method -->
-        <div
-          class="flex whitespace-nowrap justify-center items-center bg-white h-10 rounded-lg hidden"
-          id="modalContainer"
-        ></div>
+        <div class="flex hidden" id="modalContainer"></div>
       </div>
     </div>
     <footer class="text-white bg-gray-300">
@@ -279,14 +275,14 @@
                 Join our Team
               </h3>
               <ul>
-                  <li class="mb-2 leading-right-1 mr-2 inline-block">
-                      <a
-                        href="jobPosting.html"
-                        class="font-extrabold transition-colors duration-300 hover:text-emerald-500 focus:text-emerald-600"
-                      >
-                        Job Openings
-                      </a>
-                    </li>
+                <li class="mb-2 leading-right-1 mr-2 inline-block">
+                  <a
+                    href="jobPosting.html"
+                    class="font-extrabold transition-colors duration-300 hover:text-emerald-500 focus:text-emerald-600"
+                  >
+                    Job Openings
+                  </a>
+                </li>
               </ul>
             </nav>
             <nav

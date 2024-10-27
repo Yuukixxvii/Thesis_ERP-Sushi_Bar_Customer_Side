@@ -40,6 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const orderAmount = parseFloat(localStorage.getItem("cartTotal")); // Ensure orderAmount is a number
   const paymentStatus = localStorage.getItem("paymentStatus");
   const paidAtDate = localStorage.getItem("paidAtDate");
+  const landmark = localStorage.getItem("landmark");
 
   // delivery locations
   const storedCoordinates = JSON.parse(localStorage.getItem("coordinates"));
@@ -121,6 +122,7 @@ document.addEventListener("DOMContentLoaded", () => {
         assignedDriver: assignedDriver,
         coordinates: storedCoordinates,
         pinAddress: pinAddress,
+        landmark: landmark,
         fullAddress: fullAddress,
         branch: branch,
         wantedTime: wantedTime,
@@ -208,6 +210,7 @@ document.addEventListener("DOMContentLoaded", () => {
             assignedDriver: "none",
             coordinates: storedCoordinates,
             pinAddress: pinAddress,
+            landmark: landmark,
             fullAddress: fullAddress,
             branch: branch,
             wantedTime: wantedTime,
