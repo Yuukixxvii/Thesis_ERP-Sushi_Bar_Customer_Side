@@ -204,7 +204,6 @@ document.addEventListener("DOMContentLoaded", function () {
           localStorage.setItem("voucherDiscount", voucherDiscount); // Store voucher discount in localStorage
           localStorage.setItem("isPercentageDiscount", isPercentageDiscount); // Store discount type
           localStorage.setItem("voucherName", appliedVoucher.voucherName); // Store voucher name
-
           updateTotal(); // Update total with voucher discount applied
 
           document.getElementById("voucher").value = ""; // Reset the input field

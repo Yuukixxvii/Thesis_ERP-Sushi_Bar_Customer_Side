@@ -2,6 +2,8 @@ import { orderHistoryTableData } from "./htmlString.js";
 import { markOrderAsCancelled } from "./markOrderAsCancelled.js";
 import { markOrderAsReceived } from "./markOrderAsReceived.js";
 import { showOrderDetails } from "./showOrderDetails.js";
+import { showRealTImeTrackingLink } from "./showRealTImeTrackingLink.js";
+import { showReviewModal } from "./showReviewModal.js";
 import { updatePagination } from "./updatePagination.js";
 
 export function renderOrders(filteredOrders, currentPage, ordersPerPage, user) {
@@ -23,6 +25,14 @@ export function renderOrders(filteredOrders, currentPage, ordersPerPage, user) {
     button.addEventListener("click", async (event) => {
       const orderId = event.target.getAttribute("data-order-id");
       await showOrderDetails(orderId, filteredOrders);
+    });
+  });
+
+  // Re-attach event listeners after rendering
+  document.querySelectorAll(".view-realtimelink-button").forEach((button) => {
+    button.addEventListener("click", async (event) => {
+      const orderId = event.target.getAttribute("data-order-id");
+      await showRealTImeTrackingLink(orderId, filteredOrders);
     });
   });
 

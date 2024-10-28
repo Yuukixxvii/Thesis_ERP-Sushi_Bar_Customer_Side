@@ -6,6 +6,12 @@ function submitFormCOD() {
     event.preventDefault();
     // Full total of order
     const totalAmount = parseFloat(localStorage.getItem("cartTotal"));
+
+    const cartTotal = parseFloat(localStorage.getItem("cartTotal")); // Get cart total or default to 0
+    // const voucherDiscount = parseFloat(localStorage.getItem("voucherDiscount")); // Parse voucherDiscount if it exists
+
+    // Apply discount only if voucherDiscount exists, otherwise keep cartTotal as is
+
     if (totalAmount <= 0) {
       alert("You can't checkout if you did not add anything to the cart!");
       return;
@@ -26,8 +32,6 @@ function submitFormCOD() {
     const date = document.getElementById("date-picker").value;
     const timeValue = document.getElementById("time").value;
     const landmark = document.getElementById("landmark").value;
-
-    console.log(landmark);
 
     const time = formatTimeTo12Hour(timeValue);
 
@@ -61,6 +65,7 @@ function submitFormCOD() {
 
     // GET THE CART ITEMS FROM LOCAL STORAGE
     const deliveryFee = parseFloat(localStorage.getItem("deliveryFee")) || 0;
+    console.log(voucherDiscount);
 
     // get the cart items (json format)
     const cartItemsJSON = localStorage.getItem("cartItems");
@@ -114,7 +119,12 @@ function submitFormCOD() {
         localStorage.removeItem("paymentIntentID");
         // change value of cartTotal
         localStorage.removeItem("cartTotal");
-        localStorage.setItem("cartTotal", data.orderAmount);
+
+        const orderAmount = voucherDiscount
+          ? data.orderAmount * (1 - voucherDiscount)
+          : data.orderAmount;
+
+        localStorage.setItem("cartTotal", orderAmount);
 
         // needs to set the local storage first before redirect.
         setTimeout(() => {

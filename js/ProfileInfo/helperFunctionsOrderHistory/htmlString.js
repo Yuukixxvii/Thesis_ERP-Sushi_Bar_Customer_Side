@@ -63,6 +63,11 @@ export const orderHistoryTableData = (orderData) => {
             orderData.id
           }" class="view-details-button px-3 py-1 text-white bg-green-600 rounded-md hover:bg-green-700 transition duration-300 w-28 h-10">View Details</button>
         </td>
+           <td class="px-4 py-4 text-sm">
+          <button data-order-id="${
+            orderData.id
+          }" class="view-realtimelink-button px-3 py-1 text-white bg-green-600 rounded-md hover:bg-green-700 transition duration-300 w-28 h-10">View Link</button>
+        </td>
          <td class="px-4 py-4 text-sm text-gray-700 dark:text-gray-200">
           ${orderData.branch}
         </td>

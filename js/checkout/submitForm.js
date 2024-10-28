@@ -104,7 +104,6 @@ function submitForm() {
     })
       .then((response) => response.json())
       .then((response) => {
-        console.log(landmark);
         // Save to local storage
         localStorage.setItem("paymentIntentID", response.paymentIntentID);
         localStorage.setItem("fullAddress", addressToUse);
