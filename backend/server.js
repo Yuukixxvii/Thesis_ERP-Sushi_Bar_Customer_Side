@@ -41,6 +41,10 @@ app.use("/addCustomerTicket", verifyToken, addTicket);
 const sendNewMessage = require("./ticketReportFunctions/sendNewMessageToConversation.js");
 app.use("/sendNewMessage", verifyToken, sendNewMessage);
 
+// Job application
+const submitJobApplication = require("./submitJobApplication/submitJobApplication.js");
+app.use("/submitJobApplication", verifyToken, submitJobApplication);
+
 // Serve static files
 app.use("/", express.static(path.join(__dirname, "..")));
 app.use("/assets", express.static(path.join(__dirname, "..", "assets")));

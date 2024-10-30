@@ -11,7 +11,7 @@ export async function showOrderDetails(orderId, allOrders) {
 
   const outForDelivery = order.orderStatus === "Out for Delivery";
 
-  let orderDetailsHTML = ` 
+  let orderDetailsHTML = `
   <p class="mb-2"><strong>Reference Number:</strong> ${
     order.referenceNumber
   }</p>
