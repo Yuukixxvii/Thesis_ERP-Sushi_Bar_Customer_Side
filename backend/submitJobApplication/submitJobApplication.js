@@ -11,6 +11,9 @@ router.post("/", async (req, res) => {
 
     await jobApplicationRef.add({
       ...jobApplicationDetails,
+      customerID: req.user.uid,
+      approvalStatus: [],
+      status: "pending",
       createdAt: Timestamp.now(),
     });
 
