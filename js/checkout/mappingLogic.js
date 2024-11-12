@@ -331,38 +331,4 @@ function restrictPastDatesAndTimes() {
 
 restrictPastDatesAndTimes();
 
-document.addEventListener("DOMContentLoaded", function () {
-  // Event listener for the checkbox
-  const useOtherAddressCheckbox = document.getElementById("useOtherAddress");
-  const otherAddressFields = document.getElementById("otherAddressFields");
-
-  useOtherAddressCheckbox.addEventListener("change", () => {
-    if (useOtherAddressCheckbox.checked) {
-      otherAddressFields.classList.remove("hidden");
-      otherAddressFields.querySelectorAll("input").forEach((input) => {
-        input.setAttribute("required", "required");
-      });
-    } else {
-      otherAddressFields.classList.add("hidden");
-      otherAddressFields.querySelectorAll("input").forEach((input) => {
-        input.removeAttribute("required");
-      });
-    }
-  });
-
-  codCheckBox.addEventListener("change", () => {
-    if (codCheckBox.checked) {
-      checkoutBtn.classList.add("hidden");
-      checkoutBtnCOD.classList.remove("hidden");
-
-      submitFormCOD();
-    } else {
-      checkoutBtnCOD.classList.add("hidden");
-      checkoutBtn.classList.remove("hidden");
-
-      submitForm();
-    }
-  });
-});
-
 export { grynWasabiSushiBarLocations, map };

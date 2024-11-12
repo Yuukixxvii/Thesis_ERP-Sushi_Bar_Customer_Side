@@ -8,7 +8,15 @@ function submitForm() {
     const lastName = document.getElementById("lastName").value;
     const email = document.getElementById("email").value;
     const phoneNumber = document.getElementById("phoneNumber").value;
-    const fullAddress = document.getElementById("fullAddress").value;
+    // Combining separate address fields into one full address
+    const streetAddress = document.getElementById("streetAddress").value;
+    const barangay = document.getElementById("barangay").value;
+    const townCity = document.getElementById("townCity").value;
+    const province = document.getElementById("province").value;
+    const zipCode = document.getElementById("zipCode").value;
+    // Concatenate to form the full address
+    const fullAddress = `${streetAddress}, ${barangay}, ${townCity}, ${province}, ${zipCode}`;
+    // Other form fields
     const pinAddress = document.getElementById("pinAddress").value;
     const date = document.getElementById("date-picker").value;
     const timeValue = document.getElementById("time").value;
@@ -66,20 +74,6 @@ function submitForm() {
 
     // Logic to handle other address
     let addressToUse = fullAddress;
-    if (useOtherAddressCheckbox.checked) {
-      const streetAddress = document.getElementById("streetAddress").value;
-      const barangay = document.getElementById("barangay").value;
-      const city = document.getElementById("city").value;
-      const province = document.getElementById("province").value;
-
-      const otherAddress = {
-        streetAddress,
-        barangay,
-        city,
-        province,
-      };
-      addressToUse = `${otherAddress.streetAddress}, ${otherAddress.barangay}, ${otherAddress.city}, ${otherAddress.province}`;
-    }
 
     fetch("/createCheckoutSession", {
       method: "POST",
