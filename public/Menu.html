@@ -67,7 +67,7 @@
                         <a href="Menu.html" class="block py-2 px-3 text-black border-b border-yellow-500 hover:bg-gray-50 md:hover:bg-transparent md:border-0 md:hover:text-yellow-500 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-yellow-500 md:dark:hover:bg-transparent dark:border-gray-700">Menu</a>
                     </li>
                     <li>
-                        <a href="#" class="block py-2 px-3 text-black border-b border-yellow-500 hover:bg-gray-50 md:hover:bg-transparent md:border-0 md:hover:text-yellow-500 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-yellow-500 md:dark:hover:bg-transparent dark:border-gray-700">Promos</a>
+                        <a href="Menu.html#Promos" class="block py-2 px-3 text-black border-b border-yellow-500 hover:bg-gray-50 md:hover:bg-transparent md:border-0 md:hover:text-yellow-500 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-yellow-500 md:dark:hover:bg-transparent dark:border-gray-700">Promos</a>
                     </li>
                     <li>
                         <a href="branches.html" class="block py-2 px-3 text-black border-b border-yellow-500 hover:bg-gray-50 md:hover:bg-transparent md:border-0 md:hover:text-yellow-500 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-yellow-500 md:dark:hover:bg-transparent dark:border-gray-700">Branches</a>
@@ -146,62 +146,7 @@
             </svg>
         </button>
         <div class="flex space-x-4 overflow-x-auto text-center font-serif font-bold whitespace-nowrap" x-ref="categoryNav" id="categoryNav">
-            <!-- Category links with SVG icons and text -->
-            <!-- Adjusted for consistent layout and 150x150 image size -->
-            <!-- <a href="#ALL" id="ALL" class="category-link flex flex-col items-center justify-center text-gray-600 border-b-2 pb-2 px-4 hover:text-yellow-500 hover:border-yellow-500" :class="{'text-yellow-500 border-yellow-500': activeCategory === 'ALL'}" @click="activeCategory = 'ALL'">
-                <img src="https://e4dmf5ahtyo.exactdn.com/wp-content/uploads/2020/10/site-logo.png?strip=all&lossy=1&ssl=1" alt="COMPLETE MENU" class="w-24 h-24 object-contain">
-                <span class="mt-1">COMPLETE MENU</span>
-            </a> -->
-
-
-            <!-- <a href="#PROMOS" id="promosBtn" class="category-link flex flex-col items-center justify-center text-gray-600 border-b-2 pb-2 px-4 hover:text-yellow-500 hover:border-yellow-500" :class="{'text-yellow-500 border-yellow-500': activeCategory === 'PURE CALIFORNIA MAKI'}" @click="activeCategory = 'Promos'">
-                <img src="../pictures/Pure Cali Maki/doublePureCali.png" alt="PURE CALIFORNIA MAKI" class="w-24 h-24 object-contain">
-                <span class="mt-1">Promotions</span>
-            </a>
-            <a href="#PURE CALIFORNIA MAKI" id="pureCaliforniaBtn" class="category-link flex flex-col items-center justify-center text-gray-600 border-b-2 pb-2 px-4 hover:text-yellow-500 hover:border-yellow-500" :class="{'text-yellow-500 border-yellow-500': activeCategory === 'PURE CALIFORNIA MAKI'}" @click="activeCategory = 'PURE CALIFORNIA MAKI'">
-                <img src="../pictures/Pure Cali Maki/doublePureCali.png" alt="PURE CALIFORNIA MAKI" class="w-24 h-24 object-contain">
-                <span class="mt-1">PURE CALIFORNIA MAKI</span>
-            </a>
-            <a href="#SUSHI FIESTA" id="sushiFiestaBtn" class="category-link flex flex-col items-center justify-center text-gray-600 border-b-2 pb-2 px-4 hover:text-yellow-500 hover:border-yellow-500" :class="{'text-yellow-500 border-yellow-500': activeCategory === 'SUSHI FIESTA'}" @click="activeCategory = 'SUSHI FIESTA'">
-                <img src="../pictures/Sushi Fiesta/sushiFChicken.png" alt="SUSHI FIESTA" class="w-24 h-24 object-contain">
-                <span class="mt-1">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUSHI FIESTA&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-            </a>
-            <a href="#MAKI FIESTA" id="makiFiestaBtn" class="category-link flex flex-col items-center justify-center text-gray-600 border-b-2 pb-2 px-4 hover:text-yellow-500 hover:border-yellow-500" :class="{'text-yellow-500 border-yellow-500': activeCategory === 'MAKI FIESTA'}" @click="activeCategory = 'MAKI FIESTA'">
-                <img src="../pictures/Maki Fiesta/doubleMaki.png" alt="MAKI FIESTA" class="w-24 h-24 object-contain">
-                <span class="mt-1">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MAKI FIESTA&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-            </a>
-            <a href="#MIX SUSHI" id="mixSushiBtn" class="category-link flex flex-col items-center justify-center text-gray-600 border-b-2 pb-2 px-4 hover:text-yellow-500 hover:border-yellow-500" :class="{'text-yellow-500 border-yellow-500': activeCategory === 'MIX SUSHI'}" @click="activeCategory = 'MIX SUSHI'">
-                <img src="../pictures/Mix Sushi/doubleMixSushi.png" alt="MIX SUSHI" class="w-24 h-24 object-contain">
-                <span class="mt-1">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MIX SUSHI&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-            </a>
-            <a href="#PASTA" id="pastaBtn" class="category-link flex flex-col items-center justify-center text-gray-600 border-b-2 pb-2 px-4 hover:text-yellow-500 hover:border-yellow-500" :class="{'text-yellow-500 border-yellow-500': activeCategory === 'PASTA'}" @click="activeCategory = 'PASTA'">
-                <img src="../pictures/Pasta/chapchae.png" alt="PASTA" class="w-24 h-24 object-contain">
-                <span class="mt-1">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PASTA&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-            </a>
-            <a href="#SIOMAI" id="siomaiBtn" class="category-link flex flex-col items-center justify-center text-gray-600 border-b-2 pb-2 px-4 hover:text-yellow-500 hover:border-yellow-500" :class="{'text-yellow-500 border-yellow-500': activeCategory === 'SIOMAI'}" @click="activeCategory = 'SIOMAI'">
-                <img src="../pictures/Siomai/b10BeefSiomai.png" alt="SIOMAI" class="w-24 h-24 object-contain">
-                <span class="mt-1">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SIOMAI&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-            </a>
-            <a href="#SASHIMI" id="sashimiBtn" class="category-link flex flex-col items-center justify-center text-gray-600 border-b-2 pb-2 px-4 hover:text-yellow-500 hover:border-yellow-500" :class="{'text-yellow-500 border-yellow-500': activeCategory === 'SASHIMI'}" @click="activeCategory = 'SASHIMI'">
-                <img src="../pictures/Sashimi/10mixSushi.png" alt="SASHIMI" class="w-24 h-24 object-contain">
-                <span class="mt-1">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SASHIMI&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-            </a>
-            <a href="#SIDES & DESSERT" id="sidesAndDessertsBtn" class="category-link flex flex-col items-center justify-center text-gray-600 border-b-2 pb-2 px-4 hover:text-yellow-500 hover:border-yellow-500" :class="{'text-yellow-500 border-yellow-500': activeCategory === 'SIDES & DESSERT'}" @click="activeCategory = 'SIDES & DESSERT'">
-                <img src="../pictures/Sides & Dessert/jappyChic.png" alt="SIDES & DESSERT" class="w-24 h-24 object-contain">
-                <span class="mt-1">SIDES & DESSERT</span>
-            </a>
-            <a href="#SUSHI CAKE LETTERS" id="sushiCakeLetters" class="category-link flex flex-col items-center justify-center text-gray-600 border-b-2 pb-2 px-4 hover:text-yellow-500 hover:border-yellow-500" :class="{'text-yellow-500 border-yellow-500': activeCategory === 'SUSHI CAKE LETTERS'}" @click="activeCategory = 'SUSHI CAKE LETTERS'">
-                <img src="../pictures/Sushi Cake Letters/sushiCLA.png" alt="SUSHI CAKE LETTERS" class="w-24 h-24 object-contain">
-                <span class="mt-1">SUSHI CAKE LETTERS</span>
-            </a>
-            <a href="#SUSHI CAKE NUMBERS" id="sushiCakeNumbers" class="category-link flex flex-col items-center justify-center text-gray-600 border-b-2 pb-2 px-4 hover:text-yellow-500 hover:border-yellow-500" :class="{'text-yellow-500 border-yellow-500': activeCategory === 'SUSHI CAKE NUMBERS'}" @click="activeCategory = 'SUSHI CAKE NUMBERS'">
-                <img src="../pictures/Sushi Cake Numbers/sushiCake1.png" alt="SUSHI CAKE NUMBERS" class="w-24 h-24 object-contain">
-                <span class="mt-1">SUSHI CAKE NUMBERS</span>
-            </a>
-            <a href="#SUSHI CAKE SHAPES" id="sushiCakeShapes" class="category-link flex flex-col items-center justify-center text-gray-600 border-b-2 pb-2 px-4 hover:text-yellow-500 hover:border-yellow-500" :class="{'text-yellow-500 border-yellow-500': activeCategory === 'SUSHI CAKE SHAPES'}" @click="activeCategory = 'SUSHI CAKE SHAPES'">
-                <img src="../pictures/Sushi Cake Shapes/sushiCHeart.png" alt="SUSHI CAKE SHAPES" class="w-24 h-24 object-contain">
-                <span class="mt-1">SUSHI CAKE SHAPES</span>
-            </a> -->
+        
         </div>
         <button 
             class="category-nav-btn text-black px-2" 
@@ -433,7 +378,29 @@
               </li>
             </ul>
           </nav>
+            <nav
+              class="col-span-2 md:col-span-2 lg:col-span-3"
+              aria-labelledby="footer-docs-dark"
+            >
+              <h3
+                class="mt-4 mb-6 text-base font-medium text-white"
+                id="footer-docs-dark"
+              >
+                Join our Team
+              </h3>
+              <ul>
+                <li class="mb-2 leading-right-1 mr-2 inline-block">
+                  <a
+                    href="jobPosting.html"
+                    class="font-extrabold transition-colors duration-300 hover:text-emerald-500 focus:text-emerald-600"
+                  >
+                    Job Openings
+                  </a>
+                </li>
+              </ul>
+            </nav>
           <nav class="col-span-2 md:col-span-2 lg:col-span-3" aria-labelledby="footer-docs-dark">
+            
             <h3 class="mt-4 mb-6 text-base font-medium text-white" id="footer-docs-dark">Operating Hours</h3>
             <ul>
               <li class="mb-2 leading-right-1 mr-2 inline-block">
@@ -494,6 +461,31 @@
       </div>
     </div>
   </footer>
+  <script type="module">
+  // Listen for Firestore's dynamic content rendering
+  import { generateListItems } from "../js/generateMenu/generateMenu.js"
+  document.addEventListener("DOMContentLoaded", () => {
+    // Get the hash from the URL (e.g., #Promos)
+    const hash = window.location.hash.substring(1); // Remove the '#' to get the category name
+
+    if (hash) {
+      // Wait for Firestore to render the categories
+      const interval = setInterval(() => {
+        const categoryLink = document.querySelector(`a[href="#${hash}"]`);
+        if (categoryLink) {
+          clearInterval(interval); // Stop checking once the category link is found
+          
+          // Scroll to the category section
+          const menuContainer = document.getElementById("menuContainer");
+          menuContainer.innerHTML = ""; // Clear the existing menu
+          generateListItems(hash); // Dynamically generate items for the category
+          categoryLink.scrollIntoView({ behavior: "smooth" });
+        }
+      }, 100); // Check every 100ms until the categories are rendered
+    }
+  });
+</script>
+
 <script>
 // Function to show the success notification
 function showSuccessNotif(message) {
