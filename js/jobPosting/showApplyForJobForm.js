@@ -31,6 +31,7 @@ const uploadFileAndGetURL = async (file) => {
 const submitFormToServer = async (jobApplicationObject, user, file) => {
   const modal = document.getElementById("applyForJob-modal");
   let fileDownloadURLObject;
+
   try {
     fileDownloadURLObject = await uploadFileAndGetURL(file);
 
@@ -43,18 +44,71 @@ const submitFormToServer = async (jobApplicationObject, user, file) => {
       "/submitJobApplication",
       user
     );
-    alert("Submission Successful!");
+
+    showModal("Submission Successful!", "success");
     modal.classList.add("hidden");
   } catch (error) {
     console.log("Error!", error.message);
-    const fileRef = ref(
-      storage,
-      "jobApplicationFiles/" + fileDownloadURLObject.fileID
-    );
-    await deleteObject(fileRef);
-    alert("Error! Submission Failed!", error.message);
+
+    if (fileDownloadURLObject) {
+      const fileRef = ref(
+        storage,
+        "jobApplicationFiles/" + fileDownloadURLObject.fileID
+      );
+      await deleteObject(fileRef);
+    }
+
+    showModal("Error! Submission Failed!", "error");
   }
 };
+
+// Modal function to replace alerts
+const showModal = (message, type) => {
+  const existingModal = document.getElementById("custom-modal");
+  if (existingModal) existingModal.remove();
+
+  const modalHtml = `
+    <div id="custom-modal" class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
+      <div class="bg-gradient-to-r from-gray-400 via-gray-500 to-gray-600 rounded-lg p-6 shadow-xl max-w-md w-full text-center">
+        <h2 class="text-2xl font-extrabold ${
+          type === "success"
+            ? "text-green-300"
+            : type === "error"
+            ? "text-red-300"
+            : "text-white"
+        } mb-4">
+          ${
+            type === "success"
+              ? "✅ Success"
+              : type === "error"
+              ? "🚨 Error"
+              : "ℹ️ Info"
+          }
+        </h2>
+        <p class="text-white text-lg mb-6">${message}</p>
+        <button id="close-modal-btn" class="px-5 py-2 bg-black text-white rounded-full font-semibold hover:opacity-80 transform transition-transform duration-200">
+          Close
+        </button>
+      </div>
+    </div>
+  `;
+
+  document.body.insertAdjacentHTML("beforeend", modalHtml);
+
+  const closeModalBtn = document.getElementById("close-modal-btn");
+  const modalElement = document.getElementById("custom-modal");
+
+  const closeModal = () => {
+    modalElement.remove();
+  };
+
+  closeModalBtn.addEventListener("click", closeModal);
+
+  modalElement.addEventListener("click", (event) => {
+    if (event.target === modalElement) closeModal();
+  });
+};
+
 
 export async function showApplyForJob(jobPostData, id, user) {
   const job = jobPostData.find((job) => job.id === id);
@@ -237,18 +291,19 @@ export async function showApplyForJob(jobPostData, id, user) {
     dropArea.classList.remove("border-green-500");
   });
 
+  // Updated event listeners
   dropArea.addEventListener("drop", (event) => {
     event.preventDefault();
-    dropArea.classList.remove("border-green-500");
+      dropArea.classList.remove("border-green-500");
 
-    const file = event.dataTransfer.files[0];
-    if (validateFile(file)) {
-      fileInput.files = event.dataTransfer.files;
-      displayFileName(file);
-    } else {
-      alert("Please upload a PDF or Word document.");
-    }
-  });
+  const file = event.dataTransfer.files[0];
+  if (validateFile(file)) {
+    fileInput.files = event.dataTransfer.files;
+    displayFileName(file);
+  } else {
+    showModal("Please upload a PDF or Word document.", "error");
+  }
+});
 
   // Update file name on input change
   fileInput.addEventListener("change", (event) => {
@@ -256,7 +311,7 @@ export async function showApplyForJob(jobPostData, id, user) {
     if (file && validateFile(file)) {
       displayFileName(file);
     } else {
-      alert("Please upload a PDF or Word document.");
+      showModal("Please upload a PDF or Word document.", "error");
       fileInput.value = ""; // Clear invalid file input
     }
   });
@@ -264,12 +319,12 @@ export async function showApplyForJob(jobPostData, id, user) {
   // Form submission with file validation
   document.getElementById(formId).addEventListener("submit", (event) => {
     event.preventDefault();
-
+  
     const email = document.getElementById(emailId).value;
     const phoneNumber = document.getElementById(phoneId).value;
     const name = document.getElementById(nameId).value;
     const resumeFile = fileInput.files[0];
-
+  
     if (resumeFile && validateFile(resumeFile)) {
       const jobApplicationObject = {
         documentID: id,
@@ -281,10 +336,10 @@ export async function showApplyForJob(jobPostData, id, user) {
         category: job.category,
         jobType: job.jobType,
       };
-
+  
       submitFormToServer(jobApplicationObject, user, resumeFile);
     } else {
-      alert("Please upload a valid resume (PDF or Word document).");
+      showModal("Please upload a valid resume (PDF or Word document).", "error");
     }
   });
 }

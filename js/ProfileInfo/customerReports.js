@@ -9,6 +9,36 @@ import {
 import { db, auth } from "../firebaseconfig.js";
 import { fetchRequestComponent } from "../fetchRequestComponent.js";
 
+// Function to create and display a modal
+function createModal(message, type) {
+  const modalId = `modal-${Date.now()}`;
+  const modalHtml = `
+    <div id="${modalId}" class="fixed inset-0 flex items-center justify-center bg-gray-800 bg-opacity-75 z-50">
+      <div class="bg-gradient-to-br from-gray-500 via-gray-400 to-gray-500 rounded-xl p-6 shadow-lg w-96 text-center">
+        <h2 class="text-2xl font-bold ${
+          type === "success" ? "text-green-600" : "text-red-600"
+        } mb-4">
+          ${type === "success" ? "✅ Success!" : "⚠️ Error"}
+        </h2>
+        <p class="text-white mb-6">${message}</p>
+        <button id="${modalId}-close" class="px-4 py-2 bg-gray-900 text-white rounded-full font-medium hover:bg-gray-700 transition">
+          OK
+        </button>
+      </div>
+    </div>
+  `;
+
+  document.body.insertAdjacentHTML("beforeend", modalHtml);
+
+  const closeModal = () => {
+    document.getElementById(modalId).remove();
+  };
+
+  document
+    .getElementById(`${modalId}-close`)
+    .addEventListener("click", closeModal);
+}
+
 // Function to submit the report
 export async function submitReport(event) {
   event.preventDefault(); // Prevent the default form submission
@@ -35,8 +65,9 @@ export async function submitReport(event) {
     !reportDetails.reportDescription ||
     !reportDetails.reportSubject
   ) {
-    return alert(
-      "Please fill out all the fields before submitting the report."
+    return createModal(
+      "Please fill out all the fields before submitting the report.",
+      "error"
     );
   }
 
@@ -58,7 +89,7 @@ export async function submitReport(event) {
     document.querySelector('textarea[name="message"]').value = "";
   } catch (error) {
     console.error("Error submitting report:", error);
-    alert("Failed to submit the report. Please try again.");
+    createModal("Failed to submit the report. Please try again.", "error");
   }
 }
 

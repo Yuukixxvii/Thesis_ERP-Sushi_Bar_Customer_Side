@@ -19,8 +19,29 @@ async function trackOrder() {
 
   const modalContainer = document.getElementById("modalContainer");
 
+  const showModal = (title, message) => {
+    const modalHTML = `
+      <div class="fixed inset-0 flex items-center text-center justify-center bg-black bg-opacity-75 z-50">
+        <div class="w-1/3 bg-gradient-to-r from-gray-500 via-gray-400 to-gray-400 rounded-lg shadow-lg p-6">
+          <h3 class="text-xl font-bold text-red-600 mb-4">⚠️ ${title}</h3>
+          <p class="text-white mb-6">${message}</p>
+          <button id="modalCloseButton" class="px-4 py-2 font-serif font-semibold text-center bg-yellow-500 text-white rounded-lg hover:bg-green-600">
+            OK
+          </button>
+        </div>
+      </div>
+    `;
+    const modalWrapper = document.createElement("div");
+    modalWrapper.innerHTML = modalHTML;
+    document.body.appendChild(modalWrapper);
+
+    document.getElementById("modalCloseButton").addEventListener("click", () => {
+      document.body.removeChild(modalWrapper);
+    });
+  };
+
   if (!orderNumber) {
-    alert("Please select a valid reference number");
+    showModal("Error", "Please select a valid reference number");
     modalContainer.classList.add("hidden");
     return;
   }
@@ -41,7 +62,6 @@ async function trackOrder() {
     if (user) {
       const userID = user.uid;
 
-      // Helper function to search for an order in a specified collection
       async function searchOrderInCollection(collectionName) {
         const collectionRef = collection(db, collectionName);
         const q = query(
@@ -53,7 +73,6 @@ async function trackOrder() {
         return await getDocs(q);
       }
 
-      // Try to find the order in both 'paidOrders' and 'codOrders'
       let querySnapshot = await searchOrderInCollection("paidOrders");
       if (querySnapshot.empty) {
         querySnapshot = await searchOrderInCollection("codOrders");
@@ -62,12 +81,11 @@ async function trackOrder() {
       if (querySnapshot.empty) {
         modalContainer.classList.add("hidden");
         setTimeout(() => {
-          alert("No order found with the given reference number");
+          showModal("No Order Found", "No order found with the given reference number");
         }, 300);
         return;
       }
 
-      // Process the order if found
       querySnapshot.forEach((doc) => {
         const orderData = doc.data();
         const orderId = doc.id;
@@ -91,8 +109,6 @@ async function trackOrder() {
             false
           );
         } else if (typeof orderData.assignedDriver === "object") {
-          console.log("helloSSSS");
-          console.log(orderData.orderStatus, orderData.orderType);
           if (
             orderData.orderStatus.trim() === "Out for Delivery" &&
             orderData.orderType.trim() === "Delivery"
@@ -167,55 +183,40 @@ async function trackOrder() {
         document.getElementById("order-status").innerHTML = statusHtml;
         if (orderData.orderType === "Delivery") {
           document.getElementById("modalContainer").innerHTML = `
-                            <button class="btn w-full" onclick="my_modal_5.showModal()">View Assigned Driver</button>
-                            <dialog id="my_modal_5" class="modal">
-                                <div class="modal-box">
-                                    <h3 class="text-lg font-bold">  ${
-                                      typeof orderData.assignedDriver ===
-                                      "object"
-                                        ? orderData.assignedDriver.driverName
-                                        : orderData.assignedDriver
-                                    }</h3>
-                                     <p class="py-4">
-                                        ${
-                                          typeof orderData.assignedDriver ===
-                                          "object"
-                                            ? orderData.assignedDriver
-                                                .contactNumber
-                                            : "Press ESC key or click the button below to close"
-                                        }
-                                    </p>
-                                    <p>  ${
-                                      orderData.orderType === "Delivery" &&
-                                      orderData.orderStatus ===
-                                        "Out For Delivery"
-                                        ? `
-                                      <p class="py-4"> The driver will deliver the product within the day. Please keep your lines open. </p>
-                                    `
-                                        : ""
-                                    }</p>
-                                    <div class="modal-action">
-                                    <form method="dialog">
-                                        <!-- if there is a button in form, it will close the modal -->
-                                        <button class="btn">Close</button>
-                                    </form>
-                                    </div>
-                                </div>
-                                </dialog>
-
-                          
-                        `;
-        } else {
-          document.getElementById("modalContainer").innerHTML = `
-                        
-                        `;
+            <button class="btn w-full" onclick="my_modal_5.showModal()">View Assigned Driver</button>
+            <dialog id="my_modal_5" class="modal">
+              <div class="modal-box">
+                <h3 class="text-lg font-bold">${
+                  typeof orderData.assignedDriver === "object"
+                    ? orderData.assignedDriver.driverName
+                    : orderData.assignedDriver
+                }</h3>
+                <p class="py-4">${
+                  typeof orderData.assignedDriver === "object"
+                    ? orderData.assignedDriver.contactNumber
+                    : "Press ESC key or click the button below to close"
+                }</p>
+                <p>${
+                  orderData.orderType === "Delivery" &&
+                  orderData.orderStatus === "Out For Delivery"
+                    ? `<p class="py-4"> The driver will deliver the product within the day. Please keep your lines open. </p>`
+                    : ""
+                }</p>
+                <div class="modal-action">
+                  <form method="dialog">
+                    <button class="btn">Close</button>
+                  </form>
+                </div>
+              </div>
+            </dialog>`;
         }
       });
     } else {
-      alert("User not logged in");
+      showModal("Authentication Error", "User not logged in");
     }
   });
 }
+
 
 function toggleDrawer() {
   var drawer = document.getElementById("mega-menu-full-image");
