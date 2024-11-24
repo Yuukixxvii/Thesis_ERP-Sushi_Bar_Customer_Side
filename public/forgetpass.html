@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css">
     <link rel="stylesheet" href="../css/output.css">
     <script src="../node_modules/kutty/dist/kutty.min.js"></script>
-    <script src="../js/forgetPassJS/forgetPass.js"></script>
+    <script src="../js/signInAndForgetPassJS/forgetPass.js" type="module"></script>
 </head>
     <body class="bg-gray-500" >
         <section class="flex items-center justify-center min-h-screen">
@@ -18,11 +18,14 @@
                     <form id="ConfirmForm" class="mb-8 space-y-4">
                         <label class="block">
                             <span class="block mb-1 text-xs font-medium text-gray-700">Email</span>
-                            <input class="form-input w-full border border-gray-300 rounded p-2" type="email" placeholder="Ex. rhodpascua@gmail.com" inputmode="email" required />
+                            <input class="form-input w-full border border-gray-300 rounded p-2" id="email-address" type="email" placeholder="Ex. rhodpascua@gmail.com" inputmode="email" required />
                         </label>
-                        <input type="submit" id="ConfirmButton" class="block w-full py-3 mt-1 bg-blue-700 text-white rounded text-center hover:bg-blue-800" value="Confirm" />
+                        <input type="submit" id="ConfirmButton" class="block w-full py-3 mt-1 bg-blue-700 text-white rounded text-center hover:bg-blue-800 cursor-pointer" value="Confirm" />
                         <p class="mt-4 text-sm text-center text-gray-400">
-                            <h1 class="font-extrabold text-center text-black">Enter your existing Email account</h1>
+                            <h2 class="font-extrabold text-center text-black">Enter your existing Email account</h2>
+                        </p>
+                        <p class="mt-4 text-sm text-center text-gray-400">
+                            <a class="font-extrabold text-center  underline text-blue-500" href="homepage.html">Go back to login</a>
                         </p>
                     </form>
                     </div>

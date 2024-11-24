@@ -49,7 +49,13 @@ async function updatePasswordHandler(currentPassword, newPassword) {
       // Update password
       await updatePassword(user, newPassword);
 
-      showModal("Password updated successfully!", "success");
+      // Log out the user
+      await signOut(auth);
+
+      showModal(
+        "Password updated successfully! Please login again.",
+        "success"
+      );
     } catch (error) {
       console.error("Error updating password:", error);
       showModal("Error updating password: " + error.message, "error");
