@@ -107,7 +107,9 @@ window.addEventListener("DOMContentLoaded", () => {
   }
 
   // Add an event listener to the submit button
-  document.querySelector("form").addEventListener("submit", submitReport);
+  document
+    .getElementById("ticketFormCustomer")
+    .addEventListener("submit", submitReport);
 
   // Close modal button event
   document.getElementById("closeModalButton").addEventListener("click", () => {

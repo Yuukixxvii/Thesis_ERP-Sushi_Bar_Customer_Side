@@ -22,6 +22,11 @@
     <script type="module" src="../js/ProfileInfo/accounts.js"></script>
     <script type="module" src="../js/ProfileInfo/orderHistory.js"></script>
     <script type="module" src="../js/check-auth.js" defer></script>
+     <link
+      rel="icon"
+      type="image/svg+xml"
+      href="https://firebasestorage.googleapis.com/v0/b/thesisproject-3b822.appspot.com/o/Gryn_Wasabi_Logo(white).jpg?alt=media&token=a59968a5-dba9-498b-9d69-cbb76b743e81"
+    />
     <style>
       /* Add animation for modal appearance */
       @keyframes fadeIn {
@@ -198,6 +203,7 @@
                   </svg>
                   
                 <h1 class="py-2 text-2xl font-semibold">Account settings</h1>
+                   <button id="sendVerificationEmail" class="text-red-500 hover:underline ml-auto ">Verify your email to perform the actions below!</button>
                 </div>
             </div>
             <hr class="mt-4 mb-4" />
@@ -212,7 +218,6 @@
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
                 <p class="text-gray-600">Your name is <strong id="user-name">Loading...</strong></p>
                   <button id="openUsernameButton" class="text-blue-500 hover:underline">Change</button>
-
               </div>
             <hr class="mt-4 mb-4" />
     
@@ -225,8 +230,6 @@
             </div>
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
                 <p class="text-gray-600">Your email address is <strong id="user-email">Loading...</strong></p>
-                <button id="openEmailButton" class="text-blue-500 hover:underline">Change</button>
-
             </div>
             <hr class="mt-4 mb-4" />
     
@@ -360,61 +363,7 @@
 </section>
 
 <!-- Profile Info modals -->
-     <div
-      id="change-email-modal"
-      class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50"
-    >
-      <div
-        class="bg-white rounded-lg shadow-lg w-full max-w-md mx-4 relative overflow-hidden max-h-[90vh]"
-      >
-        <button
-          id="changeEmailCloseModal"
-          class="absolute top-3 right-3 p-1 text-gray-400 hover:text-gray-600 focus:outline-none"
-        >
-          <!-- SVG for Close Icon -->
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke-width="1.5"
-            stroke="currentColor"
-            class="w-6 h-6"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M6 18L18 6M6 6l12 12"
-            />
-          </svg>
-        </button>
-        <h3
-          class="text-lg font-bold text-gray-800 p-4 border-b"
-          id="modal-title"
-        >
-          <img
-            src="https://e4dmf5ahtyo.exactdn.com/wp-content/uploads/2020/10/site-logo.png?strip=all&lossy=1&ssl=1"
-            class="h-9"
-            alt=""
-          />
-        </h3>
 
-        <div
-          id="changeEmail-details-content"
-          class="mr-4 ml-4 max-h-96 md:max-h-[400px] lg:max-h-[500px] xl:max-h-[600px] overflow-y-auto"
-        >
-                <div class="w-full px-4 pt-5 pb-6 bg-white rounded-lg shadow-xl sm:px-6">
-                    <h1 class="mb-4 mt-4 text-2xl font-extrabold leading-snug tracking-tight text-center text-black-500 md:text-5xl">Change Email</h1>
-                    <form id="submitNewEmailForm" class="mb-8 space-y-4">
-                        <label class="block">
-                            <span class="block mb-1 text-xs font-medium text-gray-700">Email</span>
-                            <input class="form-input w-full border border-gray-300 rounded p-2" id="email-address" type="email" placeholder="Ex. rhodpascua@gmail.com" inputmode="email" required />
-                        </label>
-                        <input type="submit" id="submitNewEmailButton" class="block w-full py-3 mt-1 bg-blue-700 text-white rounded text-center hover:bg-blue-800 cursor-pointer" value="Confirm" />
-                    </form>
-                </div>
-        </div>
-      </div>
-    </div>
 
         <div
       id="change-username-modal"
@@ -517,11 +466,70 @@
            <div class="w-full px-4 pt-5 pb-6 bg-white rounded-lg shadow-xl sm:px-6">
                     <h1 class="mb-4 mt-4 text-2xl font-extrabold leading-snug tracking-tight text-center text-black-500 md:text-5xl">Change Number</h1>
                     <form id="submitNewPhoneForm" class="mb-8 space-y-4">
+                       <div id="recaptcha-container"></div> <!-- This is where the reCAPTCHA will appear -->
                         <label class="block">
                             <span class="block mb-1 text-xs font-medium text-gray-700">Number</span>
                             <input class="form-input w-full border border-gray-300 rounded p-2" id="newPhoneNumber" type="text" pattern="^(09|\+639)\d{9}$" placeholder="09xx-xxx-xxxx" maxlength="13"  required />
-                        </label>
+                            <input class="form-input w-full border border-gray-300 rounded p-2" id="verificationCode" type="text" />
+
+                          </label>
                         <input type="submit" id="submitNewPhoneButton" class="block w-full py-3 mt-1 bg-blue-700 text-white rounded text-center hover:bg-blue-800 cursor-pointer" value="Confirm" />
+                    </form>
+                </div>
+        </div>
+      </div>
+    </div>
+
+          <div
+      id="otpCode-modal"
+      class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50"
+    >
+      <div
+        class="bg-white rounded-lg shadow-lg w-full max-w-md mx-4 relative overflow-hidden max-h-[90vh]"
+      >
+        <button
+          id="otpCodeCloseModal"
+          class="absolute top-3 right-3 p-1 text-gray-400 hover:text-gray-600 focus:outline-none"
+        >
+          <!-- SVG for Close Icon -->
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="1.5"
+            stroke="currentColor"
+            class="w-6 h-6"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M6 18L18 6M6 6l12 12"
+            />
+          </svg>
+        </button>
+        <h3
+          class="text-lg font-bold text-gray-800 p-4 border-b"
+          id="modal-title"
+        >
+          <img
+            src="https://e4dmf5ahtyo.exactdn.com/wp-content/uploads/2020/10/site-logo.png?strip=all&lossy=1&ssl=1"
+            class="h-9"
+            alt=""
+          />
+        </h3>
+
+        <div
+          id="otpCode-details-content"
+          class="mr-4 ml-4 max-h-96 md:max-h-[400px] lg:max-h-[500px] xl:max-h-[600px] overflow-y-auto"
+        >
+           <div class="w-full px-4 pt-5 pb-6 bg-white rounded-lg shadow-xl sm:px-6">
+                    <h1 class="mb-4 mt-4 text-2xl font-extrabold leading-snug tracking-tight text-center text-black-500 md:text-5xl">OTP Code</h1>
+                    <form id="submitOTPCode" class="mb-8 space-y-4">
+                        <label class="block">
+                            <span class="block mb-1 text-xs font-medium text-gray-700">Number</span>
+                            <input class="form-input w-full border border-gray-300 rounded p-2" id="verificationCodeOTP" type="text" pattern="^(09|\+639)\d{9}$" placeholder="09xx-xxx-xxxx" maxlength="13"  required />
+                        </label>
+                        <input type="submit" id="submitVerificationCodeBtn" class="block w-full py-3 mt-1 bg-blue-700 text-white rounded text-center hover:bg-blue-800 cursor-pointer" value="Confirm" />
                     </form>
                 </div>
         </div>
@@ -567,7 +575,7 @@
         
           <!-- Form Section -->
           <div class="p-6 border border-gray-300 sm:rounded-md">
-            <form>
+            <form id="ticketFormCustomer">
               <h2 class="text-2xl font-extrabold text-center font-serif text-black mb-8">Submit a Ticket</h2>
               <label class="block mb-6">
                 <span class="text-gray-700">Your Full Name</span>

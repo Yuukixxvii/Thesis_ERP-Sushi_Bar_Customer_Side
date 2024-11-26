@@ -2,16 +2,19 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getStorage } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
 import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-import { getAuth } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import {
+  getAuth,
+  RecaptchaVerifier,
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
 const firebaseConfig = {
-    apiKey: "AIzaSyC8aGBl-v2aY9rP8VkTymQ39LIo2v1GEgI",
-    authDomain: "thesisproject-3b822.firebaseapp.com",
-    projectId: "thesisproject-3b822",
-    storageBucket: "thesisproject-3b822.appspot.com",
-    messagingSenderId: "959719444816",
-    appId: "1:959719444816:web:99d10966d805994b91dc55",
-    measurementId: "G-XCKHSVGV96"
+  apiKey: "AIzaSyC8aGBl-v2aY9rP8VkTymQ39LIo2v1GEgI",
+  authDomain: "thesisproject-3b822.firebaseapp.com",
+  projectId: "thesisproject-3b822",
+  storageBucket: "thesisproject-3b822.appspot.com",
+  messagingSenderId: "959719444816",
+  appId: "1:959719444816:web:99d10966d805994b91dc55",
+  measurementId: "G-XCKHSVGV96",
 };
 
 initializeApp(firebaseConfig);
@@ -19,4 +22,6 @@ const storage = getStorage();
 const db = getFirestore();
 const auth = getAuth();
 
-export { storage, db, auth };
+const recaptchaVerif = RecaptchaVerifier;
+
+export { storage, db, auth, recaptchaVerif };

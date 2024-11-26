@@ -1,441 +1,847 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Gryn Wasabi Sushi Bar</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.4.2/cdn.min.js" defer></script>   
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet">
-    <link href="../css/output.css" rel="stylesheet">
-    <link href="../css/allCSS/branches.css" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.4.2/cdn.min.js" defer></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css"
+    />
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.4.2/cdn.min.js"
+      defer
+    ></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css"
+      rel="stylesheet"
+    />
+    <link href="../css/output.css" rel="stylesheet" />
+    <link href="../css/allCSS/branches.css" rel="stylesheet" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="https://firebasestorage.googleapis.com/v0/b/thesisproject-3b822.appspot.com/o/Gryn_Wasabi_Logo(white).jpg?alt=media&token=a59968a5-dba9-498b-9d69-cbb76b743e81"
+    />
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.4.2/cdn.min.js"
+      defer
+    ></script>
     <script src="../node_modules/flowbite/dist/flowbite.min.js"></script>
     <script src="../node_modules/kutty/dist/kutty.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.0.2/glide.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.4.1/glide.min.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.4.1/css/glide.core.min.css">
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.4.1/css/glide.core.min.css"
+    />
     <script src="../tailwind.config.js"></script>
-</head>
-<header class="sticky top-0 z-50">
-    <nav class="bg-gray-200 border-gray-200 dark:border-gray-600 dark:bg-gray-900">
-        <div class="flex flex-wrap items-center justify-between mx-auto max-w-screen-xl p-4">
-          <!-- Profile icon -->
-          <button type="button" onclick="window.location.href='profileInfo.html'" class="inline-flex items-center justify-center px-2">
-            <svg class="w-7 h-7 mr-2 text-black-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
-                <path d="M10 0a10 10 0 1 0 10 10A10.011 10.011 0 0 0 10 0Zm0 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm0 13a8.949 8.949 0 0 1-4.951-1.488A3.987 3.987 0 0 1 9 13h2a3.987 3.987 0 0 1 3.951 3.512A8.949 8.949 0 0 1 10 18Z"/>
-            </svg>
+  </head>
+  <header class="sticky top-0 z-50">
+    <nav
+      class="bg-gray-200 border-gray-200 dark:border-gray-600 dark:bg-gray-900"
+    >
+      <div
+        class="flex flex-wrap items-center justify-between mx-auto max-w-screen-xl p-4"
+      >
+        <!-- Profile icon -->
+        <button
+          type="button"
+          onclick="window.location.href='profileInfo.html'"
+          class="inline-flex items-center justify-center px-2"
+        >
+          <svg
+            class="w-7 h-7 mr-2 text-black-500 dark:text-gray-400"
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="currentColor"
+            viewBox="0 0 20 20"
+          >
+            <path
+              d="M10 0a10 10 0 1 0 10 10A10.011 10.011 0 0 0 10 0Zm0 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm0 13a8.949 8.949 0 0 1-4.951-1.488A3.987 3.987 0 0 1 9 13h2a3.987 3.987 0 0 1 3.951 3.512A8.949 8.949 0 0 1 10 18Z"
+            />
+          </svg>
         </button>
-            <!-- Shopping cart button with item count -->
-            <div class="flex items-center space-x-4">
-                <button onclick="window.location.href='view-cart.html'" type="button" class="text-black justify-center hover:text-yellow-500 relative">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-                    </svg>
-                    <span id="cartCount" class="absolute -top-2 -right-3 h-6 w-6 bg-red-500 rounded-full flex items-center justify-center text-white text-lg">0</span>
-                </button>
-            </div>
-    
-            <!-- Logo -->
-            <a href="SpecificUserHomePage.html" class="flex items-center mx-auto">
-                <img src="https://e4dmf5ahtyo.exactdn.com/wp-content/uploads/2020/10/site-logo.png?strip=all&lossy=1&ssl=1" class="h-9" alt="Logo" />
-            </a>
-    
-            <!-- Mobile Drawer and Profile Button -->
-            <div class="flex items-center space-x-4 md:hidden">
-                
-    
-                <!-- Drawer toggle button -->
-                <button onclick="toggleDrawer()" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-black rounded-lg hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600">
-                    <span class="sr-only">Open main menu</span>
-                    <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 17 14">
-                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 1h15M1 7h15M1 13h15" />
-                    </svg>
-                </button>
-            </div>
-    
-            <!-- Mega Menu for Desktop -->
-            <div id="mega-menu-full-image" class="hidden md:flex items-center justify-between w-full md:w-auto md:order-1">
-                <ul class="flex flex-col mt-4 font-medium md:flex-row md:mt-0 md:space-x-8 rtl:space-x-reverse">
-                    <li>
-                        <a href="SpecificUserHomePage.html" class="block py-2 px-3 text-black border-b border-yellow-500 hover:bg-gray-50 md:hover:bg-transparent md:border-0 md:hover:text-yellow-500 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-yellow-500 md:dark:hover:bg-transparent dark:border-gray-700">Home</a>
-                    </li>
-                    <li>
-                        <a href="Menu.html#Pasta" class="block py-2 px-3 text-black border-b border-yellow-500 hover:bg-gray-50 md:hover:bg-transparent md:border-0 md:hover:text-yellow-500 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-yellow-500 md:dark:hover:bg-transparent dark:border-gray-700">Menu</a>
-                    </li>
-                    <li>
-                           <a
-                            href="Menu.html#Promos"
-                            class="block py-2 px-3 text-black border-b border-yellow-500 hover:bg-gray-50 md:hover:bg-transparent md:border-0 md:hover:text-yellow-500 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-yellow-500 md:dark:hover:bg-transparent dark:border-gray-700"
-                            >Promos</a
-                          >
-                    </li>
-                    <li>
-                        <a href="branches.html" class="block py-2 px-3 text-black border-b border-yellow-500 hover:bg-gray-50 md:hover:bg-transparent md:border-0 md:hover:text-yellow-500 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-yellow-500 md:dark:hover:bg-transparent dark:border-gray-700">Branches</a>
-                    </li>
-                    <li>
-                        <a href="franchise.html" class="block py-2 px-3 text-black border-b border-yellow-500 hover:bg-gray-50 md:hover:bg-transparent md:border-0 md:hover:text-yellow-500 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-yellow-500 md:dark:hover:bg-transparent dark:border-gray-700">Franchise</a>
-                    </li>
-                    <li>
-                        <a href="orderTracking.html" class="block py-2 px-3 text-black border-b border-yellow-500 hover:bg-gray-50 md:hover:bg-transparent md:border-0 md:hover:text-yellow-500 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-yellow-500 md:dark:hover:bg-transparent dark:border-gray-700">Order Tracking</a>
-                    </li>
-                    <li>
-                        <a href="contact.html" class="block py-2 px-3 text-black border-b border-yellow-500 hover:bg-gray-50 md:hover:bg-transparent md:border-0 md:hover:text-yellow-500 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-yellow-500 md:dark:hover:bg-transparent dark:border-gray-700">Contact</a>
-                    </li>
-                </ul>
-            </div>
+        <!-- Shopping cart button with item count -->
+        <div class="flex items-center space-x-4">
+          <button
+            onclick="window.location.href='view-cart.html'"
+            type="button"
+            class="text-black justify-center hover:text-yellow-500 relative"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-10 w-10"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
+              />
+            </svg>
+            <span
+              id="cartCount"
+              class="absolute -top-2 -right-3 h-6 w-6 bg-red-500 rounded-full flex items-center justify-center text-white text-lg"
+              >0</span
+            >
+          </button>
         </div>
+
+        <!-- Logo -->
+        <a href="SpecificUserHomePage.html" class="flex items-center mx-auto">
+          <img
+            src="https://e4dmf5ahtyo.exactdn.com/wp-content/uploads/2020/10/site-logo.png?strip=all&lossy=1&ssl=1"
+            class="h-9"
+            alt="Logo"
+          />
+        </a>
+
+        <!-- Mobile Drawer and Profile Button -->
+        <div class="flex items-center space-x-4 md:hidden">
+          <!-- Drawer toggle button -->
+          <button
+            onclick="toggleDrawer()"
+            type="button"
+            class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-black rounded-lg hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600"
+          >
+            <span class="sr-only">Open main menu</span>
+            <svg
+              class="w-5 h-5"
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 17 14"
+            >
+              <path
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M1 1h15M1 7h15M1 13h15"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Mega Menu for Desktop -->
+        <div
+          id="mega-menu-full-image"
+          class="hidden md:flex items-center justify-between w-full md:w-auto md:order-1"
+        >
+          <ul
+            class="flex flex-col mt-4 font-medium md:flex-row md:mt-0 md:space-x-8 rtl:space-x-reverse"
+          >
+            <li>
+              <a
+                href="SpecificUserHomePage.html"
+                class="block py-2 px-3 text-black border-b border-yellow-500 hover:bg-gray-50 md:hover:bg-transparent md:border-0 md:hover:text-yellow-500 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-yellow-500 md:dark:hover:bg-transparent dark:border-gray-700"
+                >Home</a
+              >
+            </li>
+            <li>
+              <a
+                href="Menu.html#Pasta"
+                class="block py-2 px-3 text-black border-b border-yellow-500 hover:bg-gray-50 md:hover:bg-transparent md:border-0 md:hover:text-yellow-500 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-yellow-500 md:dark:hover:bg-transparent dark:border-gray-700"
+                >Menu</a
+              >
+            </li>
+            <li>
+              <a
+                href="Menu.html#Promos"
+                class="block py-2 px-3 text-black border-b border-yellow-500 hover:bg-gray-50 md:hover:bg-transparent md:border-0 md:hover:text-yellow-500 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-yellow-500 md:dark:hover:bg-transparent dark:border-gray-700"
+                >Promos</a
+              >
+            </li>
+            <li>
+              <a
+                href="branches.html"
+                class="block py-2 px-3 text-black border-b border-yellow-500 hover:bg-gray-50 md:hover:bg-transparent md:border-0 md:hover:text-yellow-500 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-yellow-500 md:dark:hover:bg-transparent dark:border-gray-700"
+                >Branches</a
+              >
+            </li>
+            <li>
+              <a
+                href="franchise.html"
+                class="block py-2 px-3 text-black border-b border-yellow-500 hover:bg-gray-50 md:hover:bg-transparent md:border-0 md:hover:text-yellow-500 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-yellow-500 md:dark:hover:bg-transparent dark:border-gray-700"
+                >Franchise</a
+              >
+            </li>
+            <li>
+              <a
+                href="orderTracking.html"
+                class="block py-2 px-3 text-black border-b border-yellow-500 hover:bg-gray-50 md:hover:bg-transparent md:border-0 md:hover:text-yellow-500 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-yellow-500 md:dark:hover:bg-transparent dark:border-gray-700"
+                >Order Tracking</a
+              >
+            </li>
+            <li>
+              <a
+                href="contact.html"
+                class="block py-2 px-3 text-black border-b border-yellow-500 hover:bg-gray-50 md:hover:bg-transparent md:border-0 md:hover:text-yellow-500 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-yellow-500 md:dark:hover:bg-transparent dark:border-gray-700"
+                >Contact</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
     </nav>
     <!-- Shopping cart panel -->
-  <div id="shopping-cart" class="hidden fixed inset-0 overflow-hidden z-50">
+    <div id="shopping-cart" class="hidden fixed inset-0 overflow-hidden z-50">
       <div class="absolute inset-0 overflow-hidden">
-          <div class="absolute inset-0 bg-black bg-opacity-50 transition-opacity" onclick="toggleShoppingCart()"></div>
-          <div class="fixed inset-y-0 right-0 max-w-full flex">
-              <div class="w-screen max-w-md">
-                  <div class="h-full flex flex-col bg-gray-100 shadow-xl">
-                      <div class="flex-1 py-6 overflow-y-auto px-4 sm:px-6">
-                          <div class="flex items-start justify-between">
-                              <h2 class="text-lg font-medium text-gray-900">Shopping Cart</h2>
-                              <div class="ml-3 h-7 flex items-center">
-                                  <button onclick="toggleShoppingCart()" class="bg-white rounded-md text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-yellow-500">
-                                      <span class="sr-only">Close panel</span>
-                                      <svg class="h-10 w-10" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                                      </svg>
-                                  </button>
-                              </div>
-                          </div>
-                          <div class="mt-8">
-                            <ul id="cart-list" class="divide-y divide-gray-200">
-                              <!-- Cart items will be dynamically generated here -->
-                          </ul>
-                          
-                          <div id="cart-list-view" class="text-center mt-4">0</div>
-                          
-                          <div class="mt-4 flex justify-between text-base font-medium text-gray-900">
-                              Subtotal: <span id="subtotal">₱0.00</span>
-                          </div>
-                          
-                          <!-- Optional total display -->
-                          <div class="hidden">
-                              Total: <span id="total">₱0.00</span>
-                          </div>
-                              <div class="mt-6">
-                                  <button class="w-full bg-yellow-500 border border-transparent rounded-md shadow-sm py-3 px-4 text-base font-medium text-white hover:bg-yellow-600" onclick="window.location.href='view-cart.html'">View Cart</button>
-                              </div>
-                              <center>
-                                  <button type="button" onclick="toggleShoppingCart()" class="mt-4 w-full bg-gray-200 border border-yellow-700 rounded-md shadow-xl py-3 px-4 font-medium text-yellow-500 hover:bg-yellow-500 hover:text-white">Continue Shopping<span aria-hidden="true"> &rarr;</span></button>
-                              </center>
-                          </div>
-                      </div>
+        <div
+          class="absolute inset-0 bg-black bg-opacity-50 transition-opacity"
+          onclick="toggleShoppingCart()"
+        ></div>
+        <div class="fixed inset-y-0 right-0 max-w-full flex">
+          <div class="w-screen max-w-md">
+            <div class="h-full flex flex-col bg-gray-100 shadow-xl">
+              <div class="flex-1 py-6 overflow-y-auto px-4 sm:px-6">
+                <div class="flex items-start justify-between">
+                  <h2 class="text-lg font-medium text-gray-900">
+                    Shopping Cart
+                  </h2>
+                  <div class="ml-3 h-7 flex items-center">
+                    <button
+                      onclick="toggleShoppingCart()"
+                      class="bg-white rounded-md text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-yellow-500"
+                    >
+                      <span class="sr-only">Close panel</span>
+                      <svg
+                        class="h-10 w-10"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        aria-hidden="true"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M6 18L18 6M6 6l12 12"
+                        />
+                      </svg>
+                    </button>
                   </div>
+                </div>
+                <div class="mt-8">
+                  <ul id="cart-list" class="divide-y divide-gray-200">
+                    <!-- Cart items will be dynamically generated here -->
+                  </ul>
+
+                  <div id="cart-list-view" class="text-center mt-4">0</div>
+
+                  <div
+                    class="mt-4 flex justify-between text-base font-medium text-gray-900"
+                  >
+                    Subtotal: <span id="subtotal">₱0.00</span>
+                  </div>
+
+                  <!-- Optional total display -->
+                  <div class="hidden">Total: <span id="total">₱0.00</span></div>
+                  <div class="mt-6">
+                    <button
+                      class="w-full bg-yellow-500 border border-transparent rounded-md shadow-sm py-3 px-4 text-base font-medium text-white hover:bg-yellow-600"
+                      onclick="window.location.href='view-cart.html'"
+                    >
+                      View Cart
+                    </button>
+                  </div>
+                  <center>
+                    <button
+                      type="button"
+                      onclick="toggleShoppingCart()"
+                      class="mt-4 w-full bg-gray-200 border border-yellow-700 rounded-md shadow-xl py-3 px-4 font-medium text-yellow-500 hover:bg-yellow-500 hover:text-white"
+                    >
+                      Continue Shopping<span aria-hidden="true"> &rarr;</span>
+                    </button>
+                  </center>
+                </div>
               </div>
+            </div>
           </div>
+        </div>
       </div>
     </div>
   </header>
-<body class="bg-gray-100">
+  <body class="bg-gray-100">
     <div class="flex">
-        <div class="w-64 bg-white shadow-md">
-            <div class="p-4">
-                <h1 class="text-xl font-extrabold text-gray-800">Our Branches</h1>
-                <ul class="mt-4">
-                    <li>
-                        <button id="dropdownButton1" class="font-extrabold w-full text-left text-gray-600 hover:text-gray-900 px-3 py-2 rounded-md focus:outline-none">
-                            Metro Manila
-                        </button>
-                        <div id="dropdownContent1" class="font-serif font-semibold dropdown-content px-3 py-2 bg-gray-100 hover:bg-gray-200">
-                            <p class="mb-2">Valenzuela City</p>
-                            <p class="mb-2">Quezon city</p>
-                        </div>
-                    </li>
-                    <li class="mt-2">
-                        <button id="dropdownButton2" class="font-extrabold w-full text-left text-gray-600 hover:text-gray-900 px-3 py-2 rounded-md focus:outline-none">
-                            Manila South
-                        </button>
-                        <div id="dropdownContent2" class="font-serif font-semibold dropdown-content px-3 py-2 bg-gray-100 hover:bg-gray-200">
-                            <p class="mb-2">Makati / Pasay City</p>
-                            <p class="mb-2">Las Pinas City</p>
-                        </div>
-                    </li>
-                    <li class="mt-2">
-                        <button id="dropdownButton3" class="font-extrabold w-full text-left text-gray-600 hover:text-gray-900 px-3 py-2 rounded-md focus:outline-none">
-                            Manila Central
-                        </button>
-                        <div id="dropdownContent3" class="font-serif font-semibold dropdown-content px-3 py-2 bg-gray-100 hover:bg-gray-200">
-                            <p class="mb-2">Pasig City</p>
-                            <p class="mb-2">Mandaluyong City</p>
-                        </div>
-                    </li>
-                    <li class="mt-2">
-                        <button id="dropdownButton4" class="font-extrabold w-full text-left text-gray-600 hover:text-gray-900 px-3 py-2 rounded-md focus:outline-none">
-                            Laguna
-                        </button>
-                        <div id="dropdownContent4" class="font-serif font-semibold dropdown-content px-3 py-2 bg-gray-100 hover:bg-gray-200">
-                            <p class="mb-2">Tunasan / San Pedro City</p>
-                            <p class="mb-2">Santa Rosa City</p>
-                            <p class="mb-2">Calamba City</p>
-                        </div>
-                    </li>
-                    <li class="mt-2">
-                        <button id="dropdownButton5" class="font-extrabold w-full text-left text-gray-600 hover:text-gray-900 px-3 py-2 rounded-md focus:outline-none">
-                            Cavite
-                        </button>
-                        <div id="dropdownContent5" class="font-serif font-semibold dropdown-content px-3 py-2 bg-gray-100 hover:bg-gray-200">
-                            <p class="mb-2">Imus City</p>
-                            <p class="mb-2">Dasmarinas City</p>
-                            <p class="mb-2">Tagaytay City</p>
-                        </div>
-                    </li>
-                    <li class="mt-2">
-                        <button id="dropdownButton6" class="font-extrabold w-full text-left text-gray-600 hover:text-gray-900 px-3 py-2 rounded-md focus:outline-none">
-                            North Luzon
-                        </button>
-                        <div id="dropdownContent6" class="font-serif font-semibold dropdown-content px-3 py-2 bg-gray-100 hover:bg-gray-200">
-                            <p class="mb-2">Angeles City </p>
-                        </div>
-                    </li>
-                </ul>
-            </div>
+      <div class="w-64 bg-white shadow-md">
+        <div class="p-4">
+          <h1 class="text-xl font-extrabold text-gray-800">Our Branches</h1>
+          <ul class="mt-4">
+            <li>
+              <button
+                id="dropdownButton1"
+                class="font-extrabold w-full text-left text-gray-600 hover:text-gray-900 px-3 py-2 rounded-md focus:outline-none"
+              >
+                Metro Manila
+              </button>
+              <div
+                id="dropdownContent1"
+                class="font-serif font-semibold dropdown-content px-3 py-2 bg-gray-100 hover:bg-gray-200"
+              >
+                <p class="mb-2">Valenzuela City</p>
+                <p class="mb-2">Quezon city</p>
+              </div>
+            </li>
+            <li class="mt-2">
+              <button
+                id="dropdownButton2"
+                class="font-extrabold w-full text-left text-gray-600 hover:text-gray-900 px-3 py-2 rounded-md focus:outline-none"
+              >
+                Manila South
+              </button>
+              <div
+                id="dropdownContent2"
+                class="font-serif font-semibold dropdown-content px-3 py-2 bg-gray-100 hover:bg-gray-200"
+              >
+                <p class="mb-2">Makati / Pasay City</p>
+                <p class="mb-2">Las Pinas City</p>
+              </div>
+            </li>
+            <li class="mt-2">
+              <button
+                id="dropdownButton3"
+                class="font-extrabold w-full text-left text-gray-600 hover:text-gray-900 px-3 py-2 rounded-md focus:outline-none"
+              >
+                Manila Central
+              </button>
+              <div
+                id="dropdownContent3"
+                class="font-serif font-semibold dropdown-content px-3 py-2 bg-gray-100 hover:bg-gray-200"
+              >
+                <p class="mb-2">Pasig City</p>
+                <p class="mb-2">Mandaluyong City</p>
+              </div>
+            </li>
+            <li class="mt-2">
+              <button
+                id="dropdownButton4"
+                class="font-extrabold w-full text-left text-gray-600 hover:text-gray-900 px-3 py-2 rounded-md focus:outline-none"
+              >
+                Laguna
+              </button>
+              <div
+                id="dropdownContent4"
+                class="font-serif font-semibold dropdown-content px-3 py-2 bg-gray-100 hover:bg-gray-200"
+              >
+                <p class="mb-2">Tunasan / San Pedro City</p>
+                <p class="mb-2">Santa Rosa City</p>
+                <p class="mb-2">Calamba City</p>
+              </div>
+            </li>
+            <li class="mt-2">
+              <button
+                id="dropdownButton5"
+                class="font-extrabold w-full text-left text-gray-600 hover:text-gray-900 px-3 py-2 rounded-md focus:outline-none"
+              >
+                Cavite
+              </button>
+              <div
+                id="dropdownContent5"
+                class="font-serif font-semibold dropdown-content px-3 py-2 bg-gray-100 hover:bg-gray-200"
+              >
+                <p class="mb-2">Imus City</p>
+                <p class="mb-2">Dasmarinas City</p>
+                <p class="mb-2">Tagaytay City</p>
+              </div>
+            </li>
+            <li class="mt-2">
+              <button
+                id="dropdownButton6"
+                class="font-extrabold w-full text-left text-gray-600 hover:text-gray-900 px-3 py-2 rounded-md focus:outline-none"
+              >
+                North Luzon
+              </button>
+              <div
+                id="dropdownContent6"
+                class="font-serif font-semibold dropdown-content px-3 py-2 bg-gray-100 hover:bg-gray-200"
+              >
+                <p class="mb-2">Angeles City</p>
+              </div>
+            </li>
+          </ul>
         </div>
-        <section id="mainContent1" class="bg-gray-700 text-white hidden w-full">
-            <div class="mx-auto max-w-screen-xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
-                <div class="mt-1 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-                    <a class="bg-gray-600 rounded-xl border-4 border-gray-900 p-4 md:p-4 shadow-sm shadow-yellow-200 transition-all duration-300 hover:border-b-4 hover:border-yellow-500 hover:shadow-yellow-800" href="#">
-                        <div class="responsive-iframe-container">
-                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30874.547059902114!2d120.9274622556254!3d14.694578604140125!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397b419730e684f%3A0xc4e20e0b96df9058!2sGryn%20Wasabi%20Sushi%20Bar!5e0!3m2!1sen!2sph!4v1719152144861!5m2!1sen!2sph" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                        </div>
-                        <br>
-                        <h2 class="mt-4 text-lg md:text-xl font-bold text-white text-center md:text-left">VALENZUELA</h2>
-                        <br>
-                        <p class="mt-1 text-xs md:text-sm text-white text-center md:text-left">
-                            🔍 17 MAGDULA BLDG, MC ARTHUR HIWAY, MARULAS, VALENZUELA
-                        </p>
-                        <br>
-                        <p class="mt-1 text-xs md:text-sm text-white text-center md:text-left">
-                            📞0968-888-2008 / 0995-835-4217 / 0960-893-8114 / 0960-893-9234
-                        </p>
-                    </a>
-                    
-                    <a class="bg-gray-600 rounded-xl border-4 border-gray-900 p-4 md:p-4 shadow-sm shadow-yellow-200 transition-all duration-300 hover:border-b-4 hover:border-yellow-500 hover:shadow-yellow-800" href="#">
-                        <div class="responsive-iframe-container">
-                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3860.4339866738264!2d121.047265!3d14.631288999999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397b7c472d5d767%3A0xe6e419dd16e9cdb6!2sGRYN%20WASABI%20KAMIAS%20BRANCH!5e0!3m2!1sen!2sph!4v1719152025672!5m2!1sen!2sph" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                        </div>
-                        <br>
-                        <h2 class="mt-4 text-lg md:text-xl font-bold text-white text-center md:text-left">KAMIAS, QC</h2>
-                        <br>
-                        <p class="mt-1 text-xs md:text-sm text-white text-center md:text-left">
-                            🔍 9C Kamias Rd, Quezon City
-                        </p>
-                        <br>
-                        <p class="mt-1 text-xs md:text-sm text-white text-center md:text-left">
-                            📞 0962-117-8157 / 0917685-6868
-                        </p>
-                    </a>
-                </div>
-            </div>
-        </section>
-        <section id="mainContent2" class="bg-gray-700 text-white hidden w-full">
-            <div class="mx-auto max-w-screen-xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
-                <div class="mt-1 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-                    <a class="bg-gray-600 rounded-xl border-4 border-gray-900 p-4 md:p-4 shadow-sm shadow-yellow-200 transition-all duration-300 hover:border-b-4 hover:border-yellow-500 hover:shadow-yellow-800" href="#">
-                        <div class="responsive-iframe-container">
-                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3861.801138506238!2d120.99501880000001!3d14.5533617!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397c964414305a9%3A0x674d7cbc927eca6a!2sGryn%20Wasabi%20Sushi%20Bar!5e0!3m2!1sen!2sph!4v1719152538049!5m2!1sen!2sph" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                        </div>
-                        <br>
-                        <h2 class="mt-4 text-lg md:text-xl font-bold text-white text-center md:text-left">MAKATI / PASAY</h2>
-                        <br>
-                        <p class="mt-1 text-xs md:text-sm text-white text-center md:text-left">
-                            🔍 2118 Gil Puyat Cor Leveriza St, Pasay City
-                        </p>
-                        <br>
-                        <p class="mt-1 text-xs md:text-sm text-white text-center md:text-left">
-                            📞 8843-6868 / 0962-173-4776 / 0917-684-7979
-                        </p>
-                    </a>
-                    
-                    <a class="bg-gray-600 rounded-xl border-4 border-gray-900 p-4 md:p-4 shadow-sm shadow-yellow-200 transition-all duration-300 hover:border-b-4 hover:border-yellow-500 hover:shadow-yellow-800" href="#">
-                        <div class="responsive-iframe-container">
-                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3863.87965130121!2d121.01504579999998!3d14.4340985!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397d11719d98f51%3A0xc815b5de83c47167!2sGryn%20Wasabi%20%2F%20Vietyum%20Las%20Pinas!5e0!3m2!1sen!2sph!4v1719152655878!5m2!1sen!2sph" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                        </div>
-                        <br>
-                        <h2 class="mt-4 text-lg md:text-xl font-bold text-white text-center md:text-left">LAS PIÑAS</h2>
-                        <br>
-                        <p class="mt-1 text-xs md:text-sm text-white text-center md:text-left">
-                            🔍 B9 G3 Daisy St, GM Homes, Almanza Uno, Las Piñas City
-                        </p>
-                        <br>
-                        <p class="mt-1 text-xs md:text-sm text-white text-center md:text-left">
-                            📞 0968-881-8083 / 0917-132-1795
-                        </p>
-                    </a>
-                </div>
-            </div>
-        </section>
-        <section id="mainContent3" class="bg-gray-700 text-white hidden w-full">
-            <div class="mx-auto max-w-screen-xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
-                <div class="mt-1 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-                    <a class="bg-gray-600 rounded-xl border-4 border-gray-900 p-4 md:p-4 shadow-sm shadow-yellow-200 transition-all duration-300 hover:border-b-4 hover:border-yellow-500 hover:shadow-yellow-800" href="#">
-                        <div class="responsive-iframe-container">
-                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3860.681326625399!2d121.0923843!3d14.617220799999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397b83d18bd994b%3A0x2d21bc609df27f96!2sGryn%20Wasabi%20Pasig%20%2F%20Vietyum!5e0!3m2!1sen!2sph!4v1719152742156!5m2!1sen!2sph" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                        </div>
-                        <br>
-                        <h2 class="mt-4 text-lg md:text-xl font-bold text-white text-center md:text-left">PASIG</h2>
-                        <br>
-                        <p class="mt-1 text-xs md:text-sm text-white text-center md:text-left">
-                            🔍 51 Amang Rodriguez Ave, Santolan, Pasig City
-                        </p>
-                        <br>
-                        <p class="mt-1 text-xs md:text-sm text-white text-center md:text-left">
-                            📞 0968-881-8086 / 8638-6868
-                        </p>
-                    </a>
-                    
-                    <a class="bg-gray-600 rounded-xl border-4 border-gray-900 p-4 md:p-4 shadow-sm shadow-yellow-200 transition-all duration-300 hover:border-b-4 hover:border-yellow-500 hover:shadow-yellow-800" href="#">
-                        <div class="responsive-iframe-container">
-                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3861.344140616206!2d121.0313676!3d14.5794558!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397c99c6632aac5%3A0x9df0e68afc2d7062!2sGryn%20Wasabi%20Mandaluyong%20%2F%20Vietyum!5e0!3m2!1sen!2sph!4v1719152837974!5m2!1sen!2sph" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                        </div>
-                        <br>
-                        <h2 class="mt-4 text-lg md:text-xl font-bold text-white text-center md:text-left">MANDALUYONG</h2>
-                        <br>
-                        <p class="mt-1 text-xs md:text-sm text-white text-center md:text-left">
-                            🔍 508C, BONI AVE, BRGY PLAINVIEW, MANDALUYONG CITY
-                        </p>
-                        <br>
-                        <p class="mt-1 text-xs md:text-sm text-white text-center md:text-left">
-                            📞 0931-203-7493 / 0917-165-6611
-                        </p>
-                    </a>
-                </div>
-            </div>
-        </section>
-        <section id="mainContent4" class="bg-gray-700 text-white hidden w-full">
-            <div class="mx-auto max-w-screen-xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
-                <div class="mt-1 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-                    <a class="bg-gray-600 rounded-xl border-4 border-gray-900 p-4 md:p-4 shadow-sm shadow-yellow-200 transition-all duration-300 hover:border-b-4 hover:border-yellow-500 hover:shadow-yellow-800" href="#">
-                        <div class="responsive-iframe-container">
-                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3864.991872769652!2d121.0502641!3d14.369882399999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397d1baff567473%3A0x7ded0faccff1d796!2sGryn%20Wasabi%20Tunasan%20Muntinlupa!5e0!3m2!1sen!2sph!4v1719152917435!5m2!1sen!2sph" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                        </div>
-                        <br>
-                        <h2 class="mt-4 text-lg md:text-xl font-bold text-white text-center md:text-left">TUNASAN / SAN PEDRO</h2>
-                        <br>
-                        <p class="mt-1 text-xs md:text-sm text-white text-center md:text-left">
-                            🔍 9089 NATIONAL HIWAY, TUNASAN, MUNTINLUPA
-                        </p>
-                        <br>
-                        <p class="mt-1 text-xs md:text-sm text-white text-center md:text-left">
-                            📞 0925-611-6868 / 0917-183-7979
-                        </p>
-                    </a>
-                    
-                    <a class="bg-gray-600 rounded-xl border-4 border-gray-900 p-4 md:p-4 shadow-sm shadow-yellow-200 transition-all duration-300 hover:border-b-4 hover:border-yellow-500 hover:shadow-yellow-800" href="#">
-                        <div class="responsive-iframe-container">
-                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3867.2909888221216!2d121.05553829999998!3d14.236239999999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x33bd7d186a669007%3A0x4c1d98b10bbf1e60!2sGRYN%20Wasabi%20Sushi%20Bar%20-%20Sta.%20Rosa!5e0!3m2!1sen!2sph!4v1719152953311!5m2!1sen!2sph" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                        </div>
-                        <br>
-                        <h2 class="mt-4 text-lg md:text-xl font-bold text-white text-center md:text-left">SANTA ROSA</h2>
-                        <br>
-                        <p class="mt-1 text-xs md:text-sm text-white text-center md:text-left">
-                            🔍 SHOP 011 FIESTA MARKET, AYALA MALLS, SOLENAD 3, NUVALI, STA ROSA
-                        </p>
-                        <br>
-                        <p class="mt-1 text-xs md:text-sm text-white text-center md:text-left">
-                            📞 0966-588-8977 / 0917-771-7233
-                        </p>
-                    </a>
-                    <a class="bg-gray-600 rounded-xl border-4 border-gray-900 p-4 md:p-4 shadow-sm shadow-yellow-200 transition-all duration-300 hover:border-b-4 hover:border-yellow-500 hover:shadow-yellow-800" href="#">
-                        <div class="responsive-iframe-container">
-                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3867.772256725576!2d121.15455740000002!3d14.2081092!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x33bd6339f7106dd5%3A0x2875734856ef7014!2sGRYN%20WASABI%20CALAMBA%20BRANCH!5e0!3m2!1sen!2sph!4v1719152994575!5m2!1sen!2sph" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                        </div>
-                        <br>
-                        <h2 class="mt-4 text-lg md:text-xl font-bold text-white text-center md:text-left">CALAMBA</h2>
-                        <br>
-                        <p class="mt-1 text-xs md:text-sm text-white text-center md:text-left">
-                            🔍 0110 FR UNIT E, CROSSING CALAMBA BRIDGE, CALAMBA, LAGUNA
-                        </p>
-                        <br>
-                        <p class="mt-1 text-xs md:text-sm text-white text-center md:text-left">
-                            📞 (049) 545-4884 / (049) 576-9087 / 0917-178-7878 / 0925-333-6868
-                        </p>
-                    </a>
-                </div>
-            </div>
-        </section>
-        <section id="mainContent5" class="bg-gray-700 text-white hidden w-full">
-            <div class="mx-auto max-w-screen-xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
-                <div class="mt-1 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-                    <a class="bg-gray-600 rounded-xl border-4 border-gray-900 p-4 md:p-4 shadow-sm shadow-yellow-200 transition-all duration-300 hover:border-b-4 hover:border-yellow-500 hover:shadow-yellow-800" href="#">
-                        <div class="responsive-iframe-container">
-                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3864.0466237188957!2d120.94327140000001!3d14.424475900000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397d25f1718157b%3A0x18c7df00b20cd145!2sGRYN%20WASABI%20IMUS%20BRANCH!5e0!3m2!1sen!2sph!4v1719153176363!5m2!1sen!2sph" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                        </div>
-                        <br>
-                        <h2 class="mt-4 text-lg md:text-xl font-bold text-white text-center md:text-left">IMUS</h2>
-                        <br>
-                        <p class="mt-1 text-xs md:text-sm text-white text-center md:text-left">
-                            🔍 9063 DOOR5 AGUINALDO HIWAY, PALICO IV, IMUS, CAVITE
-                        </p>
-                        <br>
-                        <p class="mt-1 text-xs md:text-sm text-white text-center md:text-left">
-                            📞0962-128-3537 / 0917-538-7979
-                        </p>
-                    </a>
-                    
-                    <a class="bg-gray-600 rounded-xl border-4 border-gray-900 p-4 md:p-4 shadow-sm shadow-yellow-200 transition-all duration-300 hover:border-b-4 hover:border-yellow-500 hover:shadow-yellow-800" href="#">
-                        <div class="responsive-iframe-container">
-                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3866.2947226429646!2d120.9573611!3d14.2943009!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397d591c2e3efad%3A0x303cf82f8311ecd4!2sGryn%20Wasabi%20Dasma%20%2F%20Vietyum!5e0!3m2!1sen!2sph!4v1719153256473!5m2!1sen!2sph" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                        </div>
-                        <br>
-                        <h2 class="mt-4 text-lg md:text-xl font-bold text-white text-center md:text-left">DASMARIÑAS</h2>
-                        <br>
-                        <p class="mt-1 text-xs md:text-sm text-white text-center md:text-left">
-                            🔍 UNIT 1, GARNET BLDG, AGUINALDO HIWAY, SAMPALOC 1, DASMARIÑAS
-                        </p>
-                        <br>
-                        <p class="mt-1 text-xs md:text-sm text-white text-center md:text-left">
-                            📞 (046) 440-5152 / 0968-881-8082 /  0995-835-4218 / 0960-893-8114 / 0960-893-9234
-                        </p>
-                    </a>
-                    <a class="bg-gray-600 rounded-xl border-4 border-gray-900 p-4 md:p-4 shadow-sm shadow-yellow-200 transition-all duration-300 hover:border-b-4 hover:border-yellow-500 hover:shadow-yellow-800" href="#">
-                        <div class="responsive-iframe-container">
-                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3869.3167324114424!2d120.9639373!3d14.1174616!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x33bd79bf422e0379%3A0x63d333cd410bfb98!2sGryn%20Wasabi%20Sushi%20Bar%2C%20Tagaytay!5e0!3m2!1sen!2sph!4v1719153284346!5m2!1sen!2sph" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                        </div>
-                        <br>
-                        <h2 class="mt-4 text-lg md:text-xl font-bold text-white text-center md:text-left">TAGAYTAY</h2>
-                        <br>
-                        <p class="mt-1 text-xs md:text-sm text-white text-center md:text-left">
-                            🔍 UNIT 310, CITY LAND TAGAYTAY, BRGY SAN JOSE, TAGAYTAY CITY
-                        </p>
-                        <br>
-                        <p class="mt-1 text-xs md:text-sm text-white text-center md:text-left">
-                            📞 0961-637-1632 / 0917-629-1919
-                        </p>
-                    </a>
-                </div>
-            </div>
-        </section>
-        <section id="mainContent6" class="bg-gray-700 text-white hidden w-full">
-            <div class="mx-auto max-w-screen-xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
-                <div class="mt-1 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-                    <a class="bg-gray-600 rounded-xl border-4 border-gray-900 p-4 md:p-4 shadow-sm shadow-yellow-200 transition-all duration-300 hover:border-b-4 hover:border-yellow-500 hover:shadow-yellow-800" href="#">
-                        <div class="responsive-iframe-container">
-                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3851.184908172106!2d120.59015459999999!3d15.148186500000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3396f269972ad90b%3A0x8474cef31da56285!2sWasabi%20Sushi%20Bar!5e0!3m2!1sen!2sph!4v1719153093616!5m2!1sen!2sph" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                        </div>
-                        <br>
-                        <h2 class="mt-4 text-lg md:text-xl font-bold text-white text-center md:text-left">ANGELES</h2>
-                        <br>
-                        <p class="mt-1 text-xs md:text-sm text-white text-center md:text-left">
-                            🔍 7 MARIMAR COMMERCIAL BLDG, JAKE GONZALES BLVD, C.M. RECTO, ANGELES
-                        </p>
-                        <br>
-                        <p class="mt-1 text-xs md:text-sm text-white text-center md:text-left">
-                            📞 (045) 436-0415 / 0917-139-6868 / 0925-811-6868
-                        </p>
-                    </a>
-                </div>
-            </div>
-        </section>
+      </div>
+      <section id="mainContent1" class="bg-gray-700 text-white hidden w-full">
+        <div
+          class="mx-auto max-w-screen-xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16"
+        >
+          <div
+            class="mt-1 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3"
+          >
+            <a
+              class="bg-gray-600 rounded-xl border-4 border-gray-900 p-4 md:p-4 shadow-sm shadow-yellow-200 transition-all duration-300 hover:border-b-4 hover:border-yellow-500 hover:shadow-yellow-800"
+              href="#"
+            >
+              <div class="responsive-iframe-container">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30874.547059902114!2d120.9274622556254!3d14.694578604140125!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397b419730e684f%3A0xc4e20e0b96df9058!2sGryn%20Wasabi%20Sushi%20Bar!5e0!3m2!1sen!2sph!4v1719152144861!5m2!1sen!2sph"
+                  allowfullscreen=""
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+              </div>
+              <br />
+              <h2
+                class="mt-4 text-lg md:text-xl font-bold text-white text-center md:text-left"
+              >
+                VALENZUELA
+              </h2>
+              <br />
+              <p
+                class="mt-1 text-xs md:text-sm text-white text-center md:text-left"
+              >
+                🔍 17 MAGDULA BLDG, MC ARTHUR HIWAY, MARULAS, VALENZUELA
+              </p>
+              <br />
+              <p
+                class="mt-1 text-xs md:text-sm text-white text-center md:text-left"
+              >
+                📞0968-888-2008 / 0995-835-4217 / 0960-893-8114 / 0960-893-9234
+              </p>
+            </a>
+
+            <a
+              class="bg-gray-600 rounded-xl border-4 border-gray-900 p-4 md:p-4 shadow-sm shadow-yellow-200 transition-all duration-300 hover:border-b-4 hover:border-yellow-500 hover:shadow-yellow-800"
+              href="#"
+            >
+              <div class="responsive-iframe-container">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3860.4339866738264!2d121.047265!3d14.631288999999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397b7c472d5d767%3A0xe6e419dd16e9cdb6!2sGRYN%20WASABI%20KAMIAS%20BRANCH!5e0!3m2!1sen!2sph!4v1719152025672!5m2!1sen!2sph"
+                  allowfullscreen=""
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+              </div>
+              <br />
+              <h2
+                class="mt-4 text-lg md:text-xl font-bold text-white text-center md:text-left"
+              >
+                KAMIAS, QC
+              </h2>
+              <br />
+              <p
+                class="mt-1 text-xs md:text-sm text-white text-center md:text-left"
+              >
+                🔍 9C Kamias Rd, Quezon City
+              </p>
+              <br />
+              <p
+                class="mt-1 text-xs md:text-sm text-white text-center md:text-left"
+              >
+                📞 0962-117-8157 / 0917685-6868
+              </p>
+            </a>
+          </div>
+        </div>
+      </section>
+      <section id="mainContent2" class="bg-gray-700 text-white hidden w-full">
+        <div
+          class="mx-auto max-w-screen-xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16"
+        >
+          <div
+            class="mt-1 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3"
+          >
+            <a
+              class="bg-gray-600 rounded-xl border-4 border-gray-900 p-4 md:p-4 shadow-sm shadow-yellow-200 transition-all duration-300 hover:border-b-4 hover:border-yellow-500 hover:shadow-yellow-800"
+              href="#"
+            >
+              <div class="responsive-iframe-container">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3861.801138506238!2d120.99501880000001!3d14.5533617!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397c964414305a9%3A0x674d7cbc927eca6a!2sGryn%20Wasabi%20Sushi%20Bar!5e0!3m2!1sen!2sph!4v1719152538049!5m2!1sen!2sph"
+                  allowfullscreen=""
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+              </div>
+              <br />
+              <h2
+                class="mt-4 text-lg md:text-xl font-bold text-white text-center md:text-left"
+              >
+                MAKATI / PASAY
+              </h2>
+              <br />
+              <p
+                class="mt-1 text-xs md:text-sm text-white text-center md:text-left"
+              >
+                🔍 2118 Gil Puyat Cor Leveriza St, Pasay City
+              </p>
+              <br />
+              <p
+                class="mt-1 text-xs md:text-sm text-white text-center md:text-left"
+              >
+                📞 8843-6868 / 0962-173-4776 / 0917-684-7979
+              </p>
+            </a>
+
+            <a
+              class="bg-gray-600 rounded-xl border-4 border-gray-900 p-4 md:p-4 shadow-sm shadow-yellow-200 transition-all duration-300 hover:border-b-4 hover:border-yellow-500 hover:shadow-yellow-800"
+              href="#"
+            >
+              <div class="responsive-iframe-container">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3863.87965130121!2d121.01504579999998!3d14.4340985!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397d11719d98f51%3A0xc815b5de83c47167!2sGryn%20Wasabi%20%2F%20Vietyum%20Las%20Pinas!5e0!3m2!1sen!2sph!4v1719152655878!5m2!1sen!2sph"
+                  allowfullscreen=""
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+              </div>
+              <br />
+              <h2
+                class="mt-4 text-lg md:text-xl font-bold text-white text-center md:text-left"
+              >
+                LAS PIÑAS
+              </h2>
+              <br />
+              <p
+                class="mt-1 text-xs md:text-sm text-white text-center md:text-left"
+              >
+                🔍 B9 G3 Daisy St, GM Homes, Almanza Uno, Las Piñas City
+              </p>
+              <br />
+              <p
+                class="mt-1 text-xs md:text-sm text-white text-center md:text-left"
+              >
+                📞 0968-881-8083 / 0917-132-1795
+              </p>
+            </a>
+          </div>
+        </div>
+      </section>
+      <section id="mainContent3" class="bg-gray-700 text-white hidden w-full">
+        <div
+          class="mx-auto max-w-screen-xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16"
+        >
+          <div
+            class="mt-1 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3"
+          >
+            <a
+              class="bg-gray-600 rounded-xl border-4 border-gray-900 p-4 md:p-4 shadow-sm shadow-yellow-200 transition-all duration-300 hover:border-b-4 hover:border-yellow-500 hover:shadow-yellow-800"
+              href="#"
+            >
+              <div class="responsive-iframe-container">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3860.681326625399!2d121.0923843!3d14.617220799999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397b83d18bd994b%3A0x2d21bc609df27f96!2sGryn%20Wasabi%20Pasig%20%2F%20Vietyum!5e0!3m2!1sen!2sph!4v1719152742156!5m2!1sen!2sph"
+                  allowfullscreen=""
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+              </div>
+              <br />
+              <h2
+                class="mt-4 text-lg md:text-xl font-bold text-white text-center md:text-left"
+              >
+                PASIG
+              </h2>
+              <br />
+              <p
+                class="mt-1 text-xs md:text-sm text-white text-center md:text-left"
+              >
+                🔍 51 Amang Rodriguez Ave, Santolan, Pasig City
+              </p>
+              <br />
+              <p
+                class="mt-1 text-xs md:text-sm text-white text-center md:text-left"
+              >
+                📞 0968-881-8086 / 8638-6868
+              </p>
+            </a>
+
+            <a
+              class="bg-gray-600 rounded-xl border-4 border-gray-900 p-4 md:p-4 shadow-sm shadow-yellow-200 transition-all duration-300 hover:border-b-4 hover:border-yellow-500 hover:shadow-yellow-800"
+              href="#"
+            >
+              <div class="responsive-iframe-container">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3861.344140616206!2d121.0313676!3d14.5794558!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397c99c6632aac5%3A0x9df0e68afc2d7062!2sGryn%20Wasabi%20Mandaluyong%20%2F%20Vietyum!5e0!3m2!1sen!2sph!4v1719152837974!5m2!1sen!2sph"
+                  allowfullscreen=""
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+              </div>
+              <br />
+              <h2
+                class="mt-4 text-lg md:text-xl font-bold text-white text-center md:text-left"
+              >
+                MANDALUYONG
+              </h2>
+              <br />
+              <p
+                class="mt-1 text-xs md:text-sm text-white text-center md:text-left"
+              >
+                🔍 508C, BONI AVE, BRGY PLAINVIEW, MANDALUYONG CITY
+              </p>
+              <br />
+              <p
+                class="mt-1 text-xs md:text-sm text-white text-center md:text-left"
+              >
+                📞 0931-203-7493 / 0917-165-6611
+              </p>
+            </a>
+          </div>
+        </div>
+      </section>
+      <section id="mainContent4" class="bg-gray-700 text-white hidden w-full">
+        <div
+          class="mx-auto max-w-screen-xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16"
+        >
+          <div
+            class="mt-1 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3"
+          >
+            <a
+              class="bg-gray-600 rounded-xl border-4 border-gray-900 p-4 md:p-4 shadow-sm shadow-yellow-200 transition-all duration-300 hover:border-b-4 hover:border-yellow-500 hover:shadow-yellow-800"
+              href="#"
+            >
+              <div class="responsive-iframe-container">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3864.991872769652!2d121.0502641!3d14.369882399999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397d1baff567473%3A0x7ded0faccff1d796!2sGryn%20Wasabi%20Tunasan%20Muntinlupa!5e0!3m2!1sen!2sph!4v1719152917435!5m2!1sen!2sph"
+                  allowfullscreen=""
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+              </div>
+              <br />
+              <h2
+                class="mt-4 text-lg md:text-xl font-bold text-white text-center md:text-left"
+              >
+                TUNASAN / SAN PEDRO
+              </h2>
+              <br />
+              <p
+                class="mt-1 text-xs md:text-sm text-white text-center md:text-left"
+              >
+                🔍 9089 NATIONAL HIWAY, TUNASAN, MUNTINLUPA
+              </p>
+              <br />
+              <p
+                class="mt-1 text-xs md:text-sm text-white text-center md:text-left"
+              >
+                📞 0925-611-6868 / 0917-183-7979
+              </p>
+            </a>
+
+            <a
+              class="bg-gray-600 rounded-xl border-4 border-gray-900 p-4 md:p-4 shadow-sm shadow-yellow-200 transition-all duration-300 hover:border-b-4 hover:border-yellow-500 hover:shadow-yellow-800"
+              href="#"
+            >
+              <div class="responsive-iframe-container">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3867.2909888221216!2d121.05553829999998!3d14.236239999999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x33bd7d186a669007%3A0x4c1d98b10bbf1e60!2sGRYN%20Wasabi%20Sushi%20Bar%20-%20Sta.%20Rosa!5e0!3m2!1sen!2sph!4v1719152953311!5m2!1sen!2sph"
+                  allowfullscreen=""
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+              </div>
+              <br />
+              <h2
+                class="mt-4 text-lg md:text-xl font-bold text-white text-center md:text-left"
+              >
+                SANTA ROSA
+              </h2>
+              <br />
+              <p
+                class="mt-1 text-xs md:text-sm text-white text-center md:text-left"
+              >
+                🔍 SHOP 011 FIESTA MARKET, AYALA MALLS, SOLENAD 3, NUVALI, STA
+                ROSA
+              </p>
+              <br />
+              <p
+                class="mt-1 text-xs md:text-sm text-white text-center md:text-left"
+              >
+                📞 0966-588-8977 / 0917-771-7233
+              </p>
+            </a>
+            <a
+              class="bg-gray-600 rounded-xl border-4 border-gray-900 p-4 md:p-4 shadow-sm shadow-yellow-200 transition-all duration-300 hover:border-b-4 hover:border-yellow-500 hover:shadow-yellow-800"
+              href="#"
+            >
+              <div class="responsive-iframe-container">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3867.772256725576!2d121.15455740000002!3d14.2081092!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x33bd6339f7106dd5%3A0x2875734856ef7014!2sGRYN%20WASABI%20CALAMBA%20BRANCH!5e0!3m2!1sen!2sph!4v1719152994575!5m2!1sen!2sph"
+                  allowfullscreen=""
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+              </div>
+              <br />
+              <h2
+                class="mt-4 text-lg md:text-xl font-bold text-white text-center md:text-left"
+              >
+                CALAMBA
+              </h2>
+              <br />
+              <p
+                class="mt-1 text-xs md:text-sm text-white text-center md:text-left"
+              >
+                🔍 0110 FR UNIT E, CROSSING CALAMBA BRIDGE, CALAMBA, LAGUNA
+              </p>
+              <br />
+              <p
+                class="mt-1 text-xs md:text-sm text-white text-center md:text-left"
+              >
+                📞 (049) 545-4884 / (049) 576-9087 / 0917-178-7878 /
+                0925-333-6868
+              </p>
+            </a>
+          </div>
+        </div>
+      </section>
+      <section id="mainContent5" class="bg-gray-700 text-white hidden w-full">
+        <div
+          class="mx-auto max-w-screen-xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16"
+        >
+          <div
+            class="mt-1 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3"
+          >
+            <a
+              class="bg-gray-600 rounded-xl border-4 border-gray-900 p-4 md:p-4 shadow-sm shadow-yellow-200 transition-all duration-300 hover:border-b-4 hover:border-yellow-500 hover:shadow-yellow-800"
+              href="#"
+            >
+              <div class="responsive-iframe-container">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3864.0466237188957!2d120.94327140000001!3d14.424475900000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397d25f1718157b%3A0x18c7df00b20cd145!2sGRYN%20WASABI%20IMUS%20BRANCH!5e0!3m2!1sen!2sph!4v1719153176363!5m2!1sen!2sph"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+              </div>
+              <br />
+              <h2
+                class="mt-4 text-lg md:text-xl font-bold text-white text-center md:text-left"
+              >
+                IMUS
+              </h2>
+              <br />
+              <p
+                class="mt-1 text-xs md:text-sm text-white text-center md:text-left"
+              >
+                🔍 9063 DOOR5 AGUINALDO HIWAY, PALICO IV, IMUS, CAVITE
+              </p>
+              <br />
+              <p
+                class="mt-1 text-xs md:text-sm text-white text-center md:text-left"
+              >
+                📞0962-128-3537 / 0917-538-7979
+              </p>
+            </a>
+
+            <a
+              class="bg-gray-600 rounded-xl border-4 border-gray-900 p-4 md:p-4 shadow-sm shadow-yellow-200 transition-all duration-300 hover:border-b-4 hover:border-yellow-500 hover:shadow-yellow-800"
+              href="#"
+            >
+              <div class="responsive-iframe-container">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3866.2947226429646!2d120.9573611!3d14.2943009!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397d591c2e3efad%3A0x303cf82f8311ecd4!2sGryn%20Wasabi%20Dasma%20%2F%20Vietyum!5e0!3m2!1sen!2sph!4v1719153256473!5m2!1sen!2sph"
+                  allowfullscreen=""
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+              </div>
+              <br />
+              <h2
+                class="mt-4 text-lg md:text-xl font-bold text-white text-center md:text-left"
+              >
+                DASMARIÑAS
+              </h2>
+              <br />
+              <p
+                class="mt-1 text-xs md:text-sm text-white text-center md:text-left"
+              >
+                🔍 UNIT 1, GARNET BLDG, AGUINALDO HIWAY, SAMPALOC 1, DASMARIÑAS
+              </p>
+              <br />
+              <p
+                class="mt-1 text-xs md:text-sm text-white text-center md:text-left"
+              >
+                📞 (046) 440-5152 / 0968-881-8082 / 0995-835-4218 /
+                0960-893-8114 / 0960-893-9234
+              </p>
+            </a>
+            <a
+              class="bg-gray-600 rounded-xl border-4 border-gray-900 p-4 md:p-4 shadow-sm shadow-yellow-200 transition-all duration-300 hover:border-b-4 hover:border-yellow-500 hover:shadow-yellow-800"
+              href="#"
+            >
+              <div class="responsive-iframe-container">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3869.3167324114424!2d120.9639373!3d14.1174616!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x33bd79bf422e0379%3A0x63d333cd410bfb98!2sGryn%20Wasabi%20Sushi%20Bar%2C%20Tagaytay!5e0!3m2!1sen!2sph!4v1719153284346!5m2!1sen!2sph"
+                  allowfullscreen=""
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+              </div>
+              <br />
+              <h2
+                class="mt-4 text-lg md:text-xl font-bold text-white text-center md:text-left"
+              >
+                TAGAYTAY
+              </h2>
+              <br />
+              <p
+                class="mt-1 text-xs md:text-sm text-white text-center md:text-left"
+              >
+                🔍 UNIT 310, CITY LAND TAGAYTAY, BRGY SAN JOSE, TAGAYTAY CITY
+              </p>
+              <br />
+              <p
+                class="mt-1 text-xs md:text-sm text-white text-center md:text-left"
+              >
+                📞 0961-637-1632 / 0917-629-1919
+              </p>
+            </a>
+          </div>
+        </div>
+      </section>
+      <section id="mainContent6" class="bg-gray-700 text-white hidden w-full">
+        <div
+          class="mx-auto max-w-screen-xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16"
+        >
+          <div
+            class="mt-1 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3"
+          >
+            <a
+              class="bg-gray-600 rounded-xl border-4 border-gray-900 p-4 md:p-4 shadow-sm shadow-yellow-200 transition-all duration-300 hover:border-b-4 hover:border-yellow-500 hover:shadow-yellow-800"
+              href="#"
+            >
+              <div class="responsive-iframe-container">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3851.184908172106!2d120.59015459999999!3d15.148186500000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3396f269972ad90b%3A0x8474cef31da56285!2sWasabi%20Sushi%20Bar!5e0!3m2!1sen!2sph!4v1719153093616!5m2!1sen!2sph"
+                  allowfullscreen=""
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+              </div>
+              <br />
+              <h2
+                class="mt-4 text-lg md:text-xl font-bold text-white text-center md:text-left"
+              >
+                ANGELES
+              </h2>
+              <br />
+              <p
+                class="mt-1 text-xs md:text-sm text-white text-center md:text-left"
+              >
+                🔍 7 MARIMAR COMMERCIAL BLDG, JAKE GONZALES BLVD, C.M. RECTO,
+                ANGELES
+              </p>
+              <br />
+              <p
+                class="mt-1 text-xs md:text-sm text-white text-center md:text-left"
+              >
+                📞 (045) 436-0415 / 0917-139-6868 / 0925-811-6868
+              </p>
+            </a>
+          </div>
+        </div>
+      </section>
     </div>
     <!-- Footer -->
     <footer class="text-white bg-gray-300">
@@ -508,14 +914,14 @@
                 Join our Team
               </h3>
               <ul>
-                  <li class="mb-2 leading-right-1 mr-2 inline-block">
-                      <a
-                        href="jobPosting.html"
-                        class="font-extrabold transition-colors duration-300 hover:text-emerald-500 focus:text-emerald-600"
-                      >
-                        Job Openings
-                      </a>
-                    </li>
+                <li class="mb-2 leading-right-1 mr-2 inline-block">
+                  <a
+                    href="jobPosting.html"
+                    class="font-extrabold transition-colors duration-300 hover:text-emerald-500 focus:text-emerald-600"
+                  >
+                    Job Openings
+                  </a>
+                </li>
               </ul>
             </nav>
             <nav
@@ -670,9 +1076,8 @@
         </div>
       </div>
     </footer>
-    
+
     <script src="../js/branchesJS/branches.js"></script>
     <script src="../js/homePageJS/toggle.js"></script>
-
-</body>
+  </body>
 </html>

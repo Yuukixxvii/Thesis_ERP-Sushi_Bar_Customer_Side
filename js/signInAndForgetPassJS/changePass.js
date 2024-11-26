@@ -14,7 +14,8 @@ document.addEventListener("DOMContentLoaded", function () {
     if (newPasswordInput.value !== confirmPasswordInput.value) {
       // If passwords don't match, display an error message
       showModal(
-        "Passwords do not match. Please make sure the passwords match before proceeding."
+        "Passwords do not match. Please make sure the passwords match before proceeding.",
+        "error"
       );
     } else {
       updatePasswordHandler(newPasswordInput.value);

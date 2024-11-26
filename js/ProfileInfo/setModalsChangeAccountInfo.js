@@ -1,19 +1,38 @@
 import { openModalTrigger } from "./changeAccountInfo/helperFunctionsForModals/openModalTrigger.js";
+import { sendVerificationEmail } from "./changeAccountInfo/helperFunctionsForModals/sendVerificationEmail.js";
+
+import { auth, recaptchaVerif } from "../firebaseconfig.js";
 
 document.addEventListener("DOMContentLoaded", async () => {
   const emailModal = document.getElementById("change-email-modal");
   const usernameModal = document.getElementById("change-username-modal");
   const numberModal = document.getElementById("change-number-modal");
 
-  const openEmailButton = document.getElementById("openEmailButton");
   const openUsernameButton = document.getElementById("openUsernameButton");
   const openNumberButton = document.getElementById("openPhoneButton");
 
+  // Initialize reCAPTCHA verifier
+  window.recaptchaVerifier = new recaptchaVerif(auth, "recaptcha-container", {
+    size: "invisible",
+    callback: (response) => {
+      console.log("reCAPTCHA solved!", response);
+    },
+    "expired-callback": () => {
+      console.error("reCAPTCHA expired. Please refresh.");
+    },
+  });
+
+  window.recaptchaVerifier.render().then((widgetId) => {
+    window.recaptchaWidgetId = widgetId;
+    console.log("reCAPTCHA widget rendered:", widgetId);
+  });
+
+  const sendVerificationEmailBtn = document.getElementById(
+    "sendVerificationEmail"
+  );
+
   // Attach event listeners to buttons
-  //   TODO: Add logic here for changing user information
-  if (openEmailButton) {
-    openEmailButton.onclick = () => openModal(emailModal);
-  }
+
   if (openUsernameButton) {
     openUsernameButton.onclick = () => openModal(usernameModal);
   }
@@ -43,7 +62,13 @@ document.addEventListener("DOMContentLoaded", async () => {
   };
 
   // Pass modal close buttons into openModalTrigger for closing functionality
-  openModalTrigger(null, "change-email-modal", "changeEmailCloseModal");
   openModalTrigger(null, "change-username-modal", "changeUsernameCloseModal");
   openModalTrigger(null, "change-number-modal", "changeNumberCloseModal");
+  openModalTrigger(null, "otpCode-modal", "otpCodeCloseModal");
+
+  // add click event for the verification button
+  sendVerificationEmailBtn.addEventListener("click", async () => {
+    // call the function for sending verification email
+    await sendVerificationEmail();
+  });
 });

@@ -30,7 +30,7 @@ const renderReviewModalHTML = async (orderData, orderId) => {
                     </button>
                 </div>
                 <form id="review-form">
-                    <div class="mb-4">
+                    <div class="mb-4 max-h-96 md:max-h-[400px] lg:max-h-[500px] xl:max-h-[600px] overflow-y-auto">
                         <label class="block text-gray-700 font-bold mb-2">Ordered Items:</label>
                         <div class="cart-items">
                             ${orderData.cartItems
