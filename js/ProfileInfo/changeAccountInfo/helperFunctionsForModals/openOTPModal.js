@@ -5,7 +5,6 @@ import {
   updatePhoneNumber,
   signInWithCredential,
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import { showModal } from "../../../showModal.js";
 import { auth } from "../../../firebaseconfig.js";
 
 const openOTPModal = async (verificationId, user) => {
