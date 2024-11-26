@@ -1,3 +1,5 @@
+import { showModal } from "../../../showModal.js";
+
 const openOTPModal = async (verificationId, user) => {
   try {
     // Get the modal element by its ID
@@ -8,40 +10,51 @@ const openOTPModal = async (verificationId, user) => {
       return;
     }
 
-    // Use the `showModal` method to display the modal
+    // Show the modal
     modal.showModal();
 
-    // Attach a submit listener for the OTP form inside the modal
-    const otpInput = document.getElementById("verificationCode");
-    const closeButton = modal.querySelector("button"); // Assumes one button for simplicity
+    // Add a listener to the OTP form submission
+    const otpForm = modal.querySelector("form");
+    otpForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
 
-    closeButton.addEventListener("click", async () => {
-      const verificationCode = otpInput.value;
+      // Combine OTP inputs into a single string
+      const otpInputs = [
+        document.getElementById("code-1"),
+        document.getElementById("code-2"),
+        document.getElementById("code-3"),
+        document.getElementById("code-4"),
+        document.getElementById("code-5"),
+        document.getElementById("code-6"),
+      ];
 
-      if (!verificationCode) {
-        alert("Please enter the OTP code.");
+      const otpCode = otpInputs.map((input) => input.value).join("");
+
+      if (otpCode.length !== 6 || otpCode.match(/\D/)) {
+        showModal("Please enter a valid 6-digit OTP code.", "error");
         return;
       }
 
       try {
-        // Call the OTP submission logic here
+        // Call Firebase methods to verify OTP
         const credential = firebase.auth.PhoneAuthProvider.credential(
           verificationId,
-          verificationCode
+          otpCode
         );
 
         await reauthenticateWithCredential(user, credential);
         await updatePhoneNumber(user, credential);
 
-        alert("Phone number updated successfully!");
-        modal.close(); // Close the modal after success
+        showModal("Phone number updated successfully!", "success");
+        modal.close(); // Close the modal on success
       } catch (error) {
         console.error("Error updating phone number:", error.message);
-        alert("Error updating phone number: " + error.message);
+        showModal("Error updating phone number: " + error.message, "error");
       }
     });
   } catch (error) {
-    console.error("Error in openOTPModal:", error.message);
+    console.error("Error!:", error.message);
+    showModal("Error!" + error.message, "error");
   }
 };
 

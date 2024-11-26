@@ -20,6 +20,7 @@ const sendVerificationEmail = async () => {
     );
   } catch (error) {
     console.error("Error!", error.message);
+    showModal(`Error! ${error.message}`, "error");
   }
 };
 
