@@ -6,6 +6,10 @@ import {
   getAuth,
   RecaptchaVerifier,
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import {
+  getAnalytics,
+  logEvent,
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-analytics.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyC8aGBl-v2aY9rP8VkTymQ39LIo2v1GEgI",
@@ -21,7 +25,13 @@ initializeApp(firebaseConfig);
 const storage = getStorage();
 const db = getFirestore();
 const auth = getAuth();
-
+const analytics = getAnalytics();
 const recaptchaVerif = RecaptchaVerifier;
+
+logEvent(analytics, "page_view", {
+  page_title: "Homepage",
+  page_location: window.location.href,
+  page_path: window.location.pathname,
+});
 
 export { storage, db, auth, recaptchaVerif };
