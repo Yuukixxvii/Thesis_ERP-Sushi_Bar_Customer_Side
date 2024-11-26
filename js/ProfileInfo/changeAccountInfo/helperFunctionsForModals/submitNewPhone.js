@@ -27,7 +27,6 @@ const submitNewPhone = async () => {
     event.preventDefault();
 
     const newPhoneNumber = phoneInput.value;
-    const verificationCode = codeInput.value;
 
     try {
       // Step 1: Send the verification code to the new phone number

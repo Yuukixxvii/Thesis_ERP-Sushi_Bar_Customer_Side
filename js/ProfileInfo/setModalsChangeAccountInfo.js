@@ -2,6 +2,7 @@ import { openModalTrigger } from "./changeAccountInfo/helperFunctionsForModals/o
 import { sendVerificationEmail } from "./changeAccountInfo/helperFunctionsForModals/sendVerificationEmail.js";
 
 import { auth, recaptchaVerif } from "../firebaseconfig.js";
+import { otpSmoothFocus } from "./changeAccountInfo/helperFunctionsForModals/otpSmoothFocus.js";
 
 document.addEventListener("DOMContentLoaded", async () => {
   const emailModal = document.getElementById("change-email-modal");
@@ -65,6 +66,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   openModalTrigger(null, "change-username-modal", "changeUsernameCloseModal");
   openModalTrigger(null, "change-number-modal", "changeNumberCloseModal");
   openModalTrigger(null, "otpCode-modal", "otpCodeCloseModal");
+
+  // Automatically move focus to the next/previous input field
+  otpSmoothFocus();
 
   // add click event for the verification button
   sendVerificationEmailBtn.addEventListener("click", async () => {
