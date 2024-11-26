@@ -6,6 +6,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import { showModal } from "../../../showModal.js";
 import { auth } from "../../../firebaseconfig.js";
+import { openOTPModal } from "./openOTPModal.js";
 
 function normalizePhoneNumber(phone) {
   if (phone.startsWith("09")) {
@@ -36,21 +37,7 @@ const submitNewPhone = async () => {
         window.recaptchaVerifier
       );
 
-      // Step 2: Ask the user to enter the verification code (which you've already captured in `verificationCode` input)
-      const credential = PhoneAuthProvider.credential(
-        verificationId,
-        verificationCode
-      );
-
-      console.log(credential);
-
-      // Step 3: Reauthenticate with the new phone number
-      await reauthenticateWithCredential(user, credential);
-
-      // Step 4: Update the phone number
-      await updatePhoneNumber(user, credential);
-
-      showModal("Successfully changed phone number!", "success");
+      openOTPModal(verificationId, user);
     } catch (error) {
       console.error("Error during phone number change:", error);
       showModal(`Error: ${error.message}`, "error");

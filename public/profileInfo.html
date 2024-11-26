@@ -470,7 +470,6 @@
                         <label class="block">
                             <span class="block mb-1 text-xs font-medium text-gray-700">Number</span>
                             <input class="form-input w-full border border-gray-300 rounded p-2" id="newPhoneNumber" type="text" pattern="^(09|\+639)\d{9}$" placeholder="09xx-xxx-xxxx" maxlength="13"  required />
-                            <input class="form-input w-full border border-gray-300 rounded p-2" id="verificationCode" type="text" />
 
                           </label>
                         <input type="submit" id="submitNewPhoneButton" class="block w-full py-3 mt-1 bg-blue-700 text-white rounded text-center hover:bg-blue-800 cursor-pointer" value="Confirm" />
@@ -479,6 +478,20 @@
         </div>
       </div>
     </div>
+
+<dialog id="my_modal_1" class="modal">
+  <div class="modal-box">
+    <h3 class="text-lg font-bold">Hello!</h3>
+    <p class="py-4">Press ESC key or click the button below to close</p>
+    <div class="modal-action">
+      <form method="dialog">
+        <!-- if there is a button in form, it will close the modal -->
+         <input class="form-input w-full border border-gray-300 rounded p-2" id="verificationCode" type="text" />
+        <button class="btn">Close</button>
+      </form>
+    </div>
+  </div>
+</dialog>
 
           <div
       id="otpCode-modal"
