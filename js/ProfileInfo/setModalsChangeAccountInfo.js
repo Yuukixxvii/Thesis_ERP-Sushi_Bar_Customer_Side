@@ -65,7 +65,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   // Pass modal close buttons into openModalTrigger for closing functionality
   openModalTrigger(null, "change-username-modal", "changeUsernameCloseModal");
   openModalTrigger(null, "change-number-modal", "changeNumberCloseModal");
-  openModalTrigger(null, "otpCode-modal", "otpCodeCloseModal");
 
   // Automatically move focus to the next/previous input field
   otpSmoothFocus();
