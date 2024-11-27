@@ -16,7 +16,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   window.recaptchaVerifier = new recaptchaVerif(auth, "recaptcha-container", {
     size: "invisible",
     callback: (response) => {
-      console.log("reCAPTCHA solved!", response);
+      console.log("reCAPTCHA solved!");
     },
     "expired-callback": () => {
       console.error("reCAPTCHA expired. Please refresh.");

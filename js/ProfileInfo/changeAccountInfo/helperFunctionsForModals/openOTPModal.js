@@ -1,15 +1,13 @@
 import { showModal } from "../../../showModal.js";
 import {
   PhoneAuthProvider,
-  reauthenticateWithCredential,
   updatePhoneNumber,
-  signInWithCredential,
+  fetchSignInMethodsForEmail,
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import { auth } from "../../../firebaseconfig.js";
 
 const openOTPModal = async (verificationId, user) => {
   try {
-    // Get the modal element by its ID
     const modal = document.getElementById("my_modal_1");
 
     if (!modal) {
@@ -17,15 +15,12 @@ const openOTPModal = async (verificationId, user) => {
       return;
     }
 
-    // Show the modal
     modal.showModal();
 
-    // Add a listener to the OTP form submission
     const otpForm = modal.querySelector("form");
     otpForm.addEventListener("submit", async (event) => {
       event.preventDefault();
 
-      // Combine OTP inputs into a single string
       const otpInputs = [
         document.getElementById("code-1"),
         document.getElementById("code-2"),
@@ -43,20 +38,29 @@ const openOTPModal = async (verificationId, user) => {
       }
 
       try {
-        // Call Firebase methods to verify OTP
+        // Create a credential using the OTP code and verificationId
         const credential = PhoneAuthProvider.credential(
           verificationId,
           otpCode
         );
 
-        await reauthenticateWithCredential(user, credential);
+        // Check if the phone number exists on another account
+
+        // Update the phone number for the current authenticated user
         await updatePhoneNumber(user, credential);
 
         showModal("Phone number updated successfully!", "success");
         modal.close(); // Close the modal on success
       } catch (error) {
-        console.error("Error updating phone number:", error.message);
-        showModal("Error updating phone number: " + error.message, "error");
+        if (error.code === "auth/account-exists-with-different-credential") {
+          showModal(
+            "This phone number is already associated with another account.",
+            "error"
+          );
+        } else {
+          console.error("Error updating phone number:", error.message);
+          showModal("Error updating phone number: " + error.message, "error");
+        }
       }
     });
   } catch (error) {

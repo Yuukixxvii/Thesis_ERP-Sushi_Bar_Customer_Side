@@ -2,7 +2,7 @@ const express = require("express");
 const path = require("path");
 
 const app = express();
-const PORT = process.env.PORT || 8888;
+const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -10,8 +10,7 @@ app.use(express.urlencoded({ extended: true }));
 const { verifyToken } = require("./middleware/verifyIdToken.js");
 
 // Import routes
-const checkIfMenuAvailable = require("./checkMenuAvailability/checkMenuStocks");
-app.use("/checkIfMenuAvailable", checkIfMenuAvailable);
+
 // checkout session
 const {
   router: createCheckoutSession,
@@ -63,6 +62,6 @@ app.get("*", (req, res) => {
 });
 
 // Start the server
-app.listen(PORT, () =>
-  console.log(`Server running on http://localhost:${PORT}`)
+app.listen(PORT, "127.0.0.1", () =>
+  console.log(`Server running on http://127.0.0.1:${PORT}`)
 );

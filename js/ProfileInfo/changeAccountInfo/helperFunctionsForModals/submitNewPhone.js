@@ -17,11 +17,10 @@ function normalizePhoneNumber(phone) {
   }
 }
 
-const submitNewPhone = async () => {
+const submitNewPhone = async (user) => {
   const form = document.getElementById("submitNewPhoneForm");
   const phoneInput = document.getElementById("newPhoneNumber");
   const codeInput = document.getElementById("verificationCode"); // Add an input field for the verification code
-  const user = auth.currentUser;
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();

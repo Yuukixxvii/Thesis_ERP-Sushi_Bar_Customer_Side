@@ -5,6 +5,7 @@ import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.0/firebas
 import {
   getAuth,
   RecaptchaVerifier,
+  // connectAuthEmulator,
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import {
   getAnalytics,
@@ -33,5 +34,8 @@ logEvent(analytics, "page_view", {
   page_location: window.location.href,
   page_path: window.location.pathname,
 });
+
+// Connect to Firebase local emulator (only enable this for development)
+// connectAuthEmulator(auth, "http://localhost:9099");
 
 export { storage, db, auth, recaptchaVerif };
