@@ -20,7 +20,6 @@ function normalizePhoneNumber(phone) {
 const submitNewPhone = async (user) => {
   const form = document.getElementById("submitNewPhoneForm");
   const phoneInput = document.getElementById("newPhoneNumber");
-  const codeInput = document.getElementById("verificationCode"); // Add an input field for the verification code
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -28,6 +27,10 @@ const submitNewPhone = async (user) => {
     const newPhoneNumber = phoneInput.value;
 
     try {
+      if (user.emailVerified !== true) {
+        showModal(`Please verify your email first!`);
+        return;
+      }
       // Step 1: Send the verification code to the new phone number
       const phoneAuthProvider = new PhoneAuthProvider(auth);
       const verificationId = await phoneAuthProvider.verifyPhoneNumber(

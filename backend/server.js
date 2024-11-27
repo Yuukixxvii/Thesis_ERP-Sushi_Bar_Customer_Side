@@ -29,6 +29,20 @@ app.use("/getPaymentIntent", getPaymentIntent);
 // create user
 const createUsers = require("./createUser/createUser");
 app.use("/createUser", createUsers);
+// handle google sign in
+const googleSignInCustomer = require("./createUser/googleSignInCustomer.js");
+app.use("/googleSignInCustomer", verifyToken, googleSignInCustomer);
+
+// update phone number customer
+const editUserPhoneNumber = require("./createUser/editUserPhoneDb.js");
+app.use("/editUserPhoneNumber", verifyToken, editUserPhoneNumber);
+// update username customer
+const editCustomerUsername = require("./createUser/editCustomerUsername.js");
+app.use("/editCustomerUsername", verifyToken, editCustomerUsername);
+
+// update email customer
+const editCustomerEmail = require("./createUser/editCustomerEmail.js");
+app.use("/editCustomerEmail", verifyToken, editCustomerEmail);
 
 // log customer action for orders
 const cancelOrder = require("./customerActionsToBeLogged/cancelOrders.js");

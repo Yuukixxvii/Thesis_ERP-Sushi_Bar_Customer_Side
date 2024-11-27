@@ -22,9 +22,7 @@ async function fetchCustomerData(user) {
 
   if (customerDoc.exists()) {
     const data = customerDoc.data();
-    document.getElementById(
-      "user-name"
-    ).textContent = `${data.firstName} ${data.lastName}`;
+    document.getElementById("user-name").textContent = `${data.displayName}`;
     document.getElementById("user-email").textContent = censorEmail(data.email);
     document.getElementById("user-phone").textContent = censorPhoneNumber(
       data.phoneNumber
@@ -39,6 +37,11 @@ async function updatePasswordHandler(currentPassword, newPassword) {
   const user = auth.currentUser;
   if (user) {
     try {
+      if (user.emailVerified !== true) {
+        showModal(`Please verify your email first!`);
+        return;
+      }
+
       // Re-authenticate user
       const credential = EmailAuthProvider.credential(
         user.email,

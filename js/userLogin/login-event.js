@@ -1,7 +1,16 @@
+import { customerSignInGoogle } from "./customerSignInGoogle.js";
 import { customerLogin } from "./login.js";
+import { auth } from "../firebaseconfig.js";
+import {
+  GoogleAuthProvider,
+  signInWithPopup,
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+const provider = new GoogleAuthProvider();
 
 document.addEventListener("DOMContentLoaded", function () {
   const loginBtn = document.getElementById("loginBtn");
+  const googleBtn = document.getElementById("signInGoogle");
 
   loginBtn.addEventListener("click", async (event) => {
     event.preventDefault(); // Prevent the default form submission behavior
@@ -31,6 +40,14 @@ document.addEventListener("DOMContentLoaded", function () {
         showLoginModal("Login failed. Please try again.", "error", false);
       }
     }
+  });
+
+  googleBtn.addEventListener("click", async () => {
+    const googleDetailsObject = await signInWithPopup(auth, provider);
+    // make a fetch request component to store values
+    await customerSignInGoogle(googleDetailsObject);
+
+    window.location.href = "/";
   });
 
   // Function to display the modal with optional spinner and callback

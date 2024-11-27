@@ -1,6 +1,7 @@
 import { sendEmailVerification } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import { showModal } from "../../../showModal.js";
 import { auth } from "../../../firebaseconfig.js";
+import { fetchRequestComponent } from "../../../fetchRequestComponent.js";
 
 const sendVerificationEmail = async () => {
   try {

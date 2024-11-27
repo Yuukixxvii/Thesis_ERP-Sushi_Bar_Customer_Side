@@ -5,6 +5,7 @@ import {
   fetchSignInMethodsForEmail,
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import { auth } from "../../../firebaseconfig.js";
+import { fetchRequestComponent } from "../../../fetchRequestComponent.js";
 
 const openOTPModal = async (verificationId, user) => {
   try {
@@ -43,23 +44,30 @@ const openOTPModal = async (verificationId, user) => {
           verificationId,
           otpCode
         );
-
-        // Check if the phone number exists on another account
-
         // Update the phone number for the current authenticated user
         await updatePhoneNumber(user, credential);
+        const response = await fetchRequestComponent(
+          user.phoneNumber,
+          "PUT",
+          "/editUserPhoneNumber",
+          user
+        );
+        showModal(response.message, "success");
+        // wait for 1.5s before reloading the page
+        setTimeout(() => {
+          window.location.reload();
+        }, 1500);
 
-        showModal("Phone number updated successfully!", "success");
         modal.close(); // Close the modal on success
       } catch (error) {
-        if (error.code === "auth/account-exists-with-different-credential") {
-          showModal(
-            "This phone number is already associated with another account.",
-            "error"
-          );
-        } else {
-          console.error("Error updating phone number:", error.message);
-          showModal("Error updating phone number: " + error.message, "error");
+        console.error("Error updating phone number:", error.message);
+        // Get the error display element
+        const errorElement = document.getElementById("helper-text-error");
+
+        // Set the error message as the content of the element
+        if (errorElement) {
+          errorElement.textContent =
+            "Error updating phone number: " + error.message;
         }
       }
     });

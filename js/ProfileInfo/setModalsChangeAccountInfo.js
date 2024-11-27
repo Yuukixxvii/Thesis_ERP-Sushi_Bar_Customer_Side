@@ -10,6 +10,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const numberModal = document.getElementById("change-number-modal");
 
   const openUsernameButton = document.getElementById("openUsernameButton");
+  const openEmailButton = document.getElementById("openEmailButton");
   const openNumberButton = document.getElementById("openPhoneButton");
 
   // Initialize reCAPTCHA verifier
@@ -36,6 +37,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   if (openUsernameButton) {
     openUsernameButton.onclick = () => openModal(usernameModal);
+  }
+  if (openEmailButton) {
+    openEmailButton.onclick = () => openModal(emailModal);
   }
   if (openNumberButton) {
     openNumberButton.onclick = () => openModal(numberModal);
@@ -64,6 +68,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   // Pass modal close buttons into openModalTrigger for closing functionality
   openModalTrigger(null, "change-username-modal", "changeUsernameCloseModal");
+  openModalTrigger(null, "change-email-modal", "changeEmailCloseModal");
   openModalTrigger(null, "change-number-modal", "changeNumberCloseModal");
 
   // Automatically move focus to the next/previous input field
