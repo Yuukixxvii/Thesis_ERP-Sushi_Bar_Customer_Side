@@ -2,7 +2,8 @@ const express = require("express");
 const path = require("path");
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+// change it to 3000 when testing OTP
+const PORT = process.env.PORT || 8080;
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -62,6 +63,11 @@ app.get("*", (req, res) => {
 });
 
 // Start the server
-app.listen(PORT, "127.0.0.1", () =>
-  console.log(`Server running on http://127.0.0.1:${PORT}`)
+app.listen(PORT, () =>
+  console.log(`Server running on http://localhost:${PORT}`)
 );
+
+// when testing OTP
+// app.listen(PORT, "127.0.0.1", () =>
+//   console.log(`Server running on http://127.0.0.1:${PORT}`)
+// );
