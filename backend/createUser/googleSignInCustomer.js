@@ -29,6 +29,7 @@ router.post("/", async (req, res) => {
       displayName: userData.name,
       disabled: userData.disabled || false,
       address: userDataFromDB?.address || "Not yet assigned",
+      uid: userData.uid,
       createdAt: Timestamp.now(),
     };
 

@@ -10,11 +10,11 @@ const crypto = require("crypto");
 const successURL =
   process.env.NODE_ENV === "production"
     ? "https://gryn-wasabi-sushi-bar-test.onrender.com/paymentSuccessful.html"
-    : "http://localhost:8888/paymentSuccessful.html";
+    : "http://localhost:8080/paymentSuccessful.html";
 const failURL =
   process.env.NODE_ENV === "production"
     ? "https://gryn-wasabi-sushi-bar-test.onrender.com/paymentSuccessful.html"
-    : "http://localhost:8888/checkout.html";
+    : "http://localhost:8080/checkout.html";
 
 process.env.NODE_ENV === "production"
   ? require("dotenv").config({ path: "/etc/secrets/api_keys.env" })
