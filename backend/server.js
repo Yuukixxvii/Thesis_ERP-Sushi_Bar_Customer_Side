@@ -44,6 +44,10 @@ app.use("/editCustomerUsername", verifyToken, editCustomerUsername);
 const editCustomerEmail = require("./createUser/editCustomerEmail.js");
 app.use("/editCustomerEmail", verifyToken, editCustomerEmail);
 
+// update address customer
+const editCustomerAddress = require("./createUser/editCustomerAddress.js");
+app.use("/editCustomerAddress", verifyToken, editCustomerAddress);
+
 // log customer action for orders
 const cancelOrder = require("./customerActionsToBeLogged/cancelOrders.js");
 app.use("/cancelOrder", cancelOrder);

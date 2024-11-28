@@ -3,6 +3,7 @@ import { submitNewUsername } from "./submitNewUsername.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import { auth } from "../../../firebaseconfig.js";
 import { submitNewEmail } from "./submitNewEmail.js";
+import { submitNewAddress } from "./submitNewAddress.js";
 
 const openModalTrigger = async (_openModal, modalID, closeModalID) => {
   try {
@@ -11,13 +12,14 @@ const openModalTrigger = async (_openModal, modalID, closeModalID) => {
 
     onAuthStateChanged(auth, (currentUser) => {
       if (currentUser) {
-        console.log(currentUser);
         if (modalID === "change-username-modal") {
           submitNewUsername(currentUser);
         } else if (modalID === "change-number-modal") {
           submitNewPhone(currentUser); // Pass the user to the function
         } else if (modalID === "change-email-modal") {
           submitNewEmail(currentUser); // Pass the user to the function
+        } else if (modalID === "change-address-modal") {
+          submitNewAddress(currentUser); // Pass the user to the function
         }
       } else {
         console.error("No user is signed in.");

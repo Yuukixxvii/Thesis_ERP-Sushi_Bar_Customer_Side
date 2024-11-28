@@ -8,10 +8,12 @@ document.addEventListener("DOMContentLoaded", async () => {
   const emailModal = document.getElementById("change-email-modal");
   const usernameModal = document.getElementById("change-username-modal");
   const numberModal = document.getElementById("change-number-modal");
+  const addressModal = document.getElementById("change-address-modal");
 
   const openUsernameButton = document.getElementById("openUsernameButton");
   const openEmailButton = document.getElementById("openEmailButton");
   const openNumberButton = document.getElementById("openPhoneButton");
+  const openAddressButton = document.getElementById("openAddressButton");
 
   // Initialize reCAPTCHA verifier
   window.recaptchaVerifier = new recaptchaVerif(auth, "recaptcha-container", {
@@ -44,6 +46,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (openNumberButton) {
     openNumberButton.onclick = () => openModal(numberModal);
   }
+  if (openAddressButton) {
+    openAddressButton.onclick = () => openModal(addressModal);
+  }
 
   // Open modal function
   function openModal(modal) {
@@ -68,8 +73,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   // Pass modal close buttons into openModalTrigger for closing functionality
   openModalTrigger(null, "change-username-modal", "changeUsernameCloseModal");
-  openModalTrigger(null, "change-email-modal", "changeEmailCloseModal");
   openModalTrigger(null, "change-number-modal", "changeNumberCloseModal");
+  openModalTrigger(null, "change-email-modal", "changeEmailCloseModal");
+  openModalTrigger(null, "change-address-modal", "changeAddressCloseModal");
 
   // Automatically move focus to the next/previous input field
   otpSmoothFocus();

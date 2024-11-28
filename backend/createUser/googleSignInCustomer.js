@@ -10,6 +10,10 @@ router.post("/", async (req, res) => {
 
     let userData = req.user;
 
+    const userSnapshot = await userRef.get();
+
+    const userDataFromDB = userSnapshot.data();
+
     userData = {
       ...req.user,
       firstName: googleDetailsObject._tokenResponse.firstName || "",
@@ -19,12 +23,12 @@ router.post("/", async (req, res) => {
     const userObject = {
       firstName: userData.firstName,
       lastName: userData.lastName,
-      phoneNumber: userData.phoneNumber || "Not yet assigned",
+      phoneNumber: userDataFromDB?.phoneNumber || "Not yet assigned",
       email: userData.email,
       emailVerified: userData.email_verified,
       displayName: userData.name,
       disabled: userData.disabled || false,
-      address: userData.address || "Not yet assigned",
+      address: userDataFromDB?.address || "Not yet assigned",
       createdAt: Timestamp.now(),
     };
 

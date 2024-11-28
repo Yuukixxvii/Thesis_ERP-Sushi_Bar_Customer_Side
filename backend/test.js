@@ -5,6 +5,7 @@ const helperFunction = async () => {
     await auth.updateUser("uid", {
       phoneNumber: "+639984712843",
     });
+    console.log("updated phone number!");
   } catch (error) {
     console.error("Error!", error.message);
   }
