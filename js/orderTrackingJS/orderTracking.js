@@ -35,9 +35,11 @@ async function trackOrder() {
     modalWrapper.innerHTML = modalHTML;
     document.body.appendChild(modalWrapper);
 
-    document.getElementById("modalCloseButton").addEventListener("click", () => {
-      document.body.removeChild(modalWrapper);
-    });
+    document
+      .getElementById("modalCloseButton")
+      .addEventListener("click", () => {
+        document.body.removeChild(modalWrapper);
+      });
   };
 
   if (!orderNumber) {
@@ -81,7 +83,10 @@ async function trackOrder() {
       if (querySnapshot.empty) {
         modalContainer.classList.add("hidden");
         setTimeout(() => {
-          showModal("No Order Found", "No order found with the given reference number");
+          showModal(
+            "No Order Found",
+            "No order found with the given reference number"
+          );
         }, 300);
         return;
       }
@@ -185,7 +190,7 @@ async function trackOrder() {
           document.getElementById("modalContainer").innerHTML = `
             <button class="btn w-full" onclick="my_modal_5.showModal()">View Assigned Driver</button>
             <dialog id="my_modal_5" class="modal">
-              <div class="modal-box">
+              <div class="modal-box text-black dark:text-white bg-white dark:bg-black">
                 <h3 class="text-lg font-bold">${
                   typeof orderData.assignedDriver === "object"
                     ? orderData.assignedDriver.driverName
@@ -216,7 +221,6 @@ async function trackOrder() {
     }
   });
 }
-
 
 function toggleDrawer() {
   var drawer = document.getElementById("mega-menu-full-image");

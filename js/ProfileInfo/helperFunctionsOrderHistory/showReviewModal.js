@@ -8,24 +8,15 @@ import { renderReviewModalHTML } from "./renderReviewModalHTML.js";
 
 export async function showReviewModal(orderId) {
   // Reference the document in both collections
-  const paidOrderRef = doc(db, "paidOrders", orderId);
-  const codOrderRef = doc(db, "codOrders", orderId);
+  const receivedOrderRef = doc(db, "receivedOrders", orderId);
 
-  console.log(orderId);
-
-  // Attempt to fetch from both collections
-  const paidOrderDoc = await getDoc(paidOrderRef);
-  const codOrderDoc = await getDoc(codOrderRef);
+  const receivedOrderDoc = await getDoc(receivedOrderRef);
 
   // Check if the document exists in either collection
-  if (paidOrderDoc.exists()) {
-    const orderData = paidOrderDoc.data();
+  if (receivedOrderDoc.exists()) {
+    const orderData = receivedOrderDoc.data();
     renderReviewModalHTML(orderData, orderId);
     // Proceed with the data from paidOrders
-  } else if (codOrderDoc.exists()) {
-    const orderData = codOrderDoc.data();
-    renderReviewModalHTML(orderData, orderId);
-    // Proceed with the data from codOrders
   } else {
     console.log("Order not found in either collection.");
     // Handle the case where the document is not found
