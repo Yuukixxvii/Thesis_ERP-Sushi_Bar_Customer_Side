@@ -40,7 +40,8 @@ function generateListItems(category) {
   // Query products based on the selected category
   const readQuery = query(
     collection(db, "products"),
-    where("category", "==", category)
+    where("category", "==", category),
+    where("status", "==", "approved")
   );
 
   onSnapshot(readQuery, (querySnapshot) => {

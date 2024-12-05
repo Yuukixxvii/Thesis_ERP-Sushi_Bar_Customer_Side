@@ -13,7 +13,7 @@ const successURL =
     : "http://localhost:8080/paymentSuccessful.html";
 const failURL =
   process.env.NODE_ENV === "production"
-    ? "https://gryn-wasabi-sushi-bar-test.onrender.com/paymentSuccessful.html"
+    ? "https://gryn-wasabi-sushi-bar-test.onrender.com/checkout.html"
     : "http://localhost:8080/checkout.html";
 
 process.env.NODE_ENV === "production"
