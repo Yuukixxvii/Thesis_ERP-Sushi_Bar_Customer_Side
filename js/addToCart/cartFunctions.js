@@ -39,10 +39,12 @@ function removeItemFromCart(index) {
 }
 
 function updateQuantity(index, delta) {
-  cartItems[index].quantity += delta;
-  if (cartItems[index].quantity < 1) cartItems[index].quantity = 1;
-  localStorage.setItem("cartItems", JSON.stringify(cartItems));
-  renderCartItems();
+  const newQuantity = cartItems[index].quantity + delta;
+  if (newQuantity >= 1 && newQuantity <= 99) {
+    cartItems[index].quantity = newQuantity;
+    localStorage.setItem("cartItems", JSON.stringify(cartItems));
+    renderCartItems();
+  }
 }
 
 function renderCartItems() {
@@ -98,11 +100,12 @@ function renderCartItems() {
 function updateCartCount() {
   const cartCount = cartItems.reduce((count, item) => count + item.quantity, 0);
   const cartCountElement = document.getElementById("cartCount");
+
   if (cartCount === 0) {
     cartCountElement.style.display = "none";
   } else {
     cartCountElement.style.display = "flex";
-    cartCountElement.textContent = cartCount;
+    cartCountElement.textContent = cartCount > 99 ? "99+" : cartCount;
   }
 }
 //TODO: fix the item.price.replace peso sign error here.
