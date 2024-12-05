@@ -69,6 +69,7 @@ export async function openViewResponseModal(ticketID, submittedAt, user) {
                        ? message.fileName.toLowerCase().endsWith(".jpg") ||
                          message.fileName.toLowerCase().endsWith(".jpeg") ||
                          message.fileName.toLowerCase().endsWith(".png") ||
+                         message.fileName.toLowerCase().endsWith(".webp") ||
                          message.fileName.toLowerCase().endsWith(".gif")
                          ? `<img src="${message.file}" alt="image" class="max-w-full w-40 h-40"/>`
                          : `<a href="${message.file}" target="_blank" class="text-blue-500 underline">Download File</a>`

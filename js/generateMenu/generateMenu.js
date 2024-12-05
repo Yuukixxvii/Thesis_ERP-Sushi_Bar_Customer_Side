@@ -17,12 +17,20 @@ function generateListItems(category) {
 
   // Create or find the container for the new category items
   let categoryContainer = document.createElement("div");
-  categoryContainer.id = category.replace(/\s+/g, '');
-  categoryContainer.classList.add("grid", "grid-cols-1", "sm:grid-cols-2", "lg:grid-cols-4", "gap-4", "justify-items-center"); // Center items in the grid
+  categoryContainer.id = category.replace(/\s+/g, "");
+  categoryContainer.classList.add(
+    "grid",
+    "grid-cols-1",
+    "sm:grid-cols-2",
+    "lg:grid-cols-4",
+    "gap-4",
+    "justify-items-center"
+  ); // Center items in the grid
 
   // Add the dynamic category title before the items
   const categoryTitle = document.createElement("h2");
-  categoryTitle.className = "category-title font-manrope font-bold font-serif italic text-2xl sm:text-3xl lg:text-3xl text-yellow-500 text-center mb-10 sm:mb-10";
+  categoryTitle.className =
+    "category-title font-manrope font-bold font-serif italic text-2xl sm:text-3xl lg:text-3xl text-yellow-500 text-center mb-10 sm:mb-10";
   categoryTitle.textContent = category; // Set the category name dynamically
 
   // Append the title and category container to the main container
@@ -31,41 +39,42 @@ function generateListItems(category) {
 
   // Query products based on the selected category
   const readQuery = query(
-      collection(db, "products"),
-      where("category", "==", category)
+    collection(db, "products"),
+    where("category", "==", category)
   );
 
   onSnapshot(readQuery, (querySnapshot) => {
-      if (querySnapshot.empty) {
-          categoryContainer.innerHTML = "<p>No products available for this category.</p>";
-          return;
-      }
+    if (querySnapshot.empty) {
+      categoryContainer.innerHTML =
+        "<p>No products available for this category.</p>";
+      return;
+    }
 
-      // Inside the forEach loop
-querySnapshot.forEach((doc) => {
-  const menuData = doc.data();
+    // Inside the forEach loop
+    querySnapshot.forEach((doc) => {
+      const menuData = doc.data();
 
-  const itemContainer = document.createElement("a");
-  itemContainer.classList.add(
-      "group",
-      "cursor-pointer",
-      "bg-transparent",
-      "transition-all",
-      "duration-500",
-      "border-2",
-      "border-gray-400",
-      "hover:bg-yellow-500",
-      "hover:border-yellow-500",
-      "transform",
-      "hover:scale-105",
-      "flex",
-      "flex-col",
-      "items-center", // Center items horizontally
-      "p-4" // Add padding around the item
-  );
-  itemContainer.setAttribute("data-menu-id", doc.id);
+      const itemContainer = document.createElement("a");
+      itemContainer.classList.add(
+        "group",
+        "cursor-pointer",
+        "bg-transparent",
+        "transition-all",
+        "duration-500",
+        "border-2",
+        "border-gray-400",
+        "hover:bg-yellow-500",
+        "hover:border-yellow-500",
+        "transform",
+        "hover:scale-105",
+        "flex",
+        "flex-col",
+        "items-center", // Center items horizontally
+        "p-4" // Add padding around the item
+      );
+      itemContainer.setAttribute("data-menu-id", doc.id);
 
-  itemContainer.innerHTML = `
+      itemContainer.innerHTML = `
       <div class="relative overflow-hidden w-full h-56 max-w-xs">
           <img src="${menuData.menuImageURL}" alt=""
               class="w-full h-full object-cover product-image" style="border: 2px solid gray;">
@@ -90,42 +99,55 @@ querySnapshot.forEach((doc) => {
       </div>
   `;
 
-  categoryContainer.appendChild(itemContainer);
+      categoryContainer.appendChild(itemContainer);
 
-  // Attach event listeners
-  const addToCartButton = itemContainer.querySelector(".add-to-cart-button");
-  const buyNowButton = itemContainer.querySelector(".buy-now-button");
-  const descriptionButton = itemContainer.querySelector(".product-description-button");
-  const productImage = itemContainer.querySelector(".product-image");
+      // Attach event listeners
+      const addToCartButton = itemContainer.querySelector(
+        ".add-to-cart-button"
+      );
+      const buyNowButton = itemContainer.querySelector(".buy-now-button");
+      const descriptionButton = itemContainer.querySelector(
+        ".product-description-button"
+      );
+      const productImage = itemContainer.querySelector(".product-image");
 
-  // Pass the correct menuData object here
-  addToCartButton.addEventListener("click", (event) => addToCart(event, menuData));
-  buyNowButton.addEventListener("click", async () => {
-      console.log("Buy Now clicked for menu ID:", doc.id);
-      await handleBuyNow(menuData);
-  });
+      // Pass the correct menuData object here
+      addToCartButton.addEventListener("click", (event) =>
+        addToCart(event, menuData)
+      );
+      buyNowButton.addEventListener("click", async () => {
+        console.log("Buy Now clicked for menu ID:", doc.id);
+        await handleBuyNow(menuData);
+      });
 
-  descriptionButton.addEventListener("click", () => {
-      const description = descriptionButton.getAttribute("data-description");
-      document.getElementById("modal-description").textContent = description;
-      document.getElementById("description-modal").classList.remove("hidden");
-  });
+      descriptionButton.addEventListener("click", () => {
+        const description = descriptionButton.getAttribute("data-description");
+        document.getElementById("modal-description").textContent = description;
+        document.getElementById("description-modal").classList.remove("hidden");
+      });
 
-  // Open modal on image click
-  productImage.addEventListener("click", () => {
-      document.getElementById("modal-product-image").src = menuData.menuImageURL;
-      document.getElementById("modal-product-name").textContent = menuData.menuName;
-      document.getElementById("modal-product-price").textContent = `₱${menuData.price}`;
-      document.getElementById("modal-product-description").textContent = menuData.description;
+      // Open modal on image click
+      productImage.addEventListener("click", () => {
+        document.getElementById("modal-product-image").src =
+          menuData.menuImageURL;
+        document.getElementById("modal-product-name").textContent =
+          menuData.menuName;
+        document.getElementById(
+          "modal-product-price"
+        ).textContent = `₱${menuData.price}`;
+        document.getElementById("modal-product-description").textContent =
+          menuData.description;
 
-      document.getElementById("product-overview-modal").classList.remove("hidden");
+        document
+          .getElementById("product-overview-modal")
+          .classList.remove("hidden");
 
-      document.getElementById("modal-add-to-cart-button").onclick = () => 
+        document.getElementById("modal-add-to-cart-button").onclick = () =>
           addToCart(
-              { target: document.getElementById("modal-add-to-cart-button") },
-              menuData
+            { target: document.getElementById("modal-add-to-cart-button") },
+            menuData
           );
-      document.getElementById("modal-buy-now-button").onclick = async () => {
+        document.getElementById("modal-buy-now-button").onclick = async () => {
           console.log("Buy Now clicked for menu ID:", doc.id);
           await handleBuyNow(menuData);
         };
@@ -191,22 +213,6 @@ async function handleBuyNow(menuData) {
   const menuId = menuData.id;
 
   try {
-    // Check if menu item is available
-    const response = await fetch("/checkIfMenuAvailable", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ menuId }),
-    });
-
-    const data = await response.json();
-    console.log("Buy Now response:", data); // Log response data
-    if (data.status === "out_of_stock") {
-      alert(data.message);
-      return;
-    }
-
     const item = {
       name: menuData.menuName,
       price: menuData.price,
@@ -280,23 +286,23 @@ function successNotifOverview() {
   );
 }
 
-const modal = document.getElementById('product-overview-modal');
-const closeModalButton = document.getElementById('close-overview-modal');
+const modal = document.getElementById("product-overview-modal");
+const closeModalButton = document.getElementById("close-overview-modal");
 
 // Function to open the modal
 function openModal() {
-    modal.classList.remove('hidden');
-    document.body.style.overflow = 'hidden'; // Disable background scroll
+  modal.classList.remove("hidden");
+  document.body.style.overflow = "hidden"; // Disable background scroll
 }
 
 // Function to close the modal
 function closeModal() {
-    modal.classList.add('hidden');
-    document.body.style.overflow = 'auto'; // Re-enable background scroll
+  modal.classList.add("hidden");
+  document.body.style.overflow = "auto"; // Re-enable background scroll
 }
 
 // Event listener for closing the modal
-closeModalButton.addEventListener('click', closeModal);
+closeModalButton.addEventListener("click", closeModal);
 
 // Example of opening the modal (you can adjust this to trigger based on your needs)
 // document.querySelector('YOUR_TRIGGER_SELECTOR').addEventListener('click', openModal);

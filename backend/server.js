@@ -63,6 +63,10 @@ app.use("/sendNewMessage", verifyToken, sendNewMessage);
 const submitJobApplication = require("./submitJobApplication/submitJobApplication.js");
 app.use("/submitJobApplication", verifyToken, submitJobApplication);
 
+// migrate order to received orders
+const migrateToReceivedOrders = require("./migrateToReceivedOrders/migrateToReceivedOrders.js");
+app.use("/migrateToReceivedOrders", verifyToken, migrateToReceivedOrders);
+
 // Serve static files
 app.use("/", express.static(path.join(__dirname, "..")));
 app.use("/assets", express.static(path.join(__dirname, "..", "assets")));

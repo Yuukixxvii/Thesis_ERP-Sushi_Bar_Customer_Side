@@ -109,7 +109,6 @@ const showModal = (message, type) => {
   });
 };
 
-
 export async function showApplyForJob(jobPostData, id, user) {
   const job = jobPostData.find((job) => job.id === id);
 
@@ -294,16 +293,16 @@ export async function showApplyForJob(jobPostData, id, user) {
   // Updated event listeners
   dropArea.addEventListener("drop", (event) => {
     event.preventDefault();
-      dropArea.classList.remove("border-green-500");
+    dropArea.classList.remove("border-green-500");
 
-  const file = event.dataTransfer.files[0];
-  if (validateFile(file)) {
-    fileInput.files = event.dataTransfer.files;
-    displayFileName(file);
-  } else {
-    showModal("Please upload a PDF or Word document.", "error");
-  }
-});
+    const file = event.dataTransfer.files[0];
+    if (validateFile(file)) {
+      fileInput.files = event.dataTransfer.files;
+      displayFileName(file);
+    } else {
+      showModal("Please upload a PDF or Word document.", "error");
+    }
+  });
 
   // Update file name on input change
   fileInput.addEventListener("change", (event) => {
@@ -319,12 +318,12 @@ export async function showApplyForJob(jobPostData, id, user) {
   // Form submission with file validation
   document.getElementById(formId).addEventListener("submit", (event) => {
     event.preventDefault();
-  
+
     const email = document.getElementById(emailId).value;
     const phoneNumber = document.getElementById(phoneId).value;
     const name = document.getElementById(nameId).value;
     const resumeFile = fileInput.files[0];
-  
+
     if (resumeFile && validateFile(resumeFile)) {
       const jobApplicationObject = {
         documentID: id,
@@ -336,10 +335,13 @@ export async function showApplyForJob(jobPostData, id, user) {
         category: job.category,
         jobType: job.jobType,
       };
-  
+
       submitFormToServer(jobApplicationObject, user, resumeFile);
     } else {
-      showModal("Please upload a valid resume (PDF or Word document).", "error");
+      showModal(
+        "Please upload a valid resume (PDF or Word document).",
+        "error"
+      );
     }
   });
 }

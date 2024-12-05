@@ -21,6 +21,7 @@ import {
   selectedFile,
   setSelectedFile,
 } from "./eventListenersFileUpload.js";
+import { getResizedImageUrl } from "../../getResizedImageUrl.js";
 
 const scrollToBottom = () => {
   const chatHistoryContainer = document.getElementById("chatcontainerdiv");
@@ -68,11 +69,15 @@ const showModal = (message) => {
 const uploadFileAndGetURL = async (file) => {
   const uniqueFileName = `${Date.now()}-${Math.random()
     .toString(36)
-    .substring(2, 15)}-${file.name}`;
+    .substring(2, 15)}`;
 
   const storageRef = ref(storage, `chatFiles/${uniqueFileName}`);
   await uploadBytes(storageRef, file); // Upload the file
-  const downloadURL = await getDownloadURL(storageRef); // Get the download URL
+  let downloadURL = await getDownloadURL(storageRef); // Get the download URL
+  downloadURL = getResizedImageUrl(downloadURL);
+
+  console.log("hello, ", downloadURL);
+
   const imageObject = {
     downloadURL: downloadURL,
     imageID: uniqueFileName,
@@ -120,7 +125,7 @@ const sendingNewMessage = async (documentData, user) => {
       documentID: documentData.documentID,
       imageID: fileDownloadURL ? fileDownloadURL.imageID : null,
       sender:
-        "https://firebasestorage.googleapis.com/v0/b/thesisproject-3b822.appspot.com/o/customer.png?alt=media&token=c856c3c0-9c80-4c2f-b65b-ec45f48461ff",
+        "https://firebasestorage.googleapis.com/v0/b/thesisproject-3b822.appspot.com/o/customer_1500x1125.webp?alt=media&token=e0ad1d3c-52a8-481f-813d-7359f1248a36",
       senderName: user.displayName,
       content: chatMessage.value,
       isCurrentUser: false,
@@ -145,7 +150,10 @@ const sendingNewMessage = async (documentData, user) => {
       console.error("Error sending message:", error);
 
       if (fileDownloadURL && fileDownloadURL.imageID) {
-        const fileRef = ref(storage, "chatFiles/" + fileDownloadURL.imageID);
+        const fileRef = ref(
+          storage,
+          "chatFiles/" + `${fileDownloadURL.imageID}_1500x1125`
+        );
         try {
           await deleteObject(fileRef);
         } catch (deleteError) {
