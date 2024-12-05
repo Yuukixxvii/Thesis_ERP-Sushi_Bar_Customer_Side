@@ -56,10 +56,15 @@ let cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
         }
 
         function updateCartItemQuantity(index, quantity) {
-            cartItems[index].quantity = parseInt(quantity);
-            localStorage.setItem('cartItems', JSON.stringify(cartItems));
+            quantity = parseInt(quantity);
+            if (isNaN(quantity) || quantity < 1 || quantity > 99) {
+              quantity = 1; // Set to 1 if invalid input
+            }
+            
+            cartItems[index].quantity = quantity;
+            localStorage.setItem("cartItems", JSON.stringify(cartItems));
             renderCartItems();
-        }
+          }
 
         function calculateItemTotal(item) {
             let totalPrice = parseFloat(item.price.replace('₱', '')) * item.quantity;
@@ -68,21 +73,24 @@ let cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
 
         function updateCartCount() {
             const cartCount = cartItems.reduce((count, item) => count + item.quantity, 0);
-            const cartCountElement = document.getElementById('cartCount');
+            const cartCountElement = document.getElementById("cartCount");
+          
             if (cartCount === 0) {
-                cartCountElement.style.display = 'none';
+              cartCountElement.style.display = "none";
             } else {
-                cartCountElement.style.display = 'flex';
-                cartCountElement.textContent = cartCount;
+              cartCountElement.style.display = "flex";
+              cartCountElement.textContent = cartCount > 99 ? "99+" : cartCount;
             }
-        }
+          }
 
-        function updateQuantity(index, delta) {
-            cartItems[index].quantity += delta;
-            if (cartItems[index].quantity < 1) cartItems[index].quantity = 1;
-            localStorage.setItem('cartItems', JSON.stringify(cartItems));
-            renderCartItems();
-        }
+          function updateQuantity(index, delta) {
+            const newQuantity = cartItems[index].quantity + delta;
+            if (newQuantity >= 1 && newQuantity <= 99) {
+              cartItems[index].quantity = newQuantity;
+              localStorage.setItem("cartItems", JSON.stringify(cartItems));
+              renderCartItems();
+            }
+          }
 
         function removeItemFromCart(index) {
             cartItems.splice(index, 1);

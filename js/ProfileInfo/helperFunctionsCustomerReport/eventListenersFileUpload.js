@@ -4,6 +4,36 @@ const setSelectedFile = (file) => {
   selectedFile = file;
 };
 
+const showModal = (message) => {
+  // Create modal elements
+  const modalBackdrop = document.createElement("div");
+  modalBackdrop.id = "modal-backdrop";
+  modalBackdrop.className =
+    "fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center";
+
+  const modalContent = document.createElement("div");
+  modalContent.className =
+    "bg-white p-6 rounded-lg shadow-lg w-80 text-center";
+
+  const modalMessage = document.createElement("p");
+  modalMessage.textContent = message;
+  modalMessage.className = "text-gray-800 mb-4";
+
+  const closeButton = document.createElement("button");
+  closeButton.textContent = "OK";
+  closeButton.className =
+    "bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded";
+  closeButton.addEventListener("click", () => {
+    modalBackdrop.remove();
+  });
+
+  // Append modal elements
+  modalContent.appendChild(modalMessage);
+  modalContent.appendChild(closeButton);
+  modalBackdrop.appendChild(modalContent);
+  document.body.appendChild(modalBackdrop);
+};
+
 const eventListenersFileUpload = () => {
   const fileUploadChat = document.getElementById("file-upload-chat");
   const filePreview = document.getElementById("file-preview");
@@ -20,7 +50,7 @@ const eventListenersFileUpload = () => {
         removeFilePreviewBtn.classList.remove("hidden"); // Show the "Remove Image" button
         setSelectedFile(file); // Store the selected file
       } else {
-        alert("Please select a valid image file.");
+        showModal("Please select a valid image file.");
         filePreview.src = "";
         filePreview.classList.add("hidden"); // Hide the preview if not an image
         removeFilePreviewBtn.classList.add("hidden"); // Hide the "Remove Image" button

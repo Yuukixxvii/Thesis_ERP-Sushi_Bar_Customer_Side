@@ -16,6 +16,19 @@ import { db } from "../firebaseconfig.js"; // Adjust the path as needed
 
 document.addEventListener("DOMContentLoaded", async function () {
   const voucherGrid = document.getElementById("voucherGrid");
+  const modalElement = document.getElementById("modal");
+  const modalMessage = document.getElementById("modalMessage");
+  const modalCloseButton = document.getElementById("modalCloseButton");
+
+  const showModal = (message) => {
+    modalMessage.textContent = message;
+    modalElement.style.display = "block";
+  };
+
+  modalCloseButton.addEventListener("click", () => {
+    modalElement.style.display = "none";
+  });
+
   const auth = getAuth();
   let userId = "";
 
@@ -157,7 +170,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         // Return false if the usage limit is already 0 or less
         if (voucherData.usageLimit <= 0) {
-          return alert("Usage limit already exceeded. Can't be used!");
+          return showModal("Usage limit already exceeded. Can't be used!");
         }
 
         // Return false if the voucher has already been activated by the user
@@ -165,7 +178,7 @@ document.addEventListener("DOMContentLoaded", async function () {
           voucherData.activatedBy &&
           voucherData.activatedBy.includes(userId)
         ) {
-          return alert("Voucher already activated by user. Can't be used!");
+          return showModal("Voucher already activated by user. Can't be used!");
         }
 
         const usedBy = voucherData.usedBy || [];
@@ -186,21 +199,21 @@ document.addEventListener("DOMContentLoaded", async function () {
             .classList.remove("bg-blue-500", "hover:bg-blue-600");
           document.getElementById(`voucher-${voucherId}`).disabled = true;
 
-          alert("Voucher activated!");
+          showModal("Voucher activated!");
 
           // Remove voucher from grid
           document
             .getElementById(`voucher-${voucherId}`)
             .parentElement.remove();
         } else {
-          alert("You have already activated this voucher.");
+          showModal("You have already activated this voucher.");
         }
       } else {
-        alert("Voucher not found.");
+        showModal("Voucher not found.");
       }
     } catch (error) {
       console.error("Error using voucher: ", error);
-      alert("Failed to activate the voucher. Please try again.");
+      showModal("Failed to activate the voucher. Please try again.");
     }
   }
 

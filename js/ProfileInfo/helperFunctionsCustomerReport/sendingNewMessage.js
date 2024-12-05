@@ -36,9 +36,37 @@ const setIsSending = (value) => {
   isSending = value;
 };
 
-// Function to upload file to Firebase Storage and get the download URL
+const showModal = (message) => {
+  // Create modal elements
+  const modalBackdrop = document.createElement("div");
+  modalBackdrop.id = "modal-backdrop";
+  modalBackdrop.className =
+    "fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center";
+
+  const modalContent = document.createElement("div");
+  modalContent.className =
+    "bg-white p-6 rounded-lg shadow-lg w-80 text-center";
+
+  const modalMessage = document.createElement("p");
+  modalMessage.textContent = message;
+  modalMessage.className = "text-gray-800 mb-4";
+
+  const closeButton = document.createElement("button");
+  closeButton.textContent = "OK";
+  closeButton.className =
+    "bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded";
+  closeButton.addEventListener("click", () => {
+    modalBackdrop.remove();
+  });
+
+  // Append modal elements
+  modalContent.appendChild(modalMessage);
+  modalContent.appendChild(closeButton);
+  modalBackdrop.appendChild(modalContent);
+  document.body.appendChild(modalBackdrop);
+};
+
 const uploadFileAndGetURL = async (file) => {
-  // Generate a unique file name using a timestamp and a random string
   const uniqueFileName = `${Date.now()}-${Math.random()
     .toString(36)
     .substring(2, 15)}`;
@@ -60,37 +88,32 @@ const uploadFileAndGetURL = async (file) => {
 const sendingNewMessage = async (documentData, user) => {
   const sendMsgBtn = document.getElementById("sendNewChatMessage");
   const chatMessage = document.getElementById("chatMessage");
-  isSending = false; // Add a flag to prevent duplicate submissions
+  isSending = false;
 
-  // Call event listeners here to activate logic
   eventListenersFileUpload();
   scrollToBottom();
 
-  // Function to send message
   const sendMessage = async () => {
-    if (isSending) return; // Prevent duplicate messages
+    if (isSending) return;
     if (chatMessage.value.trim() === "" && !selectedFile) {
-      return; // Don't send empty messages
+      return;
     }
 
-    // Set flag to true to indicate that a message is being sent
     isSending = true;
 
-    // Disable input and button, show loading state
     chatMessage.disabled = true;
     sendMsgBtn.disabled = true;
     sendMsgBtn.innerHTML = "Sending...";
 
     let fileDownloadURL = null;
 
-    // If there's a selected file, upload it to Firebase Storage and get the URL
     if (selectedFile) {
       try {
         fileDownloadURL = await uploadFileAndGetURL(selectedFile);
       } catch (error) {
         console.error("Error uploading file:", error);
-        alert("Failed to upload file. Please try again.");
-        isSending = false; // Reset flag if file upload fails
+        showModal("Failed to upload file. Please try again.");
+        isSending = false;
         chatMessage.disabled = false;
         sendMsgBtn.disabled = false;
         sendMsgBtn.innerHTML = "Send";
@@ -105,31 +128,27 @@ const sendingNewMessage = async (documentData, user) => {
         "https://firebasestorage.googleapis.com/v0/b/thesisproject-3b822.appspot.com/o/customer_1500x1125.webp?alt=media&token=e0ad1d3c-52a8-481f-813d-7359f1248a36",
       senderName: user.displayName,
       content: chatMessage.value,
-      isCurrentUser: false, // Needs to be false since it's the customer
-      file: fileDownloadURL ? fileDownloadURL.downloadURL : null, // Use Firebase Storage download URL instead of local URL
+      isCurrentUser: false,
+      file: fileDownloadURL ? fileDownloadURL.downloadURL : null,
       fileName: selectedFile ? selectedFile.name : null,
     };
 
     try {
-      // Send data to server
       await fetchRequestComponent(newMessage, "PUT", "/sendNewMessage", user);
 
-      // Clear the textarea and file input after sending
       chatMessage.value = "";
       if (selectedFile) {
         document.getElementById("file-upload-chat").value = "";
         document.getElementById("file-preview").src = "";
         document.getElementById("file-preview").classList.add("hidden");
         document.getElementById("remove-file-preview").classList.add("hidden");
-        setSelectedFile(null); // Clear the selectedFile using the setter
+        setSelectedFile(null);
       }
 
-      // Scroll to the bottom after sending the message
       scrollToBottom();
     } catch (error) {
       console.error("Error sending message:", error);
 
-      // Delete the image if it results in an error
       if (fileDownloadURL && fileDownloadURL.imageID) {
         const fileRef = ref(
           storage,
@@ -143,38 +162,32 @@ const sendingNewMessage = async (documentData, user) => {
       }
 
       setIsSending(false);
-      alert(error.message);
+      showModal(error.message);
     } finally {
-      // Re-enable input and button, restore button text
       chatMessage.disabled = false;
       sendMsgBtn.disabled = false;
       sendMsgBtn.innerHTML = `
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 59.768 59.768A 21.485 12A59.768 12ZM0h7.5" />
         </svg>
         Send
       `;
-      isSending = false; // Reset the flag
+      isSending = false;
       chatMessage.focus();
     }
   };
 
-  // Function to handle the "Enter" key event
   const handleKeyDown = (event) => {
     if (event.key === "Enter" && !event.shiftKey) {
-      event.preventDefault(); // Prevent the default action of a new line
-      sendMessage(); // Call the same send function
+      event.preventDefault();
+      sendMessage();
     }
   };
 
-  // Remove existing event listeners before adding new ones
   sendMsgBtn.removeEventListener("click", sendMessage);
   chatMessage.removeEventListener("keydown", handleKeyDown);
 
-  // Add event listener to send button
   sendMsgBtn.addEventListener("click", sendMessage);
-
-  // Add "Enter" key listener to the textarea
   chatMessage.addEventListener("keydown", handleKeyDown);
 };
 
