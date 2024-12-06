@@ -227,9 +227,10 @@ document.addEventListener("DOMContentLoaded", () => {
             updateDOM(orderData);
             localStorage.clear();
           }
+        })
+        .catch((error) => {
+          console.log(error);
         });
-    }).catch((error) => {
-      console.log(error);
     });
   }
 
