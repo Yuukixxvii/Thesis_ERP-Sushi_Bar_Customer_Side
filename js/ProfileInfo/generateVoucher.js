@@ -16,19 +16,6 @@ import { db } from "../firebaseconfig.js"; // Adjust the path as needed
 
 document.addEventListener("DOMContentLoaded", async function () {
   const voucherGrid = document.getElementById("voucherGrid");
-  const modalElement = document.getElementById("modal");
-  const modalMessage = document.getElementById("modalMessage");
-  const modalCloseButton = document.getElementById("modalCloseButton");
-
-  const showModal = (message) => {
-    modalMessage.textContent = message;
-    modalElement.style.display = "block";
-  };
-  // temporary comment to fix error
-  // modalCloseButton.addEventListener("click", () => {
-  //   modalElement.style.display = "none";
-  // });
-
   const auth = getAuth();
   let userId = "";
 
@@ -218,4 +205,50 @@ document.addEventListener("DOMContentLoaded", async function () {
   }
 
   window.useVoucher = useVoucher;
+
+  // Function to dynamically create and display the modal
+  function showModal(message) {
+    // Check if a modal already exists, if so, remove it
+    const existingModal = document.getElementById("dynamic-modal-container");
+    if (existingModal) {
+      existingModal.remove();
+    }
+  
+    // Create modal container
+    const modalContainer = document.createElement("div");
+    modalContainer.id = "dynamic-modal-container";
+    modalContainer.className = "fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50";
+  
+    // Create modal content
+    const modalContent = document.createElement("div");
+    modalContent.className = "bg-white rounded-lg shadow-lg p-6 w-80";
+  
+    // Create message element
+    const messageParagraph = document.createElement("p");
+    messageParagraph.className = "text-center mb-4 text-gray-800";
+    messageParagraph.textContent = message;
+  
+    // Create a container for centering the button
+    const buttonContainer = document.createElement("div");
+    buttonContainer.className = "flex justify-center mt-4"; // Flexbox for centering
+  
+    // Create button
+    const closeButton = document.createElement("button");
+    closeButton.className = "bg-yellow-500 text-white text-center px-4 py-2 rounded hover:bg-gray-600";
+    closeButton.textContent = "OK";
+  
+    // Close modal on button click
+    closeButton.addEventListener("click", () => {
+      document.body.removeChild(modalContainer);
+    });
+  
+    // Assemble modal
+    buttonContainer.appendChild(closeButton); // Add button to the button container
+    modalContent.appendChild(messageParagraph);
+    modalContent.appendChild(buttonContainer); // Add button container to the modal content
+    modalContainer.appendChild(modalContent);
+  
+    // Add modal to the document
+    document.body.appendChild(modalContainer);
+  }  
 });
