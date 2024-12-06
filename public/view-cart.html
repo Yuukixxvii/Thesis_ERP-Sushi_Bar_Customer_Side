@@ -307,8 +307,12 @@
                 class="flex w-full items-center justify-center rounded-lg bg-gray-200 px-5 py-2.5 text-sm font-extrabold font-serif border-2 border-b-4 border-yellow-500 text-black hover:bg-yellow-700 hover:text-white focus:outline-none focus:ring-4 focus:ring-yellow-400 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800"
                 >Proceed to Checkout</a
               >
-              <p id="empty-cart-message" class="text-center text-red-600 font-semibold mt-4 hidden">
-                Your cart is empty. Please add items to cart to proceed to Checkout.
+              <p
+                id="empty-cart-message"
+                class="text-center text-red-600 font-semibold mt-4 hidden"
+              >
+                Your cart is empty. Please add items to cart to proceed to
+                Checkout.
               </p>
 
               <div class="flex items-center justify-center gap-2">
@@ -664,27 +668,41 @@
       }
 
       function updateCheckoutButton() {
-        const proceedToCheckOutBtn = document.getElementById("proceedToCheckOutBtn");
+        const proceedToCheckOutBtn = document.getElementById(
+          "proceedToCheckOutBtn"
+        );
         const emptyCartMessage = document.getElementById("empty-cart-message");
 
         if (cartItems.length === 0) {
           // Disable the button and show a message
           proceedToCheckOutBtn.href = "javascript:void(0)";
-          proceedToCheckOutBtn.classList.add("opacity-50", "cursor-not-allowed");
-          proceedToCheckOutBtn.classList.remove("hover:bg-yellow-700", "hover:text-white");
+          proceedToCheckOutBtn.classList.add(
+            "opacity-50",
+            "cursor-not-allowed"
+          );
+          proceedToCheckOutBtn.classList.remove(
+            "hover:bg-yellow-700",
+            "hover:text-white"
+          );
           emptyCartMessage.classList.remove("hidden");
         } else {
           // Enable the button and hide the message
           proceedToCheckOutBtn.href = "checkout.html";
-          proceedToCheckOutBtn.classList.remove("opacity-50", "cursor-not-allowed");
-          proceedToCheckOutBtn.classList.add("hover:bg-yellow-700", "hover:text-white");
+          proceedToCheckOutBtn.classList.remove(
+            "opacity-50",
+            "cursor-not-allowed"
+          );
+          proceedToCheckOutBtn.classList.add(
+            "hover:bg-yellow-700",
+            "hover:text-white"
+          );
           emptyCartMessage.classList.add("hidden");
         }
       }
 
       function updateCartItemQuantity(index, quantity) {
         quantity = parseInt(quantity);
-        
+
         if (isNaN(quantity) || quantity < 1 || quantity > 99) {
           quantity = 1; // Set to 1 if invalid input
         }
@@ -715,8 +733,7 @@
 
       function updateSubtotal() {
         let subtotal = cartItems.reduce(
-          (sum, item) =>
-            sum + parseFloat(item.price.replace("₱", "")) * item.quantity,
+          (sum, item) => sum + parseFloat(item.price) * item.quantity,
           0
         );
         document.getElementById("subtotal").textContent = `₱${subtotal.toFixed(
@@ -750,21 +767,6 @@
       }
 
       document.addEventListener("DOMContentLoaded", renderCartItems);
-
-      window.addEventListener("scroll", function () {
-        var scrollPosition =
-          window.pageYOffset || document.documentElement.scrollTop;
-
-        var viewportHeight = window.innerHeight;
-
-        var threshold = viewportHeight / 5;
-
-        if (scrollPosition > threshold) {
-          document.getElementById("footer").style.display = "block";
-        } else {
-          document.getElementById("footer").style.display = "none";
-        }
-      });
     </script>
   </body>
 </html>

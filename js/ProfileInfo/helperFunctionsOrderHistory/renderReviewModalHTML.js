@@ -20,7 +20,7 @@ const renderReviewModalHTML = async (orderData, orderId) => {
     "bg-opacity-50"
   );
   reviewModal.innerHTML = `
-            <div class="bg-white rounded-lg shadow-lg max-w-lg mx-auto p-6">
+            <div class="bg-white rounded-lg shadow-lg max-w-lg mx-auto p-6 max-h-96 md:max-h-[400px] lg:max-h-[500px] xl:max-h-[600px] overflow-y-auto text-black">
                 <div class="flex items-center justify-between mb-4">
                     <h2 class="text-xl font-bold text-gray-800">Write a Review & Rate Us</h2>
                     <button id="close-review-modal" class="text-gray-600 hover:text-gray-900">
@@ -30,7 +30,7 @@ const renderReviewModalHTML = async (orderData, orderId) => {
                     </button>
                 </div>
                 <form id="review-form">
-                    <div class="mb-4 max-h-96 md:max-h-[400px] lg:max-h-[500px] xl:max-h-[600px] overflow-y-auto">
+                    <div class="mb-4 max-h-40 md:max-h-[400px] lg:max-h-[500px] xl:max-h-[600px] overflow-y-auto">
                         <label class="block text-gray-700 font-bold mb-2">Ordered Items:</label>
                         <div class="cart-items">
                             ${orderData.cartItems
@@ -117,10 +117,13 @@ const renderReviewModalHTML = async (orderData, orderId) => {
       };
 
       // Save the review data to Firestore
-      console.log(orderId);
       await setDoc(doc(db, `reviews/${orderId}`), reviewData);
 
       document.body.removeChild(reviewModal);
+      // reload the page after 1s
+      setTimeout(() => {
+        window.location.reload();
+      }, 1000);
     });
 };
 

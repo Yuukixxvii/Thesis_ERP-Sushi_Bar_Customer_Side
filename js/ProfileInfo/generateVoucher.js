@@ -24,10 +24,10 @@ document.addEventListener("DOMContentLoaded", async function () {
     modalMessage.textContent = message;
     modalElement.style.display = "block";
   };
-
-  modalCloseButton.addEventListener("click", () => {
-    modalElement.style.display = "none";
-  });
+  // temporary comment to fix error
+  // modalCloseButton.addEventListener("click", () => {
+  //   modalElement.style.display = "none";
+  // });
 
   const auth = getAuth();
   let userId = "";

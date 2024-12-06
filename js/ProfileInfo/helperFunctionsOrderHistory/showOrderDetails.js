@@ -7,7 +7,9 @@ export async function showOrderDetails(orderId, allOrders) {
 
   const deliveredChecker =
     order.orderType === "Delivery" &&
-    (order.orderStatus === "Delivered" || order.orderStatus === "Complete");
+    (order.orderStatus === "Delivered" ||
+      order.orderStatus === "Complete" ||
+      order.orderStatus === "Received");
 
   const outForDelivery = order.orderStatus === "Out for Delivery";
 
