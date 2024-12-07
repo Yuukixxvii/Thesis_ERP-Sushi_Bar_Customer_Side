@@ -45,7 +45,7 @@ const showModal = (message) => {
 
   const modalContent = document.createElement("div");
   modalContent.className =
-    "bg-white p-6 rounded-lg shadow-lg w-80 text-center";
+    "bg-white z-50 p-6 rounded-lg shadow-lg w-80 text-center";
 
   const modalMessage = document.createElement("p");
   modalMessage.textContent = message;
@@ -57,13 +57,14 @@ const showModal = (message) => {
     "bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded";
   closeButton.addEventListener("click", () => {
     modalBackdrop.remove();
+    id = "chatHistory-modal";
   });
 
   // Append modal elements
   modalContent.appendChild(modalMessage);
   modalContent.appendChild(closeButton);
   modalBackdrop.appendChild(modalContent);
-  document.body.appendChild(modalBackdrop);
+  document.getElementById("chatHistory-modal").appendChild(modalBackdrop);
 };
 
 const uploadFileAndGetURL = async (file) => {
@@ -167,9 +168,9 @@ const sendingNewMessage = async (documentData, user) => {
       chatMessage.disabled = false;
       sendMsgBtn.disabled = false;
       sendMsgBtn.innerHTML = `
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 59.768 59.768A 21.485 12A59.768 12ZM0h7.5" />
-        </svg>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5" />
+      </svg>
         Send
       `;
       isSending = false;

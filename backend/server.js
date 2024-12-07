@@ -58,6 +58,13 @@ app.use("/editCustomerEmail", verifyToken, editCustomerEmail);
 const editCustomerAddress = require("./createUser/editCustomerAddress.js");
 app.use("/editCustomerAddress", verifyToken, editCustomerAddress);
 
+// combobox for address
+const getListOfAddresses = require("./combobox/getListOfAddresses.js");
+app.use("/getListOfAddresses", getListOfAddresses);
+// combobox for address
+const getAddressLatLng = require("./combobox/getAddressLatLng.js");
+app.use("/getAddressLatLng", getAddressLatLng);
+
 // log customer action for orders
 const cancelOrder = require("./customerActionsToBeLogged/cancelOrders.js");
 app.use("/cancelOrder", cancelOrder);
