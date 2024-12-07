@@ -1,4 +1,5 @@
 import { auth } from "../firebaseconfig.js";
+import { otpSmoothFocus } from "../ProfileInfo/changeAccountInfo/helperFunctionsForModals/otpSmoothFocus.js";
 import { showModal } from "../showModal.js";
 import { customerSignInGoogle } from "./customerSignInGoogle.js";
 import { customerSignup } from "./signup.js";
@@ -13,6 +14,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const registerBtn = document.getElementById("ConfirmForm");
 
   const signInWithGoogleBtn = document.getElementById("signInWithGoogle");
+
+  otpSmoothFocus();
 
   registerBtn.addEventListener("submit", (event) => {
     // Prevent the default form submission behavior

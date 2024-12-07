@@ -1,10 +1,6 @@
-import {
-  updatePassword,
-  signOut,
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import { showModal } from "../../../showModal.js";
-import { auth } from "../../../firebaseconfig.js";
 import { fetchRequestComponent } from "../../../fetchRequestComponent.js";
+import { openOTPEmailModal } from "./openOTPEmailModal.js";
+import { showModal } from "../../../showModal.js";
 
 const submitNewEmail = async (user) => {
   const form = document.getElementById("submitNewEmailForm");
@@ -19,21 +15,20 @@ const submitNewEmail = async (user) => {
         return;
       }
 
+      // Request OTP for the email
       const response = await fetchRequestComponent(
         email.value,
-        "PUT",
-        "/editCustomerEmail",
+        "POST",
+        "/requestEmailOTP",
         user
       );
+      if (response.status !== 200) {
+        throw new Error(response.message);
+      }
 
-      showModal(response.message, "success");
-
-      // wait for 1.5s before reloading the page
-      setTimeout(() => {
-        window.location.reload();
-      }, 1500);
+      openOTPEmailModal(user, email.value); // Open the modal and wait for OTP
     } catch (error) {
-      console.error("Error!", error);
+      console.error("Error requesting OTP:", error);
       showModal(`Error! ${error.message}`, "error");
     }
   });

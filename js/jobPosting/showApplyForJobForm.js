@@ -150,6 +150,9 @@ export async function showApplyForJob(jobPostData, id, user) {
                   id="${nameId}"
                   maxlength="100"
                   class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white"
+                  readOnly
+                  disabled
+                  value="${user.displayName}"
                   placeholder="Jane Doe"
                   required
                 />
@@ -165,6 +168,9 @@ export async function showApplyForJob(jobPostData, id, user) {
                   name="email"
                   id="${emailId}"
                   class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white"
+                  readOnly
+                  disabled
+                  value="${user.email}"
                   placeholder="youremail@gmail.com"
                   inputmode="email"
                   required
@@ -182,6 +188,7 @@ export async function showApplyForJob(jobPostData, id, user) {
                 name="phoneNumber"
                  pattern="^(09|\\+639)[0-9]{9}$"
                 id="${phoneId}"
+                value="${user.phoneNumber}"
                 placeholder="+63919666795"
                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white"
                 title="Phone number must start with 09 or +639 and be followed by exactly 9 digits (e.g., +63919666795)"

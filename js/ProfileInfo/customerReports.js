@@ -85,7 +85,6 @@ export async function submitReport(event) {
     document.getElementById("successModal").classList.remove("hidden");
 
     // Clear the form fields after submission
-    document.querySelector('input[name="name"]').value = "";
     document.querySelector('textarea[name="message"]').value = "";
   } catch (error) {
     console.error("Error submitting report:", error);
@@ -102,6 +101,11 @@ window.addEventListener("DOMContentLoaded", () => {
     auth.onAuthStateChanged((authUser) => {
       if (authUser) {
         // fetchCompleteOrders(authUser.uid);
+        const customerName = document.getElementById("customerFullName");
+        const emailAddress = document.getElementById("ticketEmailAddress");
+
+        customerName.value = authUser.displayName;
+        emailAddress.value = authUser.email;
       }
     });
   }

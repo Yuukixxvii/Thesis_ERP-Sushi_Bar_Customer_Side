@@ -1,31 +1,47 @@
-import { collection, query, onSnapshot, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-import { getAuth, onAuthStateChanged, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import {
+  collection,
+  query,
+  onSnapshot,
+  doc,
+  updateDoc,
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import {
+  getAuth,
+  onAuthStateChanged,
+  signOut,
+  sendPasswordResetEmail,
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import { storage, db, auth } from "../firebaseconfig.js";
 
-
 function isCustomerLoggedIn() {
-    onAuthStateChanged(auth, (user) => {
-        if (user) {
-            if (window.location.pathname === "/" || window.location.pathname.endsWith("homepage.html")) {
-                window.location.href = 'SpecificUserHomePage.html';
-            }
-        }
-    });
-};
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      if (
+        window.location.pathname === "/" ||
+        window.location.pathname.endsWith("homepage.html")
+      ) {
+        window.location.href = "SpecificUserHomePage.html";
+      }
+    }
+  });
+}
 
 function isCustomerLoggedOut() {
-    onAuthStateChanged(auth, (user) => {
-        if (!user) {
-            if (window.location.pathname !== "/" && !window.location.pathname.endsWith("homepage.html")) {
-                showLoginModal(); // Show modal instead of alert
-            }
-        }
-    });
-};
+  onAuthStateChanged(auth, (user) => {
+    if (!user) {
+      if (
+        window.location.pathname !== "/" &&
+        !window.location.pathname.endsWith("homepage.html")
+      ) {
+        showLoginModal(); // Show modal instead of alert
+      }
+    }
+  });
+}
 
 // Function to display the modal
 function showLoginModal() {
-    const modalHtml = `
+  const modalHtml = `
         <div id="login-modal" class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-75 z-50">
             <div class="bg-gradient-to-r from-green-700 via-green-600 to-green-500 rounded-3xl p-8 shadow-2xl max-w-sm w-full text-center text-white">
                 <h2 class="text-2xl font-bold mb-4 tracking-wide">
@@ -49,19 +65,17 @@ function showLoginModal() {
         </div>
     `;
 
-    // Append modal to the body
-    document.body.insertAdjacentHTML('beforeend', modalHtml);
+  // Append modal to the body
+  document.body.insertAdjacentHTML("beforeend", modalHtml);
 
-    // Add event listeners to buttons
-    document.getElementById("login-modal-login").addEventListener("click", () => {
-        window.location.href = '/'; // Redirect to the login page
-    });
-    document.getElementById("close-modal").addEventListener("click", () => {
-        document.getElementById("login-modal").remove(); // Close modal
-        window.location.href = '/'; // Redirect to homepage
-    });
+  // Add event listeners to buttons
+  document.getElementById("login-modal-login").addEventListener("click", () => {
+    window.location.href = "/"; // Redirect to the login page
+  });
+  document.getElementById("close-modal").addEventListener("click", () => {
+    document.getElementById("login-modal").remove(); // Close modal
+    window.location.href = "/"; // Redirect to homepage
+  });
 }
 
-
 export { isCustomerLoggedIn, isCustomerLoggedOut };
-

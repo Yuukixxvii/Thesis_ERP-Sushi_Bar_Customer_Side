@@ -10,6 +10,9 @@ app.use(express.urlencoded({ extended: true }));
 
 const { verifyToken } = require("./middleware/verifyIdToken.js");
 
+// load CRON jobs here
+require("./moveDeliveredOrdersToReceived.js");
+
 // Import routes
 
 // checkout session
@@ -39,6 +42,13 @@ app.use("/editUserPhoneNumber", verifyToken, editUserPhoneNumber);
 // update username customer
 const editCustomerUsername = require("./createUser/editCustomerUsername.js");
 app.use("/editCustomerUsername", verifyToken, editCustomerUsername);
+
+// update email security routers
+const requestEmailOTP = require("./createUser/requestEmailOTP.js");
+app.use("/requestEmailOTP", requestEmailOTP);
+
+const verifyEmailOTP = require("./createUser/verifyEmailOTP.js");
+app.use("/verifyEmailOTP", verifyEmailOTP);
 
 // update email customer
 const editCustomerEmail = require("./createUser/editCustomerEmail.js");

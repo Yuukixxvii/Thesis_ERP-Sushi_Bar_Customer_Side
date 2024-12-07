@@ -5382,6 +5382,10 @@ details.collapse summary::-webkit-details-marker {
   white-space: nowrap;
 }
 
+.whitespace-pre-line {
+  white-space: pre-line;
+}
+
 .break-words {
   overflow-wrap: break-word;
 }
