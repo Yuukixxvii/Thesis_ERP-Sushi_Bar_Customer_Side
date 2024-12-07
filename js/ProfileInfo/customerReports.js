@@ -94,21 +94,27 @@ export async function submitReport(event) {
 
 // Call the functions to initialize event listeners and populate orders when DOM is ready
 window.addEventListener("DOMContentLoaded", () => {
-  const user = auth.currentUser;
-  if (user) {
-    // fetchCompleteOrders(user.uid);
-  } else {
-    auth.onAuthStateChanged((authUser) => {
-      if (authUser) {
-        // fetchCompleteOrders(authUser.uid);
-        const customerName = document.getElementById("customerFullName");
-        const emailAddress = document.getElementById("ticketEmailAddress");
+  auth.onAuthStateChanged((authUser) => {
+    if (authUser) {
+      // fetchCompleteOrders(authUser.uid);
+      const customerName = document.getElementById("customerFullName");
+      const emailAddress = document.getElementById("ticketEmailAddress");
 
-        customerName.value = authUser.displayName;
-        emailAddress.value = authUser.email;
-      }
-    });
-  }
+      customerName.value = authUser.displayName;
+      emailAddress.value = authUser.email;
+    } else {
+      auth.onAuthStateChanged((authUser) => {
+        if (authUser) {
+          // fetchCompleteOrders(authUser.uid);
+          const customerName = document.getElementById("customerFullName");
+          const emailAddress = document.getElementById("ticketEmailAddress");
+
+          customerName.value = authUser.displayName;
+          emailAddress.value = authUser.email;
+        }
+      });
+    }
+  });
 
   // Add an event listener to the submit button
   document
