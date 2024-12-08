@@ -74,9 +74,9 @@ const submitNewCreatedAddress = async (user) => {
       showModal(response.message, "success");
 
       // wait for 1.5s before reloading the page
-      // setTimeout(() => {
-      //   window.location.reload();
-      // }, 1500);
+      setTimeout(() => {
+        window.location.reload();
+      }, 1000);
     } catch (error) {
       console.error("Error!", error);
       showModal(`Error! ${error.message}`, "error");

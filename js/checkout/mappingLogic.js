@@ -21,6 +21,8 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import { db, auth } from "../firebaseconfig.js";
 
+import { addressOptionEventListenerSelect } from "./addressOptionEventListenerSelect.js";
+
 let grynWasabiSushiBarLocations = [];
 
 // Fetch branch locations from Firestore
@@ -68,6 +70,12 @@ document.addEventListener("DOMContentLoaded", function () {
           email.value = user.email || "";
           phoneNumber.value =
             customerData.phoneNumber || user.phoneNumber || "";
+          // call event listener for address select option
+          addressOptionEventListenerSelect(
+            customerData.listOfAddress,
+            map,
+            grynWasabiSushiBarLocations
+          );
         } else {
           console.log("No customer document found for this user.");
         }

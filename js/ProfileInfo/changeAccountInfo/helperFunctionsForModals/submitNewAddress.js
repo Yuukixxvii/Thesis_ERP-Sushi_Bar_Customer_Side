@@ -2,6 +2,7 @@ import { showModal } from "../../../showModal.js";
 
 import { attachItemClickEvents } from "../attachItemClickEvents.js";
 import { addressClickEventsInitialize } from "../addressClickEventsInitialize.js";
+import { fetchRequestComponent } from "../../../fetchRequestComponent.js";
 
 const submitNewAddress = async (user) => {
   const form = document.getElementById("submitNewAddressForm");
@@ -15,6 +16,8 @@ const submitNewAddress = async (user) => {
   const comboBox = document.querySelector(
     "#hs-combobox-json-example-based-on-api-pathes"
   );
+
+  const listOfAddressElement = document.getElementById("listOfAddress");
 
   const comboBoxInput = comboBox.querySelector("[data-hs-combo-box-input]");
 
@@ -32,7 +35,7 @@ const submitNewAddress = async (user) => {
         return;
       }
 
-      const selectedAddress = comboBoxInput.value;
+      const selectedAddress = listOfAddressElement.value; // This is the pinAddress of the address to update
       const lat = comboBoxInput.getAttribute("data-lat");
       const lng = comboBoxInput.getAttribute("data-lng");
 
@@ -45,7 +48,7 @@ const submitNewAddress = async (user) => {
       }
 
       const addressObject = {
-        pinAddress: selectedAddress,
+        pinAddress: comboBoxInput.value, // the new pinAddress if it changes
         coordinates: {
           lat,
           lng,
@@ -56,23 +59,22 @@ const submitNewAddress = async (user) => {
           barangay: barangay.value,
           streetAddress: streetAddress.value,
         },
+        selectedAddress: selectedAddress, // This is the existing address to be matched
       };
 
-      console.log("Selected Address:", addressObject);
+      const response = await fetchRequestComponent(
+        addressObject,
+        "PUT",
+        "/editCustomerAddress",
+        user
+      );
 
-      // const response = await fetchRequestComponent(
-      //   address.value,
-      //   "PUT",
-      //   "/editCustomerAddress",
-      //   user
-      // );
-
-      // showModal(response.message, "success");
+      showModal(response.message, "success");
 
       // wait for 1.5s before reloading the page
-      // setTimeout(() => {
-      //   window.location.reload();
-      // }, 1500);
+      setTimeout(() => {
+        window.location.reload();
+      }, 1000);
     } catch (error) {
       console.error("Error!", error);
       showModal(`Error! ${error.message}`, "error");

@@ -39,12 +39,18 @@ function submitFormCOD() {
     const totalAmount = parseFloat(localStorage.getItem("cartTotal")) || 0;
 
     if (totalAmount <= 0) {
-      showModal("Empty Cart", "You can't checkout if you did not add anything to the cart!");
+      showModal(
+        "Empty Cart",
+        "You can't checkout if you did not add anything to the cart!"
+      );
       return;
     }
 
     if (totalAmount >= 999999) {
-      showModal("Excessive Order Amount", "Order amount exceeded. Please enter a valid amount.");
+      showModal(
+        "Excessive Order Amount",
+        "Order amount exceeded. Please enter a valid amount."
+      );
       return;
     }
 
@@ -56,10 +62,9 @@ function submitFormCOD() {
     const streetAddress = document.getElementById("streetAddress").value;
     const barangay = document.getElementById("barangay").value;
     const townCity = document.getElementById("townCity").value;
-    const province = document.getElementById("province").value;
-    const zipCode = document.getElementById("zipCode").value;
-    const fullAddress = `${streetAddress}, ${barangay}, ${townCity}, ${province}, ${zipCode}`;
-    const pinAddress = document.getElementById("pinAddress").value;
+    const region = document.getElementById("region").value;
+    const fullAddress = `${streetAddress}, ${barangay}, ${townCity}, ${region}`;
+    // const pinAddress = document.getElementById("pinAddress").value;
     const date = document.getElementById("date-picker").value;
     const timeValue = document.getElementById("time").value;
     const landmark = document.getElementById("landmark").value;
@@ -70,7 +75,8 @@ function submitFormCOD() {
     const selectBranch = document.getElementById("branch");
     const selectedBranch = selectBranch.value;
 
-    let voucherDiscount = parseFloat(localStorage.getItem("voucherDiscount")) || 0;
+    let voucherDiscount =
+      parseFloat(localStorage.getItem("voucherDiscount")) || 0;
     const deliveryFee = parseFloat(localStorage.getItem("deliveryFee")) || 0;
     const cartItemsJSON = localStorage.getItem("cartItems");
     const cartItemsConverted = JSON.parse(cartItemsJSON);

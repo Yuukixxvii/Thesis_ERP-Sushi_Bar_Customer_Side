@@ -11,10 +11,11 @@ function submitForm() {
     const streetAddress = document.getElementById("streetAddress").value;
     const barangay = document.getElementById("barangay").value;
     const townCity = document.getElementById("townCity").value;
-    const province = document.getElementById("province").value;
-    const zipCode = document.getElementById("zipCode").value;
-    const fullAddress = `${streetAddress}, ${barangay}, ${townCity}, ${province}, ${zipCode}`;
-    const pinAddress = document.getElementById("pinAddress").value;
+    const region = document.getElementById("region").value;
+    const fullAddress = `${streetAddress}, ${barangay}, ${townCity}, ${region}`;
+    // const pinAddress = document.getElementById("pinAddress").value;
+    const coordinates = localStorage.getItem("coordinates");
+
     const date = document.getElementById("date-picker").value;
     const timeValue = document.getElementById("time").value;
     const landmark = document.getElementById("landmark").value;
@@ -29,6 +30,15 @@ function submitForm() {
     if (date === "") {
       // Trigger the modal if date is not selected
       showModal("Missing Information", "Please select a date to proceed.");
+      return;
+    }
+
+    if (!coordinates) {
+      // Trigger the modal if coordinates is not selected
+      showModal(
+        "Missing Information",
+        "Please press the pin location button to proceed."
+      );
       return;
     }
 
@@ -136,7 +146,9 @@ const showModal = (title, message) => {
   };
 
   // Add click event to the close button
-  document.getElementById("modalCloseButton").addEventListener("click", closeModal);
+  document
+    .getElementById("modalCloseButton")
+    .addEventListener("click", closeModal);
 };
 
 function formatTimeTo12Hour(timeValue) {

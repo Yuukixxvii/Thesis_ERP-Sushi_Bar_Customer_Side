@@ -25,6 +25,9 @@
       type="image/svg+xml"
       href="https://firebasestorage.googleapis.com/v0/b/thesisproject-3b822.appspot.com/o/Gryn_Wasabi_Logo(white)_1500x1125.webp?alt=media&token=9c332478-6024-43f2-849b-5ee4bd971257"
     />
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <header class="sticky top-0 z-50">
   <nav class="bg-gray-200 border-gray-200 dark:border-gray-600 dark:bg-gray-900">
@@ -113,30 +116,30 @@
             <div id="map"></div>
               <div class="border-t-2 border-black mt-4 sm:mt-4 lg:flex lg:items-start lg:gap-12 xl:gap-16">
                   <div class="min-w-0 flex-1 space-y-8">
-                      <div class="space-y-4">
+                      <div class="space-y-4" >
                           <br>
                           <h2 class="text-xl font-semibold text-gray-900 dark:text-white">Delivery Details</h2>
-                          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                          <div class="grid gap-4 sm:grid-cols-2">
                             <!-- First Name Field -->
-                            <div>
+                            <div class="gird gird-cols-1 gap-4">
                                 <label for="firstName" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white">First Name</label>
                                 <input type="text" id="firstName" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500" placeholder="Bonnie Green" required/>
                             </div>
                         
                             <!-- Last Name Field -->
-                            <div>
+                            <div class="gird gird-cols-1 gap-4">
                                 <label for="lastName" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white">Last Name</label>
                                 <input type="text" id="lastName" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500" placeholder="Green" required />
                             </div>
                         
                             <!-- Email Field -->
-                            <div>
+                            <div class="gird gird-cols-1 gap-4">
                                 <label for="email" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white">Email*</label>
                                 <input type="email" id="email" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500" placeholder="name@flowbite.com" required />
                             </div>
                         
                             <!-- Phone Number Field -->
-                            <div>
+                            <div class="gird gird-cols-1 gap-4">
                                 <label for="phoneNumber" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white">Phone Number*</label>
                                 <div class="relative w-full">
                                     <input type="text" id="phoneNumber" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500" pattern="09[0-9]{9}" placeholder="123-456-7890"  />
@@ -144,84 +147,33 @@
                             </div>
                         
                             <!-- Landmark Field -->
-                            <div>
+                            <div class="gird gird-cols-1 gap-4">
                                 <label for="landmark" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white">Landmark</label>
                                 <input type="text" id="landmark" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500" placeholder="San Francisco de Malabon Church"/>
                             </div>
-                            <div></div>
-                            <!-- Full Address label -->
-                             <h2 class="block text-lg font-medium text-gray-900 dark:text-white">Full Address</h2>
-                            <!-- Street Address Field -->
-                             <div></div>
-                            <div>
-                                <label for="streetAddress" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white">Street Address</label>
-                                <input type="text" id="streetAddress" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500" placeholder="Blk, Lot, Phase, Subdivision" required />
-                            </div>
+                            
+                          </div>
+                          <!-- Full Address label -->
+
+                          <div class="grid grid-cols-1">
+                            <!-- select the option here for address -->
+                           <h2 class="block text-lg font-medium text-gray-900 dark:text-white">Select Option for Address Here</h2>
+                           <p class="block text-sm font-medium text-gray-900 dark:text-white mt-2 mb-2">Select Custom Address if you want to use door to door delivery. Otherwise, use existing address.</p>
+                            <select id="addressOption" class="bg-gray-50 border border-gray-300 text-gray-900 mb-6 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500 w-full">
+                              <option selected>Choose which address option</option>
+                              <option value="customAddress">Custom Address</option>
+                              <option value="existingAddress">Existing Address</option>
+                            </select>
+                          <!-- Street Address Field -->
+                           </div>
+                          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="checkoutFormContainer">
+                            <!-- form fields will be populated here -->
+                                <!-- Pin Address Field with Button -->
+                          
+                          </div>
+
+                          <!-- End of full address -->
                         
-                            <!-- Barangay Field -->
-                            <div>
-                                <label for="barangay" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white">Barangay</label>
-                                <input type="text" id="barangay" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500" placeholder="Barangay Name" required />
-                            </div>
-                        
-                            <!-- Town / City Field -->
-                            <div>
-                                <label for="townCity" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white">Town / City</label>
-                                <input type="text" id="townCity" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500" placeholder="City Name" required />
-                            </div>
-                        
-                            <!-- Province Field -->
-                            <div>
-                                <label for="province" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white">Province</label>
-                                <input type="text" id="province" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500" placeholder="Province Name" required />
-                            </div>
-                        
-                            <!-- Zip Code Field -->
-                            <div>
-                                <label for="zipCode" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white">Zip Code</label>
-                                <input type="text" id="zipCode" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500" placeholder="Ex. 4109" required />
-                            </div>
-                        
-                            <!-- Pin Address Field with Button -->
-                            <div>
-                                <label for="pinAddress" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white">Pin Address</label>
-                                <div class="flex items-center">
-                                    <input type="text" id="pinAddress" class="block w-full h-12 rounded-lg border border-gray-300 bg-gray-50 px-4 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500" placeholder="Pin Your Location" required />
-                                    <button id="pinLocationBtn" class="ml-2 h-12 px-4 bg-blue-500 text-white rounded-md focus:outline-none">
-                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-6 w-6">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
-                                        </svg>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>                        
-                              <div class="border-t-2 border-black mt-4 sm:mt-4 lg:flex lg:items-start lg:gap-12 xl:gap-16">
-                                  <div class="min-w-0 flex-1 space-y-8">
-                                      <div class="space-y-4">
-                                          <br>
-                                          <div id="otherAddressFields" class="hidden grid grid-cols-1 gap-4 sm:grid-cols-2">
-                                              <!-- Additional address fields here -->
-                                              <div>
-                                                  <label for="streetAddress" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white"> Street Address *</label>
-                                                  <input type="text" id="street" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500" placeholder="BLK 10, LOT 111, Phase 2B, Summerfield Subdivision" />
-                                              </div>
-                                              <div>
-                                                  <label for="barangay" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white"> Barangay * </label>
-                                                  <input type="text" id="barangay" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500" placeholder="Osorio"  />
-                                              </div>
-                                              <div>
-                                                  <label for="city" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white"> Town / City * </label>
-                                                  <input type="text" id="city" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500" placeholder="Trece Martires"  />
-                                              </div>
-                                              <div>
-                                                  <label for="province" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white"> Province *</label>
-                                                  <input type="text" id="province" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500" placeholder="Cavite" />
-                                              </div>
-                                          </div>
-                                      </div>
-                                  </div>
-                              </div>
                           </div>
                       </div>
                   <div class="mt-6 w-full space-y-6 sm:mt-8 lg:mt-0 lg:max-w-xs xl:max-w-md">
@@ -565,173 +517,109 @@
 <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
       <script type="module">
         import { grynWasabiSushiBarLocations, map } from '../js/checkout/mappingLogic.js';
-    
-    document.addEventListener("DOMContentLoaded", function() {
+        import { calculateDistances } from '../js/checkout/mapRelatedFunctions/calculateDistances.js'
+        import { showNearestBranches } from '../js/checkout/mapRelatedFunctions/showNearestBranches.js'
+        import { geoCodeAddress } from '../js/checkout/mapRelatedFunctions/geoCodeAddress.js'
+        import { setNearestBranch } from '../js/checkout/mapRelatedFunctions/setNearestBranch.js'
+        import { reverseGeocode } from '../js/checkout/mapRelatedFunctions/reverseGeocode.js'
+
+        document.addEventListener("DOMContentLoaded", function() {
         // Initialize the map and set its view to the Philippines
         grynWasabiSushiBarLocations.forEach(function(branch) {
             L.marker([branch.lat, branch.lon]).addTo(map)
                 .bindPopup(branch.name);
         });
 
-        function calculateDistances(userLat, userLon, branches) {
-            var userLocation = L.latLng(userLat, userLon);
-            var distances = branches.map(function(branch) {
-                var branchLocation = L.latLng(branch.lat, branch.lon);
-                var distance = userLocation.distanceTo(branchLocation) / 1000; // distance in km
-                return {
-                    name: branch.name,
-                    distance: distance.toFixed(2)
-                };
-            });
-
-            distances.sort(function(a, b) {
-                return a.distance - b.distance;
-            });
-
-            console.log(distances);
-            return distances;
-        }
-
-        function showNearestBranches(distances) {
-            var message = 'Nearest Gryn Wasabi Sushi Bar\'s branches:<br>';
-            var nearestBranches = distances.slice(0, 2); // Get the two nearest branches
-            nearestBranches.forEach(function(branch) {
-                message += branch.name + ': ' + branch.distance + ' km<br>';
-            });
-            return message;
-        }
-
-        function setNearestBranch(distances) {
-            if (distances.length === 0) {
-                return; // No branches available
-            }
-            var nearestBranch = distances[0].name;
-            var branchSelect = document.getElementById('branch');
-            for (var i = 0; i < branchSelect.options.length; i++) {
-                if (branchSelect.options[i].text.includes(nearestBranch)) {
-                    branchSelect.selectedIndex = i;
-                    break;
-                }
-            }
-
-            // Hide delivery form and reset delivery fee
-            resetDeliveryFee();
-        }
-
-        function geocodeAddress(pinAddress, callback) {
-            var url = `https://nominatim.openstreetmap.org/search?format=json&q=${pinAddress}`;
-            fetch(url)
-                .then(response => response.json())
-                .then(data => {
-                    if (data.length > 0) {
-                        callback(data[0]);
-                    } else {
-                        alert('Address not found');
-                    }
-                })
-                .catch(error => {
-                    console.error('Error:', error);
-                });
-        }
-
-        function reverseGeocode(lat, lon, callback) {
-            var url = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`;
-            fetch(url)
-                .then(response => response.json())
-                .then(data => {
-                    callback(data);
-                })
-                .catch(error => {
-                    console.error('Error:', error);
-                });
-        }
-
         // Function to reset delivery fee
-        function resetDeliveryFee() {
-            deliveryFee = 0;
-            localStorage.setItem('deliveryFee', deliveryFee);
-            document.getElementById('delivery-fee').textContent = `₱${deliveryFee}`;
-        }
 
-        // Function to handle manual location pinning
-        document.getElementById('pinLocationBtn').addEventListener('click', function(event) {
-            event.preventDefault();
-            if (navigator.geolocation) {
-                navigator.geolocation.getCurrentPosition(function(position) {
-                    var userLat = position.coords.latitude;
-                    var userLon = position.coords.longitude;
-                    var userLocation = L.marker([userLat, userLon]).addTo(map)
-                        .bindPopup('Pinned location')
-                        .openPopup();
+       const checkoutFormContainer = document.getElementById('checkoutFormContainer');
 
-                    map.setView([userLat, userLon], 13);
+        checkoutFormContainer.addEventListener('click', function(event) {
+          if (event.target && event.target.id === 'pinLocationBtn') {
+                event.preventDefault();
+                if (navigator.geolocation) {
+                    navigator.geolocation.getCurrentPosition(function(position) {
+                        var userLat = position.coords.latitude;
+                        var userLon = position.coords.longitude;
+                        var userLocation = L.marker([userLat, userLon]).addTo(map)
+                            .bindPopup('Pinned location')
+                            .openPopup();
 
-                    var distances = calculateDistances(userLat, userLon, grynWasabiSushiBarLocations);
-                    userLocation.bindPopup(showNearestBranches(distances)).openPopup();
-                    setNearestBranch(distances);
+                        map.setView([userLat, userLon], 13);
 
-                    // Reverse geocode to set the address input
-                    reverseGeocode(userLat, userLon, function(data) {
-                        document.getElementById('pinAddress').value = data.display_name;
-                        const coordinates = {
-                        lat: userLat,
-                        lng: userLon,
-                      };
+                        var distances = calculateDistances(userLat, userLon, grynWasabiSushiBarLocations);
+                        userLocation.bindPopup(showNearestBranches(distances)).openPopup();
+                        setNearestBranch(distances);
 
+                        // Reverse geocode to set the address input
+                        reverseGeocode(userLat, userLon, function(data) {
+                                 document.getElementById('pinAddress').value = data.display_name;
+                                const coordinates = {
+                                lat: userLat,
+                                lng: userLon,
+                              };
 
-                      localStorage.setItem('coordinates', JSON.stringify(coordinates));
-                      localStorage.setItem('pinAddress', document.getElementById('pinAddress').value);
+                              localStorage.setItem('coordinates', JSON.stringify(coordinates));
+                              localStorage.setItem('pinAddress', document.getElementById('pinAddress').value);
+                            document.getElementById('pinAddress').value = data.display_name;
+                        });
 
-
+                        if (deliveryCheckbox.checked) {
+                            calculateDeliveryFee(userLat, userLon);
+                            updateTotal();
+                        }
+                    }, function(error) {
+                        alert('Geolocation failed: ' + error.message);
                     });
-
-                    if (deliveryCheckbox.checked) {
-                        calculateDeliveryFee(userLat, userLon);
-                        updateTotal();
-                    }
-                }, function(error) {
-                    alert('Geolocation failed: ' + error.message);
-                });
-            } else {
-                alert('Geolocation is not supported by this browser.');
-            }
-        });
-
-        // Event listener for the address input
-        document.getElementById('city').addEventListener('change', function() {
-            var pinAddress = this.value;
-            geocodeAddress(pinAddress, function(result) {
-                var lat = result.lat;
-                var lon = result.lon;
-                map.setView([lat, lon], 13);
-                var pinnedLocation = L.marker([lat, lon]).addTo(map)
-                    .bindPopup('Pinned location')
-                    .openPopup();
-
-                var distances = calculateDistances(lat, lon, grynWasabiSushiBarLocations);
-                pinnedLocation.bindPopup(showNearestBranches(distances)).openPopup();
-                setNearestBranch(distances);
-            });
+                } else {
+                    alert('Geolocation is not supported by this browser.');
+                }
+              }
         });
 
         // Add a click event listener to the map
         let manualPinningEnabled = true; // Flag to enable/disable manual pinning
+       // Add a click event listener to the map
         map.on('click', function(e) {
             if (!manualPinningEnabled) return; // Prevent manual pinning if disabled
 
             var userLat = e.latlng.lat;
             var userLon = e.latlng.lng;
+
+            // Check if there's a branch within 20 km radius
+            var distances = calculateDistances(userLat, userLon, grynWasabiSushiBarLocations);
+            var withinRadius = distances.some(function(branch) {
+                return branch.distance <= 20; // Check if any branch is within 20 km
+            });
+
+            if (!withinRadius) {
+                alert('No branches are within a 20-kilometer radius of this location. Please select a different location.');
+                return; // Exit the function if no branches are nearby
+            }
+
+            // Proceed with pinning if a branch is within range
             var userLocation = L.marker([userLat, userLon]).addTo(map)
                 .bindPopup('Pinned location')
                 .openPopup();
 
-            var distances = calculateDistances(userLat, userLon, grynWasabiSushiBarLocations);
-            userLocation.bindPopup(showNearestBranches(distances)).openPopup();
+            var nearestBranches = distances.filter(function(branch) {
+                return branch.distance <= 20;
+            });
+
+            userLocation.bindPopup(showNearestBranches(nearestBranches)).openPopup();
             setNearestBranch(distances);
 
             // Reverse geocode to set the address input
             reverseGeocode(userLat, userLon, function(data) {
                 document.getElementById('pinAddress').value = data.display_name;
+
+                // Save the coordinates and address to localStorage
+                const coordinates = {
+                    lat: userLat,
+                    lng: userLon,
+                };
+                localStorage.setItem('coordinates', JSON.stringify(coordinates));
+                localStorage.setItem('pinAddress', document.getElementById('pinAddress').value);
             });
 
             if (deliveryCheckbox.checked) {
@@ -739,7 +627,6 @@
                 updateTotal();
             }
         });
-
         const storedTotal = parseFloat(localStorage.getItem('cartTotal')) || 0;
         let deliveryFee = 0; // Initialize delivery fee
         let voucherDiscount = 0; // Initialize voucher discount
