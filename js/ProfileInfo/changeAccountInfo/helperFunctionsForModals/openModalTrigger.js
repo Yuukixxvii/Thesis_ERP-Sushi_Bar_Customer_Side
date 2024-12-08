@@ -4,6 +4,7 @@ import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/f
 import { auth } from "../../../firebaseconfig.js";
 import { submitNewEmail } from "./submitNewEmail.js";
 import { submitNewAddress } from "./submitNewAddress.js";
+import { submitNewCreatedAddress } from "./submitNewCreatedAddress.js";
 
 const openModalTrigger = async (_openModal, modalID, closeModalID) => {
   try {
@@ -20,6 +21,8 @@ const openModalTrigger = async (_openModal, modalID, closeModalID) => {
           submitNewEmail(currentUser); // Pass the user to the function
         } else if (modalID === "change-address-modal") {
           submitNewAddress(currentUser); // Pass the user to the function
+        } else if (modalID === "add-newAddress-modal") {
+          submitNewCreatedAddress(currentUser); // Pass the user to the function
         }
       } else {
         console.error("No user is signed in.");

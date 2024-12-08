@@ -3,7 +3,7 @@ const { db, auth, Timestamp } = require("../firebaseAdmin.js");
 const router = express.Router();
 const { sendOTPEmail } = require("../nodemailer/sendOTPEmail.js");
 
-const OTP_EXPIRATION_TIME = 1 * 60 * 1000; // 5 minutes
+const OTP_EXPIRATION_TIME = 5 * 60 * 1000; // 5 minutes
 
 /**
  * Generate a 6-digit OTP

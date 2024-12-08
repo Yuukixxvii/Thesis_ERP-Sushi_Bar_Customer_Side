@@ -27,7 +27,54 @@ async function fetchCustomerData(user) {
     document.getElementById("user-phone").textContent = censorPhoneNumber(
       data.phoneNumber
     );
-    document.getElementById("user-address").textContent = data.address;
+
+    // Render the list of addresses
+    const addressContainer = document.getElementById("listOfAddressContainer");
+    const selectComponent = document.getElementById("listOfAddress");
+
+    // Clear any existing address content (optional)
+    addressContainer.innerHTML = ""; // clear previous addresses
+    selectComponent.innerHTML = ""; // clear previous select options
+
+    if (Array.isArray(data.listOfAddress)) {
+      data.listOfAddress.forEach((address, index) => {
+        // Create address display in listOfAddressContainer
+        const addressElement = document.createElement("div");
+        addressElement.classList.add(
+          "address-item",
+          "mb-2",
+          "p-2",
+          "text-black",
+          "border",
+          "border-gray-300",
+          "rounded"
+        );
+
+        addressElement.innerHTML = `
+          <p><strong>Street Address:</strong> ${address.streetAddress}</p>
+          <p><strong>Barangay:</strong> ${address.barangay}</p>
+          <p><strong>City:</strong> ${address.city}</p>
+          <p><strong>Region:</strong> ${address.region}</p>
+          <p><strong>Pin Address:</strong> ${address.pinAddress}</p>
+        `;
+
+        addressContainer.appendChild(addressElement);
+
+        // Create and append option tag for select element
+        const optionElement = document.createElement("option");
+        optionElement.value = address.pinAddress; // Value to be submitted
+
+        optionElement.textContent =
+          address.pinAddress.length > 50
+            ? address.pinAddress.slice(0, 50) + "..."
+            : address.pinAddress;
+
+        optionElement.title = address.pinAddress;
+        selectComponent.appendChild(optionElement);
+      });
+    } else {
+      console.log("No addresses found in listOfAddress");
+    }
   } else {
     console.log("No such document!");
   }

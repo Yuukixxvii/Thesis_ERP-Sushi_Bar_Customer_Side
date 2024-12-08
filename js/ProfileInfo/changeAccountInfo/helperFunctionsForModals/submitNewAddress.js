@@ -1,37 +1,22 @@
-import {
-  updatePassword,
-  signOut,
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import { showModal } from "../../../showModal.js";
-import { auth } from "../../../firebaseconfig.js";
-import { fetchRequestComponent } from "../../../fetchRequestComponent.js";
-import { customerAddressHTMLString } from "../customerAddressHTMLString.js";
-import { loadAddressData } from "../loadAddressData.js";
+
 import { attachItemClickEvents } from "../attachItemClickEvents.js";
 import { addressClickEventsInitialize } from "../addressClickEventsInitialize.js";
 
 const submitNewAddress = async (user) => {
   const form = document.getElementById("submitNewAddressForm");
-  const address = document.getElementById("newAddress");
+
+  // form inputs
+  const region = document.getElementById("region");
+  const city = document.getElementById("city");
+  const barangay = document.getElementById("barangay");
+  const streetAddress = document.getElementById("streetAddress");
 
   const comboBox = document.querySelector(
     "#hs-combobox-json-example-based-on-api-pathes"
   );
 
   const comboBoxInput = comboBox.querySelector("[data-hs-combo-box-input]");
-
-  const addressModalContainer = document.getElementById(
-    "customerAddressContainer"
-  );
-
-  const htmlString = customerAddressHTMLString();
-
-  // Create a temporary container to parse the string into a DOM element
-  const tempContainer = document.createElement("div");
-  tempContainer.innerHTML = htmlString;
-
-  // Append the first child of the temp container (the newly created DOM element)
-  addressModalContainer.appendChild(tempContainer.firstElementChild);
 
   // start of address click events and fetching of data
   addressClickEventsInitialize();
@@ -59,9 +44,21 @@ const submitNewAddress = async (user) => {
         return;
       }
 
-      console.log("Selected Address:", selectedAddress);
-      console.log("Latitude:", lat);
-      console.log("Longitude:", lng);
+      const addressObject = {
+        pinAddress: selectedAddress,
+        coordinates: {
+          lat,
+          lng,
+        },
+        fullAddress: {
+          region: region.value,
+          city: city.value,
+          barangay: barangay.value,
+          streetAddress: streetAddress.value,
+        },
+      };
+
+      console.log("Selected Address:", addressObject);
 
       // const response = await fetchRequestComponent(
       //   address.value,

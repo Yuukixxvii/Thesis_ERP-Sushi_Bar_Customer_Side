@@ -10,11 +10,16 @@ document.addEventListener("DOMContentLoaded", async () => {
   const numberModal = document.getElementById("change-number-modal");
   const addressModal = document.getElementById("change-address-modal");
 
+  // new address
+  const newAddressModal = document.getElementById("add-newAddress-modal");
+
   const openUsernameButton = document.getElementById("openUsernameButton");
   const openEmailButton = document.getElementById("openEmailButton");
   const openNumberButton = document.getElementById("openPhoneButton");
   const openAddressButton = document.getElementById("openAddressButton");
 
+  // new address
+  const openNewAddressButton = document.getElementById("openNewAddressButton");
   // Initialize reCAPTCHA verifier
   window.recaptchaVerifier = new recaptchaVerif(auth, "recaptcha-container", {
     size: "invisible",
@@ -50,6 +55,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     openAddressButton.onclick = () => openModal(addressModal);
   }
 
+  // new address
+  if (openNewAddressButton) {
+    openNewAddressButton.onclick = () => openModal(newAddressModal);
+  }
+
   // Open modal function
   function openModal(modal) {
     modal.classList.remove("hidden");
@@ -69,6 +79,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (event.target === emailModal) closeModal(emailModal);
     if (event.target === usernameModal) closeModal(usernameModal);
     if (event.target === numberModal) closeModal(numberModal);
+    if (event.target === addressModal) closeModal(addressModal);
+    // new address
+    if (event.target === newAddressModal) closeModal(newAddressModal);
   };
 
   // Pass modal close buttons into openModalTrigger for closing functionality
@@ -76,6 +89,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   openModalTrigger(null, "change-number-modal", "changeNumberCloseModal");
   openModalTrigger(null, "change-email-modal", "changeEmailCloseModal");
   openModalTrigger(null, "change-address-modal", "changeAddressCloseModal");
+
+  // new address
+  openModalTrigger(null, "add-newAddress-modal", "addNewAddressCloseModal");
 
   // Automatically move focus to the next/previous input field
   otpSmoothFocus();

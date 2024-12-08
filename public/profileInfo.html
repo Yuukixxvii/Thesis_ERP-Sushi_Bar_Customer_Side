@@ -270,13 +270,17 @@
                 <path d="M17.5 11.6148C17.5 13.0531 16.3807 14.219 15 14.219C13.6193 14.219 12.5 13.0531 12.5 11.6148C12.5 10.1765 13.6193 9.01058 15 9.01058C16.3807 9.01058 17.5 10.1765 17.5 11.6148Z" stroke="currentColor" stroke-width="2"></path>
             </svg>
             <p class="py-2 text-xl font-semibold">Address</p>
+            <div class="ml-auto items-center">
+               <button id="openNewAddressButton" class="text-blue-500 hover:underline">Add new address</button>
             </div>
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
-                <p class="text-gray-600">Your address is <strong id="user-address">Loading...</strong></p>
-                   <button id="openAddressButton" class="text-blue-500 hover:underline">Change</button>
-              </div>
+
+            </div>
+            <div class="grid grid-cols-3 justify-items-center gap-4" id="listOfAddressContainer">
+              <!--  -->
+            </div>
+              <button id="openAddressButton" class="text-blue-500 hover:underline ">Change</button>
             <hr class="mt-4 mb-4" />
-    
+
             <!-- Password -->
             <div class="flex items-center py-2">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" class="mt-1 mr-1" width="30" height="30" viewBox="0 0 30 30" stroke-width="1.5" stroke="currentColor">
@@ -383,7 +387,7 @@
 <!-- Profile Info modals -->
 
 
-        <div
+    <div
       id="change-username-modal"
       class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50"
     >
@@ -496,7 +500,8 @@
       </div>
     </div>
 
-         <div
+    <!-- changing of address -->
+    <div
       id="change-address-modal"
       class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50"
     >
@@ -541,11 +546,37 @@
         <!-- customer address modal here -->
             <div class="w-full px-4 pt-5 pb-6 bg-white rounded-lg shadow-xl sm:px-6" id="customerAddressContainer">
                     <h1 class="mb-4 mt-4 text-2xl font-extrabold leading-snug tracking-tight text-center text-black-500 md:text-5xl">Change Address</h1>
+
+                    <label for="listOfAddress" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Default select</label>
+
+                      <select id="listOfAddress" 
+                           class="bg-gray-50 border border-gray-300 text-gray-900 mb-6 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500 w-full">
+                        </select>
+
                     <form id="submitNewAddressForm" class="mb-8 space-y-4">
-                        <label class="block">
-                            <span class="block mb-1 text-sm font-medium text-gray-700">Address</span>
-                            <input class="form-input w-full border border-gray-300 rounded p-2" id="newAddress" type="text" placeholder="Ex. Blk 42 lot 15 Sandayan Lane"  required />
-                        </label>
+                      <div class="grid gap-3">
+
+                        <div class="grid-cols-1 gap-5">
+                          <label class="block">
+                              <span class="block mb-1 text-sm font-medium text-gray-700">Region</span>
+                              <input class="form-input w-full border border-gray-300 rounded p-2" id="region" type="text" placeholder="Ex. Cavite"  required />
+                          </label>
+                            <label class="block mt-2">
+                              <span class="block mb-1 text-sm font-medium text-gray-700">City</span>
+                              <input class="form-input w-full border border-gray-300 rounded p-2" id="city" type="text" placeholder="Ex. General Trias"  required />
+                            </label>
+                            </div>
+
+                          <div class="grid-cols-1 gap-5">
+                              <label class="block">
+                              <span class="block mb-1 text-sm font-medium text-gray-700">Barangay</span>
+                              <input class="form-input w-full border border-gray-300 rounded p-2" id="barangay" type="text" placeholder="Ex. Sampaloc IV"  required />
+                          </label>
+                            <label class="block mt-2">
+                              <span class="block mb-1 text-sm font-medium text-gray-700">Street Address</span>
+                              <input class="form-input w-full border border-gray-300 rounded p-2" id="streetAddress" type="text" placeholder="Ex. Blk, Lot, Phase, Subdivision"  required />
+                            </label>
+                            </div>
 
                         <label class="block" id="addressLabelContainer">
                             <span class="block mb-1 text-sm font-medium text-gray-700">Search your address / nearest place near you</span>
@@ -575,7 +606,7 @@
                                 <div class="absolute z-50 w-full max-h-72 p-1 bg-white border border-gray-200 rounded-lg overflow-hidden overflow-y-auto" 
                                   style="display: none;" 
                                   data-hs-combo-box-output="">
-                                  <!-- Branch data gets loaded here -->
+                                  <!-- Address data gets loaded here -->
                                 </div>
 
                                 <div class="p-2 text-sm text-gray-500 hidden" id="no-results-message">
@@ -585,8 +616,11 @@
 
 
                         </label>
+
                         <input type="submit" id="submitNewAddressButton" class="btn hover:bg-yellow-500 bg-yellow-300 text-black border-yellow-300 w-full mb-4 block cursor-pointer" value="Confirm" />
-                    </form>
+                    
+                      </div>
+                      </form>
                   </div>
         </div>
       </div>
@@ -650,6 +684,125 @@
       </div>
     </div>
 
+    <!-- NEW ADDRESS HERE -->
+    <div
+      id="add-newAddress-modal"
+      class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50"
+    >
+      <div
+        class="bg-white rounded-lg shadow-lg w-full max-w-md mx-4 relative overflow-hidden max-h-[90vh]"
+      >
+        <button
+          id="addNewAddressCloseModal"
+          class="absolute top-3 right-3 p-1 text-gray-400 hover:text-gray-600 focus:outline-none"
+        >
+          <!-- SVG for Close Icon -->
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="1.5"
+            stroke="currentColor"
+            class="w-6 h-6"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M6 18L18 6M6 6l12 12"
+            />
+          </svg>
+        </button>
+        <h3
+          class="text-lg font-bold text-gray-800 p-4 border-b"
+          id="modal-title"
+        >
+          <img
+            src="https://e4dmf5ahtyo.exactdn.com/wp-content/uploads/2020/10/site-logo.png?strip=all&lossy=1&ssl=1"
+            class="h-9"
+            alt=""
+          />
+        </h3>
+
+        <div
+          id="changeNewAddress-details-content"
+          class="mr-4 ml-4 max-h-96 md:max-h-[400px] lg:max-h-[500px] xl:max-h-[600px] overflow-y-auto"
+        >
+        <!-- customer address modal here -->
+            <div class="w-full px-4 pt-5 pb-6 bg-white rounded-lg shadow-xl sm:px-6" id="customerNewAddressContainer">
+                    <h1 class="mb-4 mt-4 text-2xl font-extrabold leading-snug tracking-tight text-center text-black-500 md:text-5xl">Add New Address</h1>
+                    <form id="submitNewAddressCreateForm" class="mb-8 space-y-4">
+                      <div class="grid gap-3">
+
+                        <div class="grid-cols-1 gap-5">
+                          <label class="block">
+                              <span class="block mb-1 text-sm font-medium text-gray-700">Region</span>
+                              <input class="form-input w-full border border-gray-300 rounded p-2" id="newRegion" type="text" placeholder="Ex. Cavite"  required />
+                          </label>
+                            <label class="block mt-2">
+                              <span class="block mb-1 text-sm font-medium text-gray-700">City</span>
+                              <input class="form-input w-full border border-gray-300 rounded p-2" id="newCity" type="text" placeholder="Ex. General Trias"  required />
+                            </label>
+                            </div>
+
+                          <div class="grid-cols-1 gap-5">
+                              <label class="block">
+                              <span class="block mb-1 text-sm font-medium text-gray-700">Barangay</span>
+                              <input class="form-input w-full border border-gray-300 rounded p-2" id="newBarangay" type="text" placeholder="Ex. Sampaloc IV"  required />
+                          </label>
+                            <label class="block mt-2">
+                              <span class="block mb-1 text-sm font-medium text-gray-700">Street Address</span>
+                              <input class="form-input w-full border border-gray-300 rounded p-2" id="newStreetAddress" type="text" placeholder="Ex. Blk, Lot, Phase, Subdivision"  required />
+                            </label>
+                            </div>
+
+                        <label class="block" id="newAddressLabelContainer">
+                            <span class="block mb-1 text-sm font-medium text-gray-700">Search your address / nearest place near you</span>
+
+                             <!-- TODO: Production mode: https://gryn-wasabi-sushi-bar-test.onrender.com -->
+                                  <!-- TODO: Development mode: http://localhost:8080 -->
+
+                            <div id="hs-combobox-json-example-based-on-api-pathesNewAddress"
+                                  class="relative" 
+                                  data-hs-combo-box='{
+                                  }'>
+                                <div class="relative">
+                                  <input class="py-3 ps-4 pe-9 block w-full border-gray-200 rounded-lg text-sm focus:border-blue-500 focus:ring-blue-500 disabled:opacity-50 disabled:pointer-events-none dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-400 dark:placeholder-neutral-500 dark:focus:ring-neutral-600 text-black"
+                                    type="text" 
+                                    role="combobox" 
+                                    aria-expanded="false" 
+                                    placeholder="Search for address..." 
+                                    data-hs-combo-box-input="">
+                                  <div class="absolute top-0 right-0 flex items-center px-3 py-3" aria-expanded="false" data-hs-combo-box-toggle="">
+                                    <svg class="shrink-0 size-3.5 text-gray-500 dark:text-neutral-500" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                      <path d="m7 15 5 5 5-5"></path>
+                                      <path d="m7 9 5-5 5 5"></path>
+                                    </svg>
+                                  </div>
+                                </div>
+
+                                <div class="absolute z-50 w-full max-h-72 p-1 bg-white border border-gray-200 rounded-lg overflow-hidden overflow-y-auto" 
+                                  style="display: none;" 
+                                  data-hs-combo-box-output="">
+                                  <!-- Address data gets loaded here -->
+                                </div>
+
+                                <div class="p-2 text-sm text-gray-500 hidden" id="no-results-message">
+                                  Nothing found.
+                                </div>
+                              </div>
+
+
+                        </label>
+
+                        <input type="submit" id="submitNewAddressCreateButton" class="btn hover:bg-yellow-500 bg-yellow-300 text-black border-yellow-300 w-full mb-4 block cursor-pointer" value="Confirm" />
+                    
+                      </div>
+                      </form>
+                  </div>
+        </div>
+      </div>
+    </div>
+    <!-- END OF NEW ADDRESS HJERE -->
 <dialog id="my_modal_1" class="modal">
   <div class="modal-box">
     <h3 class="text-lg font-bold">Input your otp here!</h3>

@@ -54,6 +54,10 @@ app.use("/verifyEmailOTP", verifyEmailOTP);
 const editCustomerEmail = require("./createUser/editCustomerEmail.js");
 app.use("/editCustomerEmail", verifyToken, editCustomerEmail);
 
+// add new address
+const addNewCustomerAddress = require("./createUser/addNewCustomerAddress.js");
+app.use("/addNewCustomerAddress", verifyToken, addNewCustomerAddress);
+
 // update address customer
 const editCustomerAddress = require("./createUser/editCustomerAddress.js");
 app.use("/editCustomerAddress", verifyToken, editCustomerAddress);
