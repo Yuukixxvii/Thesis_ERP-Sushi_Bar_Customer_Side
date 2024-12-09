@@ -142,7 +142,7 @@
                             <div class="gird gird-cols-1 gap-4">
                                 <label for="phoneNumber" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white">Phone Number*</label>
                                 <div class="relative w-full">
-                                    <input type="text" id="phoneNumber" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500" pattern="09[0-9]{9}" placeholder="123-456-7890"  />
+                                    <input type="text" id="phoneNumber" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500" pattern="(09[0-9]{9})|(\+63[0-9]{10})" placeholder="09XXXXXXXXX or +63XXXXXXXXXX"  />
                                 </div>
                             </div>
                         
@@ -192,22 +192,18 @@
                                 <label class="cursor-pointer label">
                                     <span class="label-text mr-1 font-extrabold font-serif">Pickup</span>
                                     <input type="checkbox" id="pickupCheckbox" class="checkbox checkbox-accent " value="Pickup" />
-                                    <span class="label-text mr-1 font-extrabold font-serif">Delivery</span>
+                                    <span class="label-text mr-1 font-extrabold font-serif">Delivery (Online Pay)</span>
                                     <input type="checkbox" id="deliveryCheckbox" class="checkbox checkbox-accent" value="Delivery" />
                                 </label>
                             </div>
                         </div>
                         <div>
                             <div class="form-control mt-5 hidden" id="codContainer">
-                                <label for="codCheckBox" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white">Check this box to pay with Cash Upon Delivery (COD) or Online Payment</label>
+                                <label for="codCheckBox" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white">Check this box to pay with Cash Upon Delivery (COD)</label>
                                 <label class="cursor-pointer label justify-start">
                                     <span class="label-text mr-3 font-extrabold font-serif">Cash on Delivery</span>
                                     <input type="checkbox" id="codCheckBox" name="codCheckBox" class="checkbox checkbox-accent mr-8" />
                                 </label>
-                                <label class="cursor-pointer label justify-start">
-                                  <span class="label-text mr-3 font-extrabold font-serif">Online Payment</span>
-                                  <input type="checkbox" id="OLPayCheckBox" name="OLPayCheckBox" class="checkbox checkbox-accent mr-8" />
-                              </label>
                             </div>
                         </div>
                         <div id="pickupFields" class="mt-5">

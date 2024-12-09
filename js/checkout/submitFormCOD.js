@@ -92,7 +92,7 @@ function submitFormCOD() {
         cartItemsConverted,
         voucherDiscount,
         fullAddress,
-        pinAddress,
+        // pinAddress,
         time,
         selectedBranch,
         selectedOption,
