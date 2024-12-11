@@ -25,7 +25,7 @@ async function fetchCustomerData(user) {
     document.getElementById("user-name").textContent = `${data.displayName}`;
     document.getElementById("user-email").textContent = censorEmail(data.email);
     document.getElementById("user-phone").textContent = censorPhoneNumber(
-      data.phoneNumber
+      data.phoneNumber || "Not yet assigned"
     );
 
     // Render the list of addresses
@@ -54,7 +54,7 @@ async function fetchCustomerData(user) {
           <p><strong>Street Address:</strong> ${address.streetAddress}</p>
           <p><strong>Barangay:</strong> ${address.barangay}</p>
           <p><strong>City:</strong> ${address.city}</p>
-          <p><strong>Region:</strong> ${address.region}</p>
+          <p><strong>Province:</strong> ${address.region}</p>
           <p><strong>Pin Address:</strong> ${address.pinAddress}</p>
         `;
 

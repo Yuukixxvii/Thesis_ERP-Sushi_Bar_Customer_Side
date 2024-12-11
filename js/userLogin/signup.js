@@ -36,8 +36,6 @@ async function customerSignup() {
         body: JSON.stringify({
           firstName,
           lastName,
-          phoneNumber,
-          address,
           email,
           password,
         }),

@@ -189,10 +189,10 @@
                           <br>
                           <div>
                             <div class="form-control">
-                                <label class="cursor-pointer label">
-                                    <span class="label-text mr-1 font-extrabold font-serif">Pickup</span>
+                                <label class="cursor-pointer label ">
+                                    <span class="label-text mr-1 font-extrabold font-serif text-black">Pickup</span>
                                     <input type="checkbox" id="pickupCheckbox" class="checkbox checkbox-accent " value="Pickup" />
-                                    <span class="label-text mr-1 font-extrabold font-serif">Delivery (Online Pay)</span>
+                                    <span class="label-text mr-1 font-extrabold font-serif text-black">Delivery (Online Pay)</span>
                                     <input type="checkbox" id="deliveryCheckbox" class="checkbox checkbox-accent" value="Delivery" />
                                 </label>
                             </div>
@@ -201,13 +201,13 @@
                             <div class="form-control mt-5 hidden" id="codContainer">
                                 <label for="codCheckBox" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white">Check this box to pay with Cash Upon Delivery (COD)</label>
                                 <label class="cursor-pointer label justify-start">
-                                    <span class="label-text mr-3 font-extrabold font-serif">Cash on Delivery</span>
+                                    <span class="label-text mr-3 font-extrabold font-serif text-black">Cash on Delivery</span>
                                     <input type="checkbox" id="codCheckBox" name="codCheckBox" class="checkbox checkbox-accent mr-8" />
                                 </label>
                             </div>
                         </div>
                         <div id="pickupFields" class="mt-5">
-                            <label for="date-picker" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white">Select Date:</label>
+                            <label for="date-picker" class="mb-2 block text-md font-medium text-gray-900 dark:text-white">Select Date:</label>
                                 <div class="relative max-w-sm">
                                     <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
                                         <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
@@ -220,9 +220,17 @@
                                 </div>
                           <br>
                           <form>
-                              <label for="pickupTime" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Select Time:</label>
+                              <label for="pickupTime" class="block mb-2 text-md font-medium text-gray-900 dark:text-white">Select Time:</label>
+                              <p  class="block mb-2 text-sm font-medium text-blue-600  dark:text-white">Please enter a time between 9 AM and 5 PM; any input outside this range will be automatically cleared.</p>
                               <div class="relative max-w-sm">
-                                  <input type="time" required id="time" class="bg-gray-50 border leading-none border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" min="09:00" max="17:00" value="00:00" />
+                                  <input
+                                    type="time"
+                                    id="time"
+                                    class="bg-gray-50 border leading-none border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                    min="09:00"
+                                    max="17:00"
+                                    required
+                                  />
                               </div>
                           </form>
                       </div>
@@ -741,16 +749,6 @@
                 const today = new Date();
                 if (selectedDate < today.setHours(0, 0, 0, 0)) {
                     alert('Past dates cannot be selected.');
-                    this.value = '';
-                }
-            });
-        });
-
-        timePickers.forEach(timePicker => {
-            timePicker.addEventListener('input', function() {
-                const selectedTime = this.value;
-                if (selectedTime < '09:00' || selectedTime > '17:00') {
-                    alert('Time must be between 9:00 AM and 5:00 PM.');
                     this.value = '';
                 }
             });

@@ -359,7 +359,6 @@ function restrictPastDatesAndTimes() {
     timePicker.addEventListener("input", function () {
       const selectedTime = this.value;
       if (selectedTime < "09:00" || selectedTime > "17:00") {
-        alert("Time must be between 9:00 AM and 5:00 PM.");
         this.value = "";
       }
     });
