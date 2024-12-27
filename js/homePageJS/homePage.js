@@ -5,6 +5,8 @@ if (carousel) {
 }
 });
 
+
+
 document.addEventListener('DOMContentLoaded', function() {
     const loginForm = document.getElementById('authentication-modal');
 
