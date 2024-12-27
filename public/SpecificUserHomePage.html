@@ -8,9 +8,8 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet">
     <link href="../css/output.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/allCSS/specificUserHomePage.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.4.2/cdn.min.js" defer></script>
+    <!-- <script src="https://cdn.jsdelivr.net/npm/alpinejs@latest/dist/cdn.min.js" defer></script> -->
     <script src="../node_modules/flowbite/dist/flowbite.min.js"></script>
-    <script src="../node_modules/kutty/dist/kutty.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.0.2/glide.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.4.1/glide.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.4.1/css/glide.core.min.css">
@@ -158,369 +157,84 @@
 <body class="bg-gray-300">
   
 
-<div id="default-carousel" class="relative w-full" data-carousel="slide">
-
-  <div class="relative h-56 overflow-hidden rounded-lg md:h-96">
- 
-       <div class="hidden duration-2000 ease-in-out" data-carousel-item>
-        <img src="../pictures/sushi4.png" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
-        <div
-          x-data="{
-            text: '',
-            textArray : ['Gryn Wasabi Sushi Bar!'],
-            textIndex: 0,
-            charIndex: 0,
-            typeSpeed: 50, /* Faster typing speed */
-            cursorSpeed: 300, /* Faster cursor speed */
-            pauseEnd: 1000,
-            pauseStart: 20,
-            direction: 'forward',
-          }"
-          x-init="$nextTick(() => {
-            let typingInterval = setInterval(startTyping, $data.typeSpeed);
-            function startTyping(){
-              let current = $data.textArray[ $data.textIndex ];
-              if($data.charIndex > current.length){
-                $data.direction = 'backward';
-                clearInterval(typingInterval);
-                setTimeout(function(){
-                  typingInterval = setInterval(startTyping, $data.typeSpeed);
-                }, $data.pauseEnd);
-              }
-              $data.text = current.substring(0, $data.charIndex);
-              if($data.direction == 'forward') {
-                $data.charIndex += 1;
-              } else {
-                if($data.charIndex == 0) {
-                  $data.direction = 'forward';
-                  clearInterval(typingInterval);
-                  setTimeout(function(){
-                    $data.textIndex += 1;
-                    if($data.textIndex >= $data.textArray.length) {
-                      $data.textIndex = 0;
-                    }
-                    typingInterval = setInterval(startTyping, $data.typeSpeed);
-                  }, $data.pauseStart);
-                }
-                $data.charIndex -= 1;
-              }
-            }
-            setInterval(function(){
-              if($refs.cursor.classList.contains('hidden')) {
-                $refs.cursor.classList.remove('hidden');
-              } else {
-                $refs.cursor.classList.add('hidden');
-              }
-            }, $data.cursorSpeed);
-          })"
-          class="italic font-extrabold font-serif absolute inset-0 flex items-center justify-center"
-        >
-          <div class="flex items-center justify-center h-auto p-4 bg-black bg-opacity-50 border border-yellow-500 rounded-lg">
-            <p class="text-2xl font-black text-white leading-tight" x-text="text"></p>
-            
-          </div>
+  <div id="aesthetic-carousel" class="relative w-full">
+    <!-- Carousel Wrapper -->
+    <div class="relative h-56 overflow-hidden rounded-lg md:h-96">
+      <!-- Slide 1 -->
+      <div class="carousel-slide active" data-index="0">
+        <img src="../pictures/sushi4.png" alt="Sushi Image 1" 
+             class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2">
+        <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-50">
+          <p class="text-xl md:text-2xl font-bold text-white fade-in delay-1">
+            Welcome to Gryn Wasabi Sushi Bar!
+          </p>
         </div>
       </div>
-    
-      <div class="hidden duration-2000 ease-in-out" data-carousel-item>
-          <img src="../pictures/sushi2.jpg" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
-          <div
-        x-data="{
-          text: '',
-          textArray : ['Satisfy Sushi Cravings!'],
-          textIndex: 0,
-          charIndex: 0,
-          typeSpeed: 50,
-          cursorSpeed: 300,
-          pauseEnd: 1000,
-          pauseStart: 20,
-          direction: 'forward',
-        }"
-        x-init="$nextTick(() => {
-          let typingInterval = setInterval(startTyping, $data.typeSpeed);
-          function startTyping(){
-            let current = $data.textArray[ $data.textIndex ];
-            // check to see if we hit the end of the string
-            if($data.charIndex > current.length){
-              $data.direction = 'backward';
-              clearInterval(typingInterval);
-              setTimeout(function(){
-                typingInterval = setInterval(startTyping, $data.typeSpeed);
-              }, $data.pauseEnd);
-            }
-            $data.text = current.substring(0, $data.charIndex);
-            if($data.direction == 'forward')
-            {
-              $data.charIndex += 1;
-            }
-            else
-            {
-              if($data.charIndex == 0)
-              {
-                $data.direction = 'forward';
-                clearInterval(typingInterval);
-                setTimeout(function(){
-                  $data.textIndex += 1;
-                  if($data.textIndex >= $data.textArray.length)
-                  {
-                    $data.textIndex = 0;
-                  }
-                  typingInterval = setInterval(startTyping, $data.typeSpeed);
-                }, $data.pauseStart);
-              }
-              $data.charIndex -= 1;
-            }
-          }
-          setInterval(function(){
-            if($refs.cursor.classList.contains('hidden'))
-            {
-              $refs.cursor.classList.remove('hidden');
-            }
-            else
-            {
-              $refs.cursor.classList.add('hidden');
-            }
-          }, $data.cursorSpeed);
-        })"
-        class="italic font-serif absolute inset-0 flex items-center justify-center"
-      >
-        <div class="flex items-center justify-center h-auto p-4 bg-black bg-opacity-50 border border-yellow-500 rounded-lg">
-          <p class="text-2xl font-black text-white leading-tight" x-text="text"></p>
-          
-        </div>
-      </div>
-      </div>
-
-      <div class="hidden duration-2000 ease-in-out" data-carousel-item>
-          <img src="../pictures/sushi3.jpg" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
-          <div
-        x-data="{
-          text: '',
-          textArray : ['You Have to Try It!'],
-          textIndex: 0,
-          charIndex: 0,
-          typeSpeed: 50,
-          cursorSpeed: 300,
-          pauseEnd: 1000,
-          pauseStart: 20,
-          direction: 'forward',
-        }"
-        x-init="$nextTick(() => {
-          let typingInterval = setInterval(startTyping, $data.typeSpeed);
-          function startTyping(){
-            let current = $data.textArray[ $data.textIndex ];
-            // check to see if we hit the end of the string
-            if($data.charIndex > current.length){
-              $data.direction = 'backward';
-              clearInterval(typingInterval);
-              setTimeout(function(){
-                typingInterval = setInterval(startTyping, $data.typeSpeed);
-              }, $data.pauseEnd);
-            }
-            $data.text = current.substring(0, $data.charIndex);
-            if($data.direction == 'forward')
-            {
-              $data.charIndex += 1;
-            }
-            else
-            {
-              if($data.charIndex == 0)
-              {
-                $data.direction = 'forward';
-                clearInterval(typingInterval);
-                setTimeout(function(){
-                  $data.textIndex += 1;
-                  if($data.textIndex >= $data.textArray.length)
-                  {
-                    $data.textIndex = 0;
-                  }
-                  typingInterval = setInterval(startTyping, $data.typeSpeed);
-                }, $data.pauseStart);
-              }
-              $data.charIndex -= 1;
-            }
-          }
-          setInterval(function(){
-            if($refs.cursor.classList.contains('hidden'))
-            {
-              $refs.cursor.classList.remove('hidden');
-            }
-            else
-            {
-              $refs.cursor.classList.add('hidden');
-            }
-          }, $data.cursorSpeed);
-        })"
-        class="italic font-extrabold font-serif absolute inset-0 flex items-center justify-center"
-      >
-        <div class="flex items-center justify-center h-auto p-4 bg-black bg-opacity-50 border border-yellow-500 rounded-lg">
-          <p class="text-2xl font-black text-white leading-tight" x-text="text"></p>
-          
-        </div>
-      </div>
-      </div>
-
-      <div class="hidden duration-2000 ease-in-out" data-carousel-item>
-          <img src="../pictures/sushi4.png" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
-          <div
-          x-data="{
-            text: '',
-            textArray : ['Best Sushi On Town!'],
-            textIndex: 0,
-            charIndex: 0,
-            typeSpeed: 50, /* Faster typing speed */
-            cursorSpeed: 300, /* Faster cursor speed */
-            pauseEnd: 1000,
-            pauseStart: 20,
-            direction: 'forward',
-          }"
-          x-init="$nextTick(() => {
-            let typingInterval = setInterval(startTyping, $data.typeSpeed);
-            function startTyping(){
-              let current = $data.textArray[ $data.textIndex ];
-              if($data.charIndex > current.length){
-                $data.direction = 'backward';
-                clearInterval(typingInterval);
-                setTimeout(function(){
-                  typingInterval = setInterval(startTyping, $data.typeSpeed);
-                }, $data.pauseEnd);
-              }
-              $data.text = current.substring(0, $data.charIndex);
-              if($data.direction == 'forward') {
-                $data.charIndex += 1;
-              } else {
-                if($data.charIndex == 0) {
-                  $data.direction = 'forward';
-                  clearInterval(typingInterval);
-                  setTimeout(function(){
-                    $data.textIndex += 1;
-                    if($data.textIndex >= $data.textArray.length) {
-                      $data.textIndex = 0;
-                    }
-                    typingInterval = setInterval(startTyping, $data.typeSpeed);
-                  }, $data.pauseStart);
-                }
-                $data.charIndex -= 1;
-              }
-            }
-            setInterval(function(){
-              if($refs.cursor.classList.contains('hidden')) {
-                $refs.cursor.classList.remove('hidden');
-              } else {
-                $refs.cursor.classList.add('hidden');
-              }
-            }, $data.cursorSpeed);
-          })"
-          class="italic font-extrabold font-serif absolute inset-0 flex items-center justify-center"
-        >
-          <div class="flex items-center justify-center h-auto p-4 bg-black bg-opacity-50 border border-yellow-500 rounded-lg">
-            <p class="text-2xl font-black text-white leading-tight" x-text="text"></p>
-            
-          </div>
-        </div>
-        </div>
-      <div class="hidden duration-2000 ease-in-out" data-carousel-item>
-          <img src="../pictures/sushi5.png" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
-          <div
-          x-data="{
-            text: '',
-            textArray : ['Here To Serve You!'],
-            textIndex: 0,
-            charIndex: 0,
-            typeSpeed: 50,
-            cursorSpeed: 300,
-            pauseEnd: 1000,
-            pauseStart: 20,
-            direction: 'forward',
-          }"
-          x-init="$nextTick(() => {
-            let typingInterval = setInterval(startTyping, $data.typeSpeed);
-            function startTyping(){
-              let current = $data.textArray[ $data.textIndex ];
-              // check to see if we hit the end of the string
-              if($data.charIndex > current.length){
-                $data.direction = 'backward';
-                clearInterval(typingInterval);
-                setTimeout(function(){
-                  typingInterval = setInterval(startTyping, $data.typeSpeed);
-                }, $data.pauseEnd);
-              }
-              $data.text = current.substring(0, $data.charIndex);
-              if($data.direction == 'forward')
-              {
-                $data.charIndex += 1;
-              }
-              else
-              {
-                if($data.charIndex == 0)
-                {
-                  $data.direction = 'forward';
-                  clearInterval(typingInterval);
-                  setTimeout(function(){
-                    $data.textIndex += 1;
-                    if($data.textIndex >= $data.textArray.length)
-                    {
-                      $data.textIndex = 0;
-                    }
-                    typingInterval = setInterval(startTyping, $data.typeSpeed);
-                  }, $data.pauseStart);
-                }
-                $data.charIndex -= 1;
-              }
-            }
-            setInterval(function(){
-              if($refs.cursor.classList.contains('hidden'))
-              {
-                $refs.cursor.classList.remove('hidden');
-              }
-              else
-              {
-                $refs.cursor.classList.add('hidden');
-              }
-            }, $data.cursorSpeed);
-          })"
-          class="italic font-extrabold font-serif absolute inset-0 flex items-center justify-center"
-        >
-          <div class="flex items-center justify-center h-auto p-4 bg-black bg-opacity-50 border border-yellow-500 rounded-lg">
-            <p class="text-2xl font-black text-white leading-tight" x-text="text"></p>
-            
-          </div>
-        </div>
-        </div>
-  </div>
   
+      <!-- Slide 2 -->
+      <div class="carousel-slide" data-index="1">
+        <img src="../pictures/sushi2.jpg" alt="Sushi Image 2" 
+             class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2">
+        <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-50">
+          <p class="text-xl md:text-2xl font-bold text-white fade-in delay-1">
+            Fresh, Delicious, and Authentic Sushi!
+          </p>
+        </div>
+      </div>
   
- 
-  <div class="absolute z-30 flex -translate-x-1/2 bottom-5 left-1/2 space-x-3 rtl:space-x-reverse">
-      <button type="button" class="w-3 h-3 rounded-full" aria-current="true" aria-label="Slide 1" data-carousel-slide-to="0"></button>
-      <button type="button" class="w-3 h-3 rounded-full" aria-current="false" aria-label="Slide 2" data-carousel-slide-to="1"></button>
-      <button type="button" class="w-3 h-3 rounded-full" aria-current="false" aria-label="Slide 3" data-carousel-slide-to="2"></button>
-      <button type="button" class="w-3 h-3 rounded-full" aria-current="false" aria-label="Slide 4" data-carousel-slide-to="3"></button>
-      <button type="button" class="w-3 h-3 rounded-full" aria-current="false" aria-label="Slide 5" data-carousel-slide-to="4"></button>
-  </div>
- 
-  <button type="button" class="absolute top-0 start-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none" data-carousel-prev>
-      <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/30 dark:bg-gray-800/30 group-hover:bg-white/50 dark:group-hover:bg-gray-800/60 group-focus:ring-4 group-focus:ring-white dark:group-focus:ring-gray-800/70 group-focus:outline-none">
-          <svg class="w-4 h-4 text-white dark:text-gray-800 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
-              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 1 1 5l4 4"/>
-          </svg>
-          <span class="sr-only">Previous</span>
-      </span>
-  </button>
-  <button type="button" class="absolute top-0 end-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none" data-carousel-next>
-      <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/30 dark:bg-gray-800/30 group-hover:bg-white/50 dark:group-hover:bg-gray-800/60 group-focus:ring-4 group-focus:ring-white dark:group-focus:ring-gray-800/70 group-focus:outline-none">
-          <svg class="w-4 h-4 text-white dark:text-gray-800 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
-              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 9 4-4-4-4"/>
-          </svg>
-          <span class="sr-only">Next</span>
-      </span>
-  </button>
+      <!-- Slide 3 -->
+      <div class="carousel-slide" data-index="2">
+        <img src="../pictures/sushi3.jpg" alt="Sushi Image 3" 
+             class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2">
+        <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-50">
+          <p class="text-xl md:text-2xl font-bold text-white fade-in delay-1">
+            Your Sushi Adventure Awaits!
+          </p>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Navigation Dots -->
+<div class="absolute z-30 flex space-x-3 transform -translate-x-1/2 bottom-5 left-1/2">
+  <button type="button" class="w-3 h-3 bg-yellow-500 rounded-full transition-colors duration-300" data-carousel-slide="0"></button>
+  <button type="button" class="w-3 h-3 bg-yellow-500 rounded-full transition-colors duration-300" data-carousel-slide="1"></button>
+  <button type="button" class="w-3 h-3 bg-yellow-500 rounded-full transition-colors duration-300" data-carousel-slide="2"></button>
 </div>
+
+  
+    <!-- Previous Button -->
+    <button class="carousel-button carousel-button-prev" aria-label="Previous">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+  
+    <!-- Next Button -->
+    <button class="carousel-button carousel-button-next" aria-label="Next">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
+  </div>
+    
 <br>
 <br>
 <div class="text-center mt-1">
   <span class="italic font-extrabold font-serif text-3xl text-yellow-500 relative underline-animation mb-3 md:text-3xl  lg:text-4xl xl:text-5xl">Best Sellers</span>
 </div>
+
+<!-- Slidable Button with Hide/Show Button -->
+<div id="slidable-button" class="fixed top-1/2 right-0 transform translate-x-full transition-all duration-500 ease-in-out">
+  <a href="profileInfo.html#report" id="slidable-button-link" class="bg-yellow-700 text-white py-3 px-6 rounded-l-full shadow-md hover:bg-yellow-600">
+    Got a Problem, Chat with Us
+  </a>
+
+  <!-- Toggle button to slide it back or show it again -->
+  <button id="toggle-button" class="bg-gray-500 text-white py-2 px-4 mt-2 rounded-md shadow-md hover:bg-gray-400">
+    Hide
+  </button>
+</div>
+
 <br>
 <div class="w-full glide-09 shadow-lg">
 

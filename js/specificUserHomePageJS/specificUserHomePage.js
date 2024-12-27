@@ -160,27 +160,83 @@ function toggleShoppingCart() {
       shoppingCart.classList.toggle("hidden");
       shoppingCart.classList.toggle("block");
   }
-
-  window.addEventListener('scroll', function() {
-
-var scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
-
-
-var viewportHeight = window.innerHeight;
-
-
-var threshold = viewportHeight / 1;
-
-
-if (scrollPosition > threshold) {
-  document.getElementById('footer').style.display = 'block';
-} else {
-  document.getElementById('footer').style.display = 'none';
-}
-});
 document.addEventListener('DOMContentLoaded', function() {
 const carousel = document.querySelector('[data-carousel="slide"]');
 if (carousel) {
   new Carousel(carousel);
 }
+});
+
+const slides = document.querySelectorAll('.carousel-slide');
+const dots = document.querySelectorAll('[data-carousel-slide]');
+const prevButton = document.querySelector('.carousel-button-prev');
+const nextButton = document.querySelector('.carousel-button-next');
+let currentSlide = 0;
+
+// Function to show the slide based on the current index
+function showSlide(index) {
+  slides.forEach((slide, i) => {
+    slide.classList.remove('active');
+    slide.style.display = i === index ? 'block' : 'none';
+    slide.offsetWidth; // Trigger reflow for the fade-in animation
+  });
+
+  slides[index].classList.add('active');
+
+  // Update the active state of the dots
+  dots.forEach(dot => dot.classList.remove('bg-white', 'bg-yellow-700')); // Remove previous active classes
+  dots[index].classList.add('bg-white');  // Set clicked dot to white
+}
+
+// Function to show the next slide
+function nextSlide() {
+  currentSlide = (currentSlide + 1) % slides.length;
+  showSlide(currentSlide);
+}
+
+// Function to show the previous slide
+function prevSlide() {
+  currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+  showSlide(currentSlide);
+}
+
+// Add event listeners to dots to switch to the respective slide
+dots.forEach((dot, index) => {
+  dot.addEventListener('click', () => {
+    currentSlide = index;
+    showSlide(currentSlide);
+  });
+});
+
+// Add event listeners to the previous and next buttons
+prevButton.addEventListener('click', prevSlide);
+nextButton.addEventListener('click', nextSlide);
+
+// Auto-slide every 5 seconds
+setInterval(nextSlide, 6000);
+
+// Initial call to show the first slide
+showSlide(currentSlide);
+
+// Toggle the visibility of the slidable button
+const slidableButton = document.getElementById('slidable-button');
+const toggleButton = document.getElementById('toggle-button');
+
+// Trigger the button to slide in when the page loads
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    slidableButton.classList.add('active'); // Slide in the button after the page loads
+  }, 1000); // Delay by 1 second after page load (adjust the timing as needed)
+});
+
+// When the toggle button is clicked, hide or show the slidable button
+toggleButton.addEventListener('click', () => {
+  // Toggle the "active" class to show or hide the slidable button
+  if (slidableButton.classList.contains('active')) {
+    slidableButton.classList.remove('active'); // Slide it back out
+    toggleButton.textContent = 'Show'; // Change text to "Show" when hidden
+  } else {
+    slidableButton.classList.add('active'); // Slide it back in
+    toggleButton.textContent = 'Hide'; // Change text to "Hide" when shown
+  }
 });
