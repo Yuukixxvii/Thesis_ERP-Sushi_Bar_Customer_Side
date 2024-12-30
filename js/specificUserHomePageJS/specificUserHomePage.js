@@ -240,3 +240,23 @@ toggleButton.addEventListener('click', () => {
     toggleButton.textContent = 'Hide'; // Change text to "Hide" when shown
   }
 });
+
+// Get the button
+const backToTopButton = document.getElementById('backToTop');
+
+// Show the button when scrolling down 100px from the top
+window.onscroll = function() {
+  if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
+    backToTopButton.style.display = "block"; // Show the button
+  } else {
+    backToTopButton.style.display = "none"; // Hide the button
+  }
+};
+
+// When the user clicks the button, scroll to the top
+backToTopButton.onclick = function() {
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth' // Smooth scroll
+  });
+};

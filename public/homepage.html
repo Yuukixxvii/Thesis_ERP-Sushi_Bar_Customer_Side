@@ -14,6 +14,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.4.1/glide.min.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.4.1/css/glide.core.min.css">
   <script src="../js/homePageJS/homePage.js"></script>
+  <link href="https://unpkg.com/swiper/swiper-bundle.min.css" rel="stylesheet">
    <link
       rel="icon"
       type="image/svg+xml"
@@ -135,6 +136,24 @@
     width: 1.25rem;
     height: 1.25rem;
   }
+}
+
+.swiper-wrapper {
+width: 100%;
+height: max-content !important;
+padding-bottom: 64px !important;
+-webkit-transition-timing-function: linear !important;
+transition-timing-function: linear !important;
+position: relative;
+}
+.swiper-pagination-bullet {
+  background-color: #111 !important; /* Tailwind yellow-600 */
+}
+.swiper-pagination-bullet:hover {
+  background-color: #f59e0b !important; /* Tailwind yellow-500 */
+}
+.swiper-pagination-bullet-active {
+  background-color: #d97706 !important; /* Tailwind yellow-700 */
 }
 </style>
 </head>
@@ -508,10 +527,215 @@
   </div>
 </form>
 <br>
+<h1 
+  x-data="{
+    startingAnimation: { opacity: 0, y: 50, rotation: '25deg' },
+    endingAnimation: { opacity: 1, y: 0, rotation: '0deg', stagger: 0.02, duration: 0.7, ease: 'back' },
+    addCNDScript: true,
+    splitCharactersIntoSpans(element) {
+        let text = element.innerHTML;
+        let modifiedHTML = [];
+        for (let i = 0; i < text.length; i++) {
+            let attributes = '';
+            if (text[i].trim()) { 
+                attributes = 'class=\'inline-block\''; 
+            }
+            modifiedHTML.push('<span ' + attributes + '>' + text[i] + '</span>');
+        }
+        element.innerHTML = modifiedHTML.join('');
+    },
+    addScriptToHead(url) {
+        let script = document.createElement('script');
+        script.src = url;
+        document.head.appendChild(script);
+    },
+    animateText() {
+        $el.classList.remove('invisible');
+        gsap.fromTo($el.children, this.startingAnimation, this.endingAnimation);
+    },
+    setupObserver() {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    this.animateText();
+                    observer.disconnect();
+                }
+            });
+        }, { threshold: 0.1 });
+        observer.observe($el);
+    }
+  }"
+  x-init="
+    splitCharactersIntoSpans($el);
+    if(addCNDScript) {
+        addScriptToHead('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.5/gsap.min.js');
+    }
+    const gsapCheckInterval = setInterval(() => {
+        if (typeof gsap !== 'undefined') {
+            setupObserver();
+            clearInterval(gsapCheckInterval);
+        }
+    }, 5);
+  "
+  class="invisible block pb-2 overflow-hidden text-center text-yellow-500 font-bold custom-font 
+    text-xl sm:text-2xl md:text-3xl lg:text-4xl"
+>
+  Here are Some of Our Menu
+</h1>
+<br>
+<div class="mx-auto max-w-screen-xl px-1 py-1 sm:px-6 sm:py-24 lg:max-w-7xl lg:px-8">
+  <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 xl:gap-8">
+    <!-- Maki Fiesta -->
+    <div class="group relative opacity-0 translate-y-10 transition-all duration-3000 ease-out reveal-on-scroll">
+      <img src="../pictures/Maki Fiesta/largeMaki.png" alt="Maki Fiesta" class="w-full rounded-md bg-green-500 object-cover group-hover:opacity-75 sm:h-64 lg:h-80">
+      <div>
+        <h3 class="text-sm mt-4 text-gray-700 text-center">
+          <p>Maki Fiesta</p>
+        </h3>
+      </div>
+      <p class="text-sm font-medium text-gray-900 text-center">700-1500 Pesos</p>
+    </div>
+
+    <!-- Pasta -->
+    <div class="group relative opacity-0 translate-y-10 transition-all duration-3000 ease-out reveal-on-scroll">
+      <img src="../pictures/Pasta/chapchae.png" alt="Pasta" class="w-full rounded-md bg-green-500 object-cover group-hover:opacity-75 sm:h-64 lg:h-80">
+      <div>
+        <h3 class="text-sm mt-4 text-gray-700 text-center">
+          <p>Pasta</p>
+        </h3>
+      </div>
+      <p class="text-sm font-medium text-gray-900 text-center">300-500 Pesos</p>
+    </div>
+
+    <!-- Sides & Desserts -->
+    <div class="group relative opacity-0 translate-y-10 transition-all duration-3000 ease-out reveal-on-scroll">
+      <img src="../pictures/Sides & Dessert/jappyChic.png" alt="Sides & Desserts" class="w-full rounded-md bg-green-500 object-cover group-hover:opacity-75 sm:h-64 lg:h-80">
+      <div>
+        <h3 class="text-sm mt-4 text-gray-700 text-center">
+          <p>Sides & Desserts</p>
+        </h3>
+      </div>
+      <p class="text-sm font-medium text-gray-900 text-center">300-800 Pesos</p>
+    </div>
+
+    <!-- Sushi Cake Shapes -->
+    <div class="group relative opacity-0 translate-y-10 transition-all duration-3000 ease-out reveal-on-scroll">
+      <img src="../pictures/Sushi Cake Shapes/sushiCHeart.png" alt="Sushi Cake Shapes" class="w-full rounded-md bg-green-500 object-cover group-hover:opacity-75 sm:h-64 lg:h-80">
+      <div>
+        <h3 class="text-sm mt-4 text-gray-700 text-center">
+          <p>Sushi Cake Shapes</p>
+        </h3>
+      </div>
+      <p class="text-sm font-medium text-gray-900 text-center">500-1000 Pesos</p>
+    </div>
+  </div>
+</div>
+
+<br>
+<h3 
+  x-data="{
+    startingAnimation: { opacity: 0 },
+    endingAnimation: { opacity: 1, stagger: 0.08, duration: 2.0, ease: 'power4.easeOut' },
+    addCNDScript: true,
+    splitCharactersIntoSpans(element) {
+        let text = element.innerHTML;
+        let modifiedHTML = [];
+        for (let i = 0; i < text.length; i++) {
+            let attributes = '';
+            if (text[i].trim()) { 
+                attributes = 'class=\'inline-block\''; 
+            }
+            modifiedHTML.push('<span ' + attributes + '>' + text[i] + '</span>');
+        }
+        element.innerHTML = modifiedHTML.join('');
+    },
+    addScriptToHead(url) {
+        let script = document.createElement('script');
+        script.src = url;
+        document.head.appendChild(script);
+    },
+    animateText() {
+        $el.classList.remove('invisible');
+        gsap.fromTo($el.children, this.startingAnimation, this.endingAnimation);
+    },
+    setupObserver() {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    this.animateText();
+                    observer.disconnect();
+                }
+            });
+        }, { threshold: 0.1 });
+        observer.observe($el);
+    }
+  }"
+  x-init="
+    splitCharactersIntoSpans($el);
+    if(addCNDScript) {
+        addScriptToHead('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.5/gsap.min.js');
+    }
+    const gsapCheckInterval = setInterval(() => {
+        if (typeof gsap !== 'undefined') {
+            setupObserver();
+            clearInterval(gsapCheckInterval);
+        }
+    }, 5);
+  "
+  class="invisible block pb-1 overflow-hidden text-center text-yellow-500 font-bold custom-font 
+    text-sm sm:text-base md:text-lg lg:text-xl"
+>
+  What are you craving today?
+</h3>
+<br>
+ <!-- Centered Swiper Container -->
+ <div class="mx-auto max-w-screen-md text-center relative opacity-0 translate-x-20 transition-all duration-2000 ease-out reveal-on-scroll">
+  <!-- Swiper -->
+  <div class="swiper centered-slide-carousel swiper-container relative">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide">
+        <div class="bg-green-500 rounded-2xl h-96 flex justify-center items-center">
+          <img src="../pictures/Maki Fiesta/largeMaki.png" alt="Image 1" class="w-auto h-full object-contain">
+        </div>
+      </div>
+      <div class="swiper-slide">
+        <div class="bg-green-500 rounded-2xl h-96 flex justify-center items-center">
+          <img src="../pictures/Sushi Cake Shapes/sushiCStar.png" alt="Image 2" class="w-auto h-full object-contain">
+        </div>
+      </div>
+      <div class="swiper-slide">
+        <div class="bg-green-500 rounded-2xl h-96 flex justify-center items-center">
+          <img src="../pictures/Pasta/chapchae.png" alt="Image 3" class="w-auto h-full object-contain">
+        </div>
+      </div>
+      <div class="swiper-slide">
+        <div class="bg-green-500 rounded-2xl h-96 flex justify-center items-center">
+          <img src="../pictures/Sashimi/10mixSushi.png" alt="Image 4" class="w-auto h-full object-contain">
+        </div>
+      </div>
+      <div class="swiper-slide">
+        <div class="bg-green-500 rounded-2xl h-96 flex justify-center items-center">
+          <img src="../pictures/Siomai/b10BeefSiomai.png" alt="Image 5" class="w-auto h-full object-contain">
+        </div>
+      </div>
+      <div class="swiper-slide">
+        <div class="bg-green-500 rounded-2xl h-96 flex justify-center items-center">
+          <img src="../pictures/Pure Cali Maki/largePureCali.png" alt="Image 6" class="w-auto h-full object-contain">
+        </div>
+      </div>
+    </div>
+    <!-- Swiper Pagination -->
+    <div class="swiper-pagination"></div>
+  </div>
+</div>
   <br>
   <div class="text-center">
     <a href="Menu.html#Pasta" class="text-2xl font-extrabold animation-name: fadeInUp font-serif custom-button">Explore Menu</a>
   </div>
+  <button class="fixed bottom-6 right-6 bg-yellow-500 text-white rounded-full p-4 shadow-lg hover:bg-yellow-400 transition duration-300 transform hover:scale-105" id="backToTop">
+  ↑
+</button>
+  <br>
   <!-- Footer -->
   <footer class="text-white bg-gray-300">
     <div class="pt-4 pb-4 text-sm border-t-2 border-yellow-600 bg-green-600">
@@ -745,6 +969,7 @@
       </div>
     </div>
   </footer>
+  <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
 <script>
   var glide09 = new Glide('.glide-09', {
       type: 'carousel',
@@ -820,8 +1045,85 @@ setInterval(nextSlide, 6000);
 // Initial call to show the first slide
 showSlide(currentSlide);
 </script>
+<script>
+  var swiper = new Swiper(".centered-slide-carousel", {
+    centeredSlides: true,
+    paginationClickable: true,
+    loop: true,
+    spaceBetween: 30,
+    slideToClickedSlide: true,
+    pagination: {
+      el: ".centered-slide-carousel .swiper-pagination",
+      clickable: true,
+      renderBullet: function (index, className) {
+        // Render bullets with yellow background by default and hover/active effects
+        return `<span class="${className} bg-yellow-300 hover:bg-yellow-500 active:bg-yellow-700 w-4 h-4 rounded-full transition-all duration-300"></span>`;
+      }
+    },
+    breakpoints: {
+      1920: {
+        slidesPerView: 4,
+        spaceBetween: 30
+      },
+      1028: {
+        slidesPerView: 2,
+        spaceBetween: 10
+      },
+      990: {
+        slidesPerView: 1,
+        spaceBetween: 0
+      }
+    }
+  });
+</script>
+<script>
+  // Initialize the Intersection Observer
+  const revealElements = document.querySelectorAll('.reveal-on-scroll');
+  const swiperContainer = document.querySelector('.reveal-on-scroll');
+  
+  const options = {
+    root: null, // Observing the entire viewport
+    threshold: 0.5 // Trigger when 50% of the element is visible
+  };
+
+  const observer = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        // Add animation classes when element comes into view
+        entry.target.classList.add('opacity-100', 'translate-y-0');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, options);
+
+  // Observe all elements
+  revealElements.forEach(element => {
+    observer.observe(element);
+    observer.observe(swiperContainer);
+  });
+</script>
+<script>
+  // Get the button
+const backToTopButton = document.getElementById('backToTop');
+
+// Show the button when scrolling down 100px from the top
+window.onscroll = function() {
+  if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
+    backToTopButton.style.display = "block"; // Show the button
+  } else {
+    backToTopButton.style.display = "none"; // Hide the button
+  }
+};
+
+// When the user clicks the button, scroll to the top
+backToTopButton.onclick = function() {
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth' // Smooth scroll
+  });
+};
+</script>
 <script type="module" src="../js/userLogin/login-event.js" defer></script>
 <script type="module" src="../js/check-auth.js"></script>
-
 </body>
 </html>
