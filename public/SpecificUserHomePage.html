@@ -518,7 +518,7 @@ position: relative;
 <br>
 <div class="mx-auto max-w-screen-xl px-1 py-1 sm:px-6 sm:py-24 lg:max-w-7xl lg:px-8">
   <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 xl:gap-8">
-    <!-- Maki Fiesta -->
+
     <div class="group relative opacity-0 translate-y-10 transition-all duration-3000 ease-out reveal-on-scroll">
       <img src="../pictures/Maki Fiesta/largeMaki.png" alt="Maki Fiesta" class="w-full rounded-md bg-green-500 object-cover group-hover:opacity-75 sm:h-64 lg:h-80">
       <div>
@@ -529,7 +529,7 @@ position: relative;
       <p class="text-sm font-medium text-gray-900 text-center">700-1500 Pesos</p>
     </div>
 
-    <!-- Pasta -->
+
     <div class="group relative opacity-0 translate-y-10 transition-all duration-3000 ease-out reveal-on-scroll">
       <img src="../pictures/Pasta/chapchae.png" alt="Pasta" class="w-full rounded-md bg-green-500 object-cover group-hover:opacity-75 sm:h-64 lg:h-80">
       <div>
@@ -540,7 +540,7 @@ position: relative;
       <p class="text-sm font-medium text-gray-900 text-center">300-500 Pesos</p>
     </div>
 
-    <!-- Sides & Desserts -->
+
     <div class="group relative opacity-0 translate-y-10 transition-all duration-3000 ease-out reveal-on-scroll">
       <img src="../pictures/Sides & Dessert/jappyChic.png" alt="Sides & Desserts" class="w-full rounded-md bg-green-500 object-cover group-hover:opacity-75 sm:h-64 lg:h-80">
       <div>
@@ -551,7 +551,7 @@ position: relative;
       <p class="text-sm font-medium text-gray-900 text-center">300-800 Pesos</p>
     </div>
 
-    <!-- Sushi Cake Shapes -->
+
     <div class="group relative opacity-0 translate-y-10 transition-all duration-3000 ease-out reveal-on-scroll">
       <img src="../pictures/Sushi Cake Shapes/sushiCHeart.png" alt="Sushi Cake Shapes" class="w-full rounded-md bg-green-500 object-cover group-hover:opacity-75 sm:h-64 lg:h-80">
       <div>
@@ -621,9 +621,9 @@ position: relative;
   What are you craving today?
 </h3>
 <br>
- <!-- Centered Swiper Container -->
+
  <div class="mx-auto max-w-screen-md text-center relative opacity-0 translate-x-20 transition-all duration-2000 ease-out reveal-on-scroll">
-  <!-- Swiper -->
+
   <div class="swiper centered-slide-carousel swiper-container relative">
     <div class="swiper-wrapper">
       <div class="swiper-slide">
@@ -657,7 +657,7 @@ position: relative;
         </div>
       </div>
     </div>
-    <!-- Swiper Pagination -->
+
     <div class="swiper-pagination"></div>
   </div>
 </div>
@@ -939,7 +939,7 @@ position: relative;
       el: ".centered-slide-carousel .swiper-pagination",
       clickable: true,
       renderBullet: function (index, className) {
-        // Render bullets with yellow background by default and hover/active effects
+    
         return `<span class="${className} bg-yellow-300 hover:bg-yellow-500 active:bg-yellow-700 w-4 h-4 rounded-full transition-all duration-300"></span>`;
       }
     },
@@ -960,26 +960,25 @@ position: relative;
   });
 </script>
 <script>
-  // Initialize the Intersection Observer
+  
   const revealElements = document.querySelectorAll('.reveal-on-scroll');
   const swiperContainer = document.querySelector('.reveal-on-scroll');
   
   const options = {
-    root: null, // Observing the entire viewport
-    threshold: 0.5 // Trigger when 50% of the element is visible
+    root: null, 
+    threshold: 0.5 
   };
 
   const observer = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        // Add animation classes when element comes into view
+  
         entry.target.classList.add('opacity-100', 'translate-y-0');
         observer.unobserve(entry.target);
       }
     });
   }, options);
 
-  // Observe all elements
   revealElements.forEach(element => {
     observer.observe(element);
     observer.observe(swiperContainer);

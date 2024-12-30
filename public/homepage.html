@@ -31,7 +31,7 @@
 <style>
   .spinner-border {
       border-top-color: transparent;
-      border-right-color: #fbbf24; /* Lazada-like color */
+      border-right-color: #fbbf24; 
       border-bottom-color: #fbbf24;
       border-left-color: #fbbf24;
   }
@@ -53,7 +53,7 @@
       display: none;
   }
   
-  /* Fade-in animation for the text */
+ 
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -64,7 +64,7 @@
 }
 
 .fade-in {
-  opacity: 0; /* Initially invisible */
+  opacity: 0; 
   animation: fade-in 2s ease-in-out forwards;
 }
 
@@ -87,11 +87,11 @@
 
 @media (max-width: 768px) {
   .text-xl {
-    font-size: 1.25rem; /* Adjust font size for smaller screens */
+    font-size: 1.25rem; 
   }
 }
 
-/* Buttons */
+
 .carousel-button {
   position: absolute;
   top: 50%;
@@ -109,7 +109,7 @@
 }
 
 .carousel-button:hover {
-  background-color: rgba(255, 193, 7, 0.7); /* Aesthetic yellow hover */
+  background-color: rgba(255, 193, 7, 0.7); 
 }
 
 .carousel-button svg {
@@ -147,13 +147,13 @@ transition-timing-function: linear !important;
 position: relative;
 }
 .swiper-pagination-bullet {
-  background-color: #111 !important; /* Tailwind yellow-600 */
+  background-color: #111 !important; 
 }
 .swiper-pagination-bullet:hover {
-  background-color: #f59e0b !important; /* Tailwind yellow-500 */
+  background-color: #f59e0b !important; 
 }
 .swiper-pagination-bullet-active {
-  background-color: #d97706 !important; /* Tailwind yellow-700 */
+  background-color: #d97706 !important;
 }
 </style>
 </head>
@@ -585,7 +585,7 @@ position: relative;
 <br>
 <div class="mx-auto max-w-screen-xl px-1 py-1 sm:px-6 sm:py-24 lg:max-w-7xl lg:px-8">
   <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 xl:gap-8">
-    <!-- Maki Fiesta -->
+
     <div class="group relative opacity-0 translate-y-10 transition-all duration-3000 ease-out reveal-on-scroll">
       <img src="../pictures/Maki Fiesta/largeMaki.png" alt="Maki Fiesta" class="w-full rounded-md bg-green-500 object-cover group-hover:opacity-75 sm:h-64 lg:h-80">
       <div>
@@ -596,7 +596,7 @@ position: relative;
       <p class="text-sm font-medium text-gray-900 text-center">700-1500 Pesos</p>
     </div>
 
-    <!-- Pasta -->
+
     <div class="group relative opacity-0 translate-y-10 transition-all duration-3000 ease-out reveal-on-scroll">
       <img src="../pictures/Pasta/chapchae.png" alt="Pasta" class="w-full rounded-md bg-green-500 object-cover group-hover:opacity-75 sm:h-64 lg:h-80">
       <div>
@@ -607,7 +607,6 @@ position: relative;
       <p class="text-sm font-medium text-gray-900 text-center">300-500 Pesos</p>
     </div>
 
-    <!-- Sides & Desserts -->
     <div class="group relative opacity-0 translate-y-10 transition-all duration-3000 ease-out reveal-on-scroll">
       <img src="../pictures/Sides & Dessert/jappyChic.png" alt="Sides & Desserts" class="w-full rounded-md bg-green-500 object-cover group-hover:opacity-75 sm:h-64 lg:h-80">
       <div>
@@ -618,7 +617,6 @@ position: relative;
       <p class="text-sm font-medium text-gray-900 text-center">300-800 Pesos</p>
     </div>
 
-    <!-- Sushi Cake Shapes -->
     <div class="group relative opacity-0 translate-y-10 transition-all duration-3000 ease-out reveal-on-scroll">
       <img src="../pictures/Sushi Cake Shapes/sushiCHeart.png" alt="Sushi Cake Shapes" class="w-full rounded-md bg-green-500 object-cover group-hover:opacity-75 sm:h-64 lg:h-80">
       <div>
@@ -688,9 +686,7 @@ position: relative;
   What are you craving today?
 </h3>
 <br>
- <!-- Centered Swiper Container -->
  <div class="mx-auto max-w-screen-md text-center relative opacity-0 translate-x-20 transition-all duration-2000 ease-out reveal-on-scroll">
-  <!-- Swiper -->
   <div class="swiper centered-slide-carousel swiper-container relative">
     <div class="swiper-wrapper">
       <div class="swiper-slide">
@@ -724,7 +720,6 @@ position: relative;
         </div>
       </div>
     </div>
-    <!-- Swiper Pagination -->
     <div class="swiper-pagination"></div>
   </div>
 </div>
@@ -1000,34 +995,31 @@ const prevButton = document.querySelector('.carousel-button-prev');
 const nextButton = document.querySelector('.carousel-button-next');
 let currentSlide = 0;
 
-// Function to show the slide based on the current index
 function showSlide(index) {
   slides.forEach((slide, i) => {
     slide.classList.remove('active');
     slide.style.display = i === index ? 'block' : 'none';
-    slide.offsetWidth; // Trigger reflow for the fade-in animation
+    slide.offsetWidth;
   });
 
   slides[index].classList.add('active');
 
-  // Update the active state of the dots
-  dots.forEach(dot => dot.classList.remove('bg-white', 'bg-yellow-700')); // Remove previous active classes
-  dots[index].classList.add('bg-white');  // Set clicked dot to white
+  dots.forEach(dot => dot.classList.remove('bg-white', 'bg-yellow-700')); 
+  dots[index].classList.add('bg-white');  
 }
 
-// Function to show the next slide
+
 function nextSlide() {
   currentSlide = (currentSlide + 1) % slides.length;
   showSlide(currentSlide);
 }
 
-// Function to show the previous slide
 function prevSlide() {
   currentSlide = (currentSlide - 1 + slides.length) % slides.length;
   showSlide(currentSlide);
 }
 
-// Add event listeners to dots to switch to the respective slide
+
 dots.forEach((dot, index) => {
   dot.addEventListener('click', () => {
     currentSlide = index;
@@ -1035,14 +1027,13 @@ dots.forEach((dot, index) => {
   });
 });
 
-// Add event listeners to the previous and next buttons
+
 prevButton.addEventListener('click', prevSlide);
 nextButton.addEventListener('click', nextSlide);
 
-// Auto-slide every 5 seconds
+
 setInterval(nextSlide, 6000);
 
-// Initial call to show the first slide
 showSlide(currentSlide);
 </script>
 <script>
@@ -1056,7 +1047,7 @@ showSlide(currentSlide);
       el: ".centered-slide-carousel .swiper-pagination",
       clickable: true,
       renderBullet: function (index, className) {
-        // Render bullets with yellow background by default and hover/active effects
+       
         return `<span class="${className} bg-yellow-300 hover:bg-yellow-500 active:bg-yellow-700 w-4 h-4 rounded-full transition-all duration-300"></span>`;
       }
     },
@@ -1077,49 +1068,47 @@ showSlide(currentSlide);
   });
 </script>
 <script>
-  // Initialize the Intersection Observer
+
   const revealElements = document.querySelectorAll('.reveal-on-scroll');
   const swiperContainer = document.querySelector('.reveal-on-scroll');
   
   const options = {
-    root: null, // Observing the entire viewport
-    threshold: 0.5 // Trigger when 50% of the element is visible
+    root: null, 
+    threshold: 0.5 
   };
 
   const observer = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        // Add animation classes when element comes into view
+
         entry.target.classList.add('opacity-100', 'translate-y-0');
         observer.unobserve(entry.target);
       }
     });
   }, options);
 
-  // Observe all elements
   revealElements.forEach(element => {
     observer.observe(element);
     observer.observe(swiperContainer);
   });
 </script>
 <script>
-  // Get the button
+
 const backToTopButton = document.getElementById('backToTop');
 
-// Show the button when scrolling down 100px from the top
+
 window.onscroll = function() {
   if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
-    backToTopButton.style.display = "block"; // Show the button
+    backToTopButton.style.display = "block"; 
   } else {
-    backToTopButton.style.display = "none"; // Hide the button
+    backToTopButton.style.display = "none"; 
   }
 };
 
-// When the user clicks the button, scroll to the top
 backToTopButton.onclick = function() {
   window.scrollTo({
     top: 0,
-    behavior: 'smooth' // Smooth scroll
+    behavior: 'smooth' 
   });
 };
 </script>
