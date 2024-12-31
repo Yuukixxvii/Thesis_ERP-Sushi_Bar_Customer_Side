@@ -9,6 +9,36 @@ const maxDate = maxDateObj.toISOString().split("T")[0]; // Format as YYYY-MM-DD
 const datepicker = flatpickr("#date-picker", {
   minDate: minDate,
   maxDate: maxDate,
+  enableTime: true,
+  minTime: "09:00",
+  maxTime: "17:00",
+  onChange: function (selectedDates, dateStr, instance) {
+    const selectedDate = new Date(selectedDates[0]);
+    const currentDate = new Date();
+
+    const currentHours = currentDate.getHours();
+    const currentMinutes = currentDate.getMinutes();
+
+    // If the time is past 5:00 PM, disable today's date
+    if (currentHours >= 17 && currentMinutes > 0) {
+      const nextDay = new Date(currentDate);
+      nextDay.setDate(currentDate.getDate() + 1);
+
+      // Disable the current date and set minDate to the next day
+      instance.set("minDate", nextDay);
+      instance.set("minTime", "09:00"); // Default start time for the next day
+      instance.set("maxTime", "17:00"); // Default end time for the next day
+    } else if (selectedDate.toDateString() === currentDate.toDateString()) {
+      // If it's today's date and before 5:00 PM, adjust the minTime to the current time
+      const formattedMinTime = `${currentHours}:${currentMinutes}`;
+      instance.set("minTime", formattedMinTime);
+      instance.set("maxTime", "17:00");
+    } else {
+      // For future dates, reset minTime and maxTime to default
+      instance.set("minTime", "09:00");
+      instance.set("maxTime", "17:00");
+    }
+  },
 });
 
 // Styling the date picker

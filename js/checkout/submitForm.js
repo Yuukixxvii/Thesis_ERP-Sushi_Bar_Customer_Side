@@ -1,6 +1,10 @@
+import { appCheck } from "../firebaseconfig.js";
+import { getToken } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app-check.js";
+import { getCurrentUserInfo } from "../getCurrentUserInfo.js";
+
 function submitForm() {
   const form = document.querySelector("form");
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     // Form fields
@@ -16,31 +20,25 @@ function submitForm() {
     // const pinAddress = document.getElementById("pinAddress").value;
     const coordinates = localStorage.getItem("coordinates");
 
-    const date = document.getElementById("date-picker").value;
-    const timeValue = document.getElementById("time").value;
+    const orderDateValue = document.getElementById("date-picker").value;
+
+    if (orderDateValue === "") {
+      // Trigger the modal if date is not selected
+      showModal("Missing Information", "Please select a date to proceed.");
+      return;
+    }
+    // Split the date-time string
+    // fullDate: "2025-01-01", time: "3:00", period: "PM"
+    const [date, rawTime] = orderDateValue.split(" ");
+    const time = formatTimeTo12Hour(rawTime);
+
     const landmark = document.getElementById("landmark").value;
-    const time = formatTimeTo12Hour(timeValue);
 
     const pickupCheckbox = document.getElementById("pickupCheckbox");
     const deliveryCheckbox = document.getElementById("deliveryCheckbox");
     const useOtherAddressCheckbox = document.getElementById("useOtherAddress");
 
     let selectedOption = "";
-
-    if (date === "") {
-      // Trigger the modal if date is not selected
-      showModal("Missing Information", "Please select a date to proceed.");
-      return;
-    }
-
-    if (!coordinates) {
-      // Trigger the modal if coordinates is not selected
-      showModal(
-        "Missing Information",
-        "Please press the pin location button to proceed."
-      );
-      return;
-    }
 
     if (pickupCheckbox.checked) {
       selectedOption = pickupCheckbox.value;
@@ -72,7 +70,22 @@ function submitForm() {
 
     let addressToUse = fullAddress;
 
-    fetch("/createCheckoutSession", {
+    let appCheckTokenResponse;
+
+    try {
+      appCheckTokenResponse = await getToken(
+        appCheck,
+        /* forceRefresh= */ false
+      );
+    } catch (err) {
+      // Handle any errors if the token was not retrieved.
+      console.log(err);
+      return;
+    }
+
+    const user = await getCurrentUserInfo();
+
+    await fetch("/createCheckoutSession", {
       method: "POST",
       body: JSON.stringify({
         firstName,
@@ -90,6 +103,8 @@ function submitForm() {
       }),
       headers: {
         "Content-Type": "application/json",
+        Authorization: `Bearer ${user.accessToken}`,
+        "X-Firebase-AppCheck": appCheckTokenResponse.token,
       },
     })
       .then((response) => response.json())
@@ -108,6 +123,7 @@ function submitForm() {
       })
       .catch((error) => {
         console.log(error);
+        return showModal("Error! Something went wrong!", error.message);
       });
   });
 }

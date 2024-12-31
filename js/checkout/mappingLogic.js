@@ -20,7 +20,7 @@ import {
   onAuthStateChanged,
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import { db, auth } from "../firebaseconfig.js";
-
+import { getCurrentUserInfo } from "../getCurrentUserInfo.js";
 import { addressOptionEventListenerSelect } from "./addressOptionEventListenerSelect.js";
 
 let grynWasabiSushiBarLocations = [];
@@ -339,32 +339,34 @@ document.addEventListener("DOMContentLoaded", function () {
   updateTotal();
 });
 
-// Function to restrict past dates and times
-function restrictPastDatesAndTimes() {
-  const datePickers = document.querySelectorAll('input[type="date"]');
-  const timePickers = document.querySelectorAll('input[type="time"]');
+// Function to format date and time
+function formatDateTime(rawDateTime) {
+  const [date, time] = rawDateTime.split(" "); // Split into date and time
+  const [hour, minute] = time.split(":").map(Number); // Extract hour and minute
 
-  datePickers.forEach((datePicker) => {
-    datePicker.addEventListener("input", function () {
-      const selectedDate = new Date(this.value);
-      const today = new Date();
-      if (selectedDate < today.setHours(0, 0, 0, 0)) {
-        alert("Past dates cannot be selected.");
-        this.value = "";
-      }
-    });
-  });
+  const period = hour >= 12 ? "PM" : "AM"; // Determine AM or PM
+  const adjustedHour = hour % 12 || 12; // Convert 24-hour to 12-hour format
+  const formattedMinute = minute.toString().padStart(2, "0"); // Ensure 2-digit minute
 
-  timePickers.forEach((timePicker) => {
-    timePicker.addEventListener("input", function () {
-      const selectedTime = this.value;
-      if (selectedTime < "09:00" || selectedTime > "17:00") {
-        this.value = "";
-      }
-    });
-  });
+  return `${date} ${adjustedHour}:${formattedMinute} ${period}`; // Combine into desired format
 }
 
-restrictPastDatesAndTimes();
+// Function to restrict past dates and times
+// TODO: DELETE IF NOT NEEDED, KEPT TEMPORARILY FOR DATE TESTING
+// function restrictPastDatesAndTimes() {
+//   const datePicker = document.getElementById("date-picker");
+//   const timePickers = document.querySelectorAll('input[type="time"]');
+
+//   timePickers.forEach((timePicker) => {
+//     timePicker.addEventListener("input", function () {
+//       const selectedTime = this.value;
+//       if (selectedTime < "09:00" || selectedTime > "17:00") {
+//         this.value = "";
+//       }
+//     });
+//   });
+// }
+
+// restrictPastDatesAndTimes();
 
 export { grynWasabiSushiBarLocations, map };

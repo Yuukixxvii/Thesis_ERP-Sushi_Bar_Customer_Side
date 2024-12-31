@@ -7,8 +7,11 @@ const PORT = process.env.PORT || 8080;
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-
+// middleware
 const { verifyToken } = require("./middleware/verifyIdToken.js");
+const {
+  appCheckVerification,
+} = require("./middleware/appCheckVerification.js");
 
 // load CRON jobs here
 require("./moveDeliveredOrdersToReceived.js");
@@ -19,29 +22,54 @@ require("./moveDeliveredOrdersToReceived.js");
 const {
   router: createCheckoutSession,
 } = require("./processPayment/checkoutSession");
-app.use("/createCheckoutSession", createCheckoutSession);
+app.use(
+  "/createCheckoutSession",
+  appCheckVerification,
+  verifyToken,
+  createCheckoutSession
+);
 
 // cod transaction
 const manageCODTransaction = require("./processPayment/processCOD");
-app.use("/processCOD", manageCODTransaction);
+app.use("/processCOD", appCheckVerification, verifyToken, manageCODTransaction);
 
 // get payment id
 const getPaymentIntent = require("./processPayment/checkPaymentIntent");
-app.use("/getPaymentIntent", getPaymentIntent);
+app.use(
+  "/getPaymentIntent",
+  appCheckVerification,
+  verifyToken,
+  getPaymentIntent
+);
 
 // create user
 const createUsers = require("./createUser/createUser");
 app.use("/createUser", createUsers);
 // handle google sign in
 const googleSignInCustomer = require("./createUser/googleSignInCustomer.js");
-app.use("/googleSignInCustomer", verifyToken, googleSignInCustomer);
+app.use(
+  "/googleSignInCustomer",
+  appCheckVerification,
+  verifyToken,
+  googleSignInCustomer
+);
 
 // update phone number customer
 const editUserPhoneNumber = require("./createUser/editUserPhoneDb.js");
-app.use("/editUserPhoneNumber", verifyToken, editUserPhoneNumber);
+app.use(
+  "/editUserPhoneNumber",
+  appCheckVerification,
+  verifyToken,
+  editUserPhoneNumber
+);
 // update username customer
 const editCustomerUsername = require("./createUser/editCustomerUsername.js");
-app.use("/editCustomerUsername", verifyToken, editCustomerUsername);
+app.use(
+  "/editCustomerUsername",
+  appCheckVerification,
+  verifyToken,
+  editCustomerUsername
+);
 
 // update email security routers
 const requestEmailOTP = require("./createUser/requestEmailOTP.js");
@@ -52,15 +80,30 @@ app.use("/verifyEmailOTP", verifyEmailOTP);
 
 // update email customer
 const editCustomerEmail = require("./createUser/editCustomerEmail.js");
-app.use("/editCustomerEmail", verifyToken, editCustomerEmail);
+app.use(
+  "/editCustomerEmail",
+  appCheckVerification,
+  verifyToken,
+  editCustomerEmail
+);
 
 // add new address
 const addNewCustomerAddress = require("./createUser/addNewCustomerAddress.js");
-app.use("/addNewCustomerAddress", verifyToken, addNewCustomerAddress);
+app.use(
+  "/addNewCustomerAddress",
+  appCheckVerification,
+  verifyToken,
+  addNewCustomerAddress
+);
 
 // update address customer
 const editCustomerAddress = require("./createUser/editCustomerAddress.js");
-app.use("/editCustomerAddress", verifyToken, editCustomerAddress);
+app.use(
+  "/editCustomerAddress",
+  appCheckVerification,
+  verifyToken,
+  editCustomerAddress
+);
 
 // combobox for address
 const getListOfAddresses = require("./combobox/getListOfAddresses.js");
@@ -71,22 +114,33 @@ app.use("/getAddressLatLng", getAddressLatLng);
 
 // log customer action for orders
 const cancelOrder = require("./customerActionsToBeLogged/cancelOrders.js");
-app.use("/cancelOrder", cancelOrder);
+app.use("/cancelOrder", appCheckVerification, verifyToken, cancelOrder);
 
 // ticket actions
 const addTicket = require("./ticketReportFunctions/addCustomerTicket.js");
-app.use("/addCustomerTicket", verifyToken, addTicket);
+app.use("/addCustomerTicket", appCheckVerification, verifyToken, addTicket);
 
 const sendNewMessage = require("./ticketReportFunctions/sendNewMessageToConversation.js");
-app.use("/sendNewMessage", verifyToken, sendNewMessage);
+app.use("/sendNewMessage", appCheckVerification, verifyToken, sendNewMessage);
 
 // Job application
 const submitJobApplication = require("./submitJobApplication/submitJobApplication.js");
-app.use("/submitJobApplication", verifyToken, submitJobApplication);
+app.use(
+  "/submitJobApplication",
+  appCheckVerification,
+  verifyToken,
+  submitJobApplication
+);
 
 // migrate order to received orders
 const migrateToReceivedOrders = require("./migrateToReceivedOrders/migrateToReceivedOrders.js");
-app.use("/migrateToReceivedOrders", verifyToken, migrateToReceivedOrders);
+
+app.use(
+  "/migrateToReceivedOrders",
+  appCheckVerification,
+  verifyToken,
+  migrateToReceivedOrders
+);
 
 // Serve static files
 app.use("/", express.static(path.join(__dirname, "..")));
@@ -99,6 +153,17 @@ app.use(
   express.static(path.join(__dirname, "..", "node_modules"))
 );
 app.use(express.static(path.join(__dirname, "..", "public")));
+
+// Serve environment variables to the client
+app.get("/env.js", (req, res) => {
+  res.setHeader("Content-Type", "application/javascript");
+  res.send(`
+    window.ENV = {
+      VITE_APPCHECK_FIREBASE_SECRET_KEY: "${process.env.VITE_APPCHECK_FIREBASE_SECRET_KEY}",
+      NODE_ENV: "${process.env.NODE_ENV}"
+    };
+  `);
+});
 
 // Default route
 app.get("*", (req, res) => {

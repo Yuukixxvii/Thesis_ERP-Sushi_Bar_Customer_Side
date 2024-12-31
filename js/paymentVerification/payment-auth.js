@@ -20,9 +20,10 @@ import {
   signOut,
   sendPasswordResetEmail,
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import { db, auth } from "../firebaseconfig.js";
+import { db, auth, appCheck } from "../firebaseconfig.js";
+import { getToken } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app-check.js";
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
   const paymentIntentID = localStorage.getItem("paymentIntentID");
   const cartItemsJSON = localStorage.getItem("cartItems");
   const fullAddress = localStorage.getItem("fullAddress");
@@ -170,8 +171,28 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   if (paymentIntentID) {
+    let appCheckTokenResponse;
+
+    try {
+      appCheckTokenResponse = await getToken(
+        appCheck,
+        /* forceRefresh= */ false
+      );
+    } catch (err) {
+      // Handle any errors if the token was not retrieved.
+      console.log(err);
+      return;
+    }
+
     onAuthStateChanged(auth, (user) => {
-      fetch(`/getPaymentIntent/${paymentIntentID}`)
+      fetch(`/getPaymentIntent/${paymentIntentID}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${user.accessToken}`,
+          "X-Firebase-AppCheck": appCheckTokenResponse.token,
+        },
+      })
         .then((response) => response.json())
         .then((response) => {
           // Convert date and time strings into a single JavaScript Date object

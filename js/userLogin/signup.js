@@ -1,6 +1,8 @@
 import { fetchRequestComponent } from "../fetchRequestComponent.js";
 import { showModal } from "../showModal.js";
 import { openOTPEmailSignupModal } from "./openOTPEmailSignupModal.js";
+import { appCheck } from "./firebaseconfig.js";
+import { getToken } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app-check.js";
 
 async function customerSignup() {
   const firstName = document.getElementById("firstName").value;
@@ -30,6 +32,19 @@ async function customerSignup() {
     // Wait until the OTP is successfully verified
     const isSuccessful = await openOTPEmailSignupModal(email);
 
+    let appCheckTokenResponse;
+
+    try {
+      appCheckTokenResponse = await getToken(
+        appCheck,
+        /* forceRefresh= */ false
+      );
+    } catch (err) {
+      // Handle any errors if the token was not retrieved.
+      console.log(err);
+      return;
+    }
+
     if (isSuccessful) {
       const createUserResponse = await fetch("/createUser", {
         method: "POST",
@@ -41,6 +56,8 @@ async function customerSignup() {
         }),
         headers: {
           "Content-Type": "application/json",
+          "X-Firebase-AppCheck": appCheckTokenResponse.token,
+          Authorization: `Bearer ${user.accessToken}`,
         },
       });
 
@@ -58,7 +75,7 @@ async function customerSignup() {
     }
   } catch (error) {
     console.error("Error creating account:", error);
-    showModal(`Error creating account! ${error.message}`, "error");
+    return showModal(`Error creating account! ${error.message}`, "error");
   }
 }
 

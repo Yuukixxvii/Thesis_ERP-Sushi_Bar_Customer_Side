@@ -1,14 +1,28 @@
 import { fetchOrderHistory } from "./fetchOrderHistory.js";
 import { auth } from "../../firebaseconfig.js";
+import { appCheck } from "./firebaseconfig.js";
+import { getToken } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app-check.js";
 
 export async function markOrderAsCancelled(orderId, user) {
   const userDetails = auth.currentUser;
+
+  let appCheckTokenResponse;
+
+  try {
+    appCheckTokenResponse = await getToken(appCheck, /* forceRefresh= */ false);
+  } catch (err) {
+    // Handle any errors if the token was not retrieved.
+    console.log(err);
+    return;
+  }
 
   try {
     const response = await fetch("/cancelOrder", {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
+        "X-Firebase-AppCheck": appCheckTokenResponse.token,
+        Authorization: `Bearer ${user.accessToken}`,
       },
       body: JSON.stringify({
         orderId,
@@ -30,7 +44,9 @@ export async function markOrderAsCancelled(orderId, user) {
     fetchOrderHistory(userDetails.uid, user);
   } catch (error) {
     console.error("Error cancelling order:", error);
-    showModal("An error occurred while cancelling the order. Please try again.");
+    return showModal(
+      "An error occurred while cancelling the order. Please try again."
+    );
   }
 }
 
@@ -45,7 +61,8 @@ function showModal(message) {
   // Create modal container
   const modalContainer = document.createElement("div");
   modalContainer.id = "dynamic-modal-container";
-  modalContainer.className = "fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50";
+  modalContainer.className =
+    "fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50";
 
   // Create modal content
   const modalContent = document.createElement("div");
@@ -58,7 +75,8 @@ function showModal(message) {
 
   // Create button
   const closeButton = document.createElement("button");
-  closeButton.className = "bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600";
+  closeButton.className =
+    "bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600";
   closeButton.textContent = "OK";
 
   // Close modal on button click

@@ -1,4 +1,7 @@
+import { appCheck } from "../firebaseconfig.js";
 import { formatTimeTo12Hour } from "./submitForm.js";
+import { getToken } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app-check.js";
+import { getCurrentUserInfo } from "../getCurrentUserInfo.js";
 
 // Reusable Modal Function
 const showModal = (title, message) => {
@@ -32,7 +35,7 @@ const showModal = (title, message) => {
 // Main Function
 function submitFormCOD() {
   const form = document.querySelector("form");
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     // Full total of order
@@ -65,10 +68,19 @@ function submitFormCOD() {
     const region = document.getElementById("region").value;
     const fullAddress = `${streetAddress}, ${barangay}, ${townCity}, ${region}`;
     // const pinAddress = document.getElementById("pinAddress").value;
-    const date = document.getElementById("date-picker").value;
-    const timeValue = document.getElementById("time").value;
+    const orderDateValue = document.getElementById("date-picker").value;
+
+    if (orderDateValue === "") {
+      // Trigger the modal if date is not selected
+      showModal("Missing Information", "Please select a date to proceed.");
+      return;
+    }
+
+    // Split the date-time string
+    // fullDate: "2025-01-01", time: "3:00", period: "PM"
+    const [date, rawTime] = orderDateValue.split(" ");
+    const time = formatTimeTo12Hour(rawTime);
     const landmark = document.getElementById("landmark").value;
-    const time = formatTimeTo12Hour(timeValue);
     const deliveryCheckbox = document.getElementById("deliveryCheckbox");
     let selectedOption = deliveryCheckbox.checked ? deliveryCheckbox.value : "";
 
@@ -81,7 +93,22 @@ function submitFormCOD() {
     const cartItemsJSON = localStorage.getItem("cartItems");
     const cartItemsConverted = JSON.parse(cartItemsJSON);
 
-    fetch("/processCOD", {
+    let appCheckTokenResponse;
+
+    try {
+      appCheckTokenResponse = await getToken(
+        appCheck,
+        /* forceRefresh= */ false
+      );
+    } catch (err) {
+      // Handle any errors if the token was not retrieved.
+      console.log(err);
+      return;
+    }
+
+    const user = await getCurrentUserInfo();
+
+    await fetch("/processCOD", {
       method: "POST",
       body: JSON.stringify({
         firstName,
@@ -101,6 +128,8 @@ function submitFormCOD() {
       }),
       headers: {
         "Content-Type": "application/json",
+        Authorization: `Bearer ${user.accessToken}`,
+        "X-Firebase-AppCheck": appCheckTokenResponse.token,
       },
     })
       .then((response) => response.json())
@@ -134,6 +163,7 @@ function submitFormCOD() {
       })
       .catch((error) => {
         console.log(error);
+        return showModal("Error! Something went wrong!", error.message);
       });
   });
 }

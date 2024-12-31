@@ -136,6 +136,7 @@ onAuthStateChanged(auth, (user) => {
   if (user) {
     fetchCustomerData(user);
   } else {
+    console.log(user);
     console.log("User is not logged in");
   }
 });
