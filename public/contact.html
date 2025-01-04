@@ -4,9 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact Us</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.4.2/cdn.min.js" defer></script>   
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet">
     <link href="../css/output.css" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.4.2/cdn.min.js" defer></script>
@@ -15,9 +13,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.0.2/glide.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.4.1/glide.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.4.1/css/glide.core.min.css">
-    <script src="../tailwind.config.js"></script>
-    <script src="../js/franchiseJS/franchise.js"></script>
-    <script src="../js/homePageJS/toggle.js"></script>
+     <script src="../js/homePageJS/toggle.js"></script>
      <link
       rel="icon"
       type="image/svg+xml"
@@ -459,7 +455,7 @@
     <div class="text-white container px-8 mx-auto">
       <div class="grid grid-cols-4 gap-6 md:grid-cols-8 lg:grid-cols-12">
         <div class="col-span-2 md:col-span-4 lg:col-span-6">
-          © 2024 Gryn Wasabi Sushi Bar. All rights reserved.
+          © <script>document.write(new Date().getFullYear());</script>  Gryn Wasabi Sushi Bar. All rights reserved.
         </div>
         <nav
           aria-labelledby="footer-social-links-dark"
@@ -574,7 +570,7 @@
   </div>
 </footer>
   <script src="/env.js"></script>
+  <script type="module" src="../js/initializeCartItemCount.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.5.1/dist/cdn.min.js" defer></script>
-    <script type="module" src="../js/addToCart/noItemToCartModal.js"></script>
 </body>
 </html>

@@ -18,6 +18,29 @@ require("./moveDeliveredOrdersToReceived.js");
 
 // Import routes
 
+// cart functions
+const addToCart = require("./cartFunctionality/addToCart.js");
+app.use("/addToCart", appCheckVerification, verifyToken, addToCart);
+
+const updateCartQuantity = require("./cartFunctionality/updateCartQuantity.js");
+app.use(
+  "/updateCartQuantity",
+  appCheckVerification,
+  verifyToken,
+  updateCartQuantity
+);
+
+const removeCartItem = require("./cartFunctionality/removeCartItem.js");
+app.use("/removeCartItem", appCheckVerification, verifyToken, removeCartItem);
+
+const buyNowCartAction = require("./cartFunctionality/buyNowCartAction.js");
+app.use(
+  "/buyNowCartAction",
+  appCheckVerification,
+  verifyToken,
+  buyNowCartAction
+);
+
 // checkout session
 const {
   router: createCheckoutSession,

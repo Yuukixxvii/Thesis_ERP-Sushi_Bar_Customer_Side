@@ -6,9 +6,9 @@
     <title>Gryn Wasabi Menu</title>
     <!-- Tailwind CSS -->
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css">
+ 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.4.2/cdn.min.js" defer></script>   
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css">
+ 
     <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet">
     <link href="../css/output.css" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.4.2/cdn.min.js" defer></script>
@@ -201,7 +201,7 @@
             <p id="modal-description" class="text-gray-700 whitespace-pre-line"></p>
         </div>
     </div>
-</div>                       
+</div>
 
 <!-- Product Overview Modal -->
 <div id="product-overview-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 hidden">
@@ -496,7 +496,7 @@
       <div class="text-white container px-8 mx-auto">
         <div class="grid grid-cols-4 gap-6 md:grid-cols-8 lg:grid-cols-12">
           <div class="col-span-2 md:col-span-4 lg:col-span-6">
-            © 2024 Gryn Wasabi Sushi Bar. All rights reserved.
+             © <script>document.write(new Date().getFullYear());</script>  Gryn Wasabi Sushi Bar. All rights reserved.
           </div>
           <nav
             aria-labelledby="footer-social-links-dark"
@@ -613,7 +613,7 @@
    <script src="/env.js"></script>
   <script type="module">
   // Listen for Firestore's dynamic content rendering
-  import { generateListItems } from "../js/generateMenu/generateMenu.js"
+  import { generateListItems } from "../js/generateMenu/helpers/generateListItems.js"
   document.addEventListener("DOMContentLoaded", () => {
     // Get the hash from the URL (e.g., #Promos)
     const hash = window.location.hash.substring(1); // Remove the '#' to get the category name
@@ -637,26 +637,6 @@
 </script>
 
 <script>
-// Function to show the success notification
-function showSuccessNotif(message) {
-    var notif = document.getElementById('successNotif');
-    var notifText = document.getElementById('successText');
-
-    // Set the notification message
-    notifText.innerText = message;
-
-    // Show the notification
-    notif.classList.remove('hidden', 'opacity-0');
-    notif.classList.add('opacity-100');
-
-    // Hide the notification after 3 seconds
-    setTimeout(function() {
-        notif.classList.add('opacity-0');
-        setTimeout(function() {
-            notif.classList.add('hidden');
-        }, 300); // Match this duration with the transition duration
-    }, 1000);
-}
 
 // Example usage
 // Trigger the refresh modal before showing the add-to-cart notification
@@ -677,14 +657,8 @@ function closeModal() {
 
 // Event listener for closing the modal
 closeModalButton.addEventListener('click', closeModal);
-
-// Example of opening the modal (you can adjust this to trigger based on your needs)
-// document.querySelector('YOUR_TRIGGER_SELECTOR').addEventListener('click', openModal);
-
-
 </script>
 <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.4.2/dist/cdn.min.js" defer></script>               
-<script src="../js/addToCart/cartFunctions.js" defer></script>
 <script type="module" src="../js/generateMenu/generateMenu.js"></script>
 <script type="module" src="../js/generateMenu/generateCategory.js"></script>
 </body>

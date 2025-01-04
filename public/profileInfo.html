@@ -6,9 +6,9 @@
     <title>Manage User Account</title>
     <!-- Tailwind CSS -->
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css">
+ 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.4.2/cdn.min.js" defer></script>   
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css">
+ 
     <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet">
     <link href="../css/output.css" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.4.2/cdn.min.js" defer></script>
@@ -17,12 +17,11 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.0.2/glide.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.4.1/glide.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.4.1/css/glide.core.min.css">
-    <script src="../js/franchiseJS/franchise.js"></script>
-    <script src="../js/homePageJS/toggle.js"></script>
+     <script src="../js/homePageJS/toggle.js"></script>
     <script type="module" src="../js/ProfileInfo/accounts.js"></script>
     <script type="module" src="../js/ProfileInfo/orderHistory.js"></script>
     <script type="module" src="../js/check-auth.js" defer></script>
-    <script type="module" src="../js/addToCart/noItemToCartModal.js"></script>
+    <script type="module" src="../js/initializeCartItemCount.js"></script>
      <link
       rel="icon"
       type="image/svg+xml"
@@ -805,7 +804,7 @@
     <!-- END OF NEW ADDRESS HJERE -->
 <dialog id="my_modal_1" class="modal">
   <div class="modal-box">
-    <h3 class="text-lg font-bold">Input your otp here!</h3>
+    <h3 class="text-lg font-bold">Input your email otp here!</h3>
     <div class="modal-action">
       <form method="dialog">
         <!-- if there is a button in form, it will close the modal -->
@@ -835,7 +834,7 @@
             <input type="text" maxlength="1" data-focus-input-init data-focus-input-prev="code-5" id="code-6" class="block w-9 h-9 py-3 text-sm font-extrabold text-center text-gray-900 bg-white border border-gray-300 rounded-lg focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" required />
         </div>
     </div>
-    <p id="helper-text-explanation" class="mt-2 text-sm text-gray-500 dark:text-gray-400">Please introduce the 6 digit code we sent via sms.</p>
+    <p id="helper-text-explanation" class="mt-2 text-sm text-gray-500 dark:text-gray-400">Please introduce the 6 digit code we sent via email.</p>
     <input type="submit" id="submitOTPCode" class="block w-full py-3 mt-1 bg-blue-700 text-white rounded text-center hover:bg-blue-800 cursor-pointer" value="Confirm" />
     <p id="helper-text-error" class="mt-2 text-sm text-red-500"></p>
 
@@ -894,7 +893,8 @@
                   type="text"
                   id="customerFullName"
                   class="block w-full mt-1 border-gray-300 rounded-md shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
-                
+                  readonly
+                  disabled
                   placeholder="Enter your name"
                 />
               </label>
@@ -903,8 +903,10 @@
                 <input
                   name="email"
                   type="email"
-                  id="ticketEmailAddress"                
+                  id="ticketEmailAddress"
                   class="block w-full mt-1 border-gray-300 rounded-md shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+                  readonly
+                  disabled
                   placeholder="youremail@gmail.com"
                 />
               </label>
@@ -1238,9 +1240,9 @@
       >
         <div class="text-white container px-8 mx-auto">
           <div class="grid grid-cols-4 gap-6 md:grid-cols-8 lg:grid-cols-12">
-            <div class="col-span-2 md:col-span-4 lg:col-span-6">
-              © 2024 Gryn Wasabi Sushi Bar. All rights reserved.
-            </div>
+             <div class="col-span-2 md:col-span-4 lg:col-span-6">
+          © <script>document.write(new Date().getFullYear());</script>  Gryn Wasabi Sushi Bar. All rights reserved.
+        </div>
             <nav
               aria-labelledby="footer-social-links-dark"
               class="col-span-2 text-right md:col-span-4 lg:col-span-6"

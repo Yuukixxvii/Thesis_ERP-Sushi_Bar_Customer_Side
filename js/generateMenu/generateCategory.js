@@ -1,9 +1,9 @@
-import { generateListItems } from "./generateMenu.js"; // Adjust the path accordingly
 import {
   collection,
   onSnapshot,
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import { db } from "../firebaseconfig.js";
+import { generateListItems } from "./helpers/generateListItems.js";
 
 const categoriesRef = collection(db, "category");
 

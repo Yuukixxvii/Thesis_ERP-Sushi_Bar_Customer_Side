@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css">
+ 
     <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet">
     <link href="../css/output.css" rel="stylesheet">
     <link href="../css/allCSS/checkout.css" rel="stylesheet">
@@ -123,19 +123,19 @@
                             <!-- First Name Field -->
                             <div class="gird gird-cols-1 gap-4">
                                 <label for="firstName" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white">First Name</label>
-                                <input type="text" id="firstName" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500" placeholder="Bonnie Green" required/>
+                                <input type="text" id="firstName" readonly disabled class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500" placeholder="Bonnie Green" required/>
                             </div>
                         
                             <!-- Last Name Field -->
                             <div class="gird gird-cols-1 gap-4">
                                 <label for="lastName" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white">Last Name</label>
-                                <input type="text" id="lastName" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500" placeholder="Green" required />
+                                <input type="text" id="lastName" readonly disabled class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500" placeholder="Green" required />
                             </div>
                         
                             <!-- Email Field -->
                             <div class="gird gird-cols-1 gap-4">
                                 <label for="email" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white">Email*</label>
-                                <input type="email" id="email" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500" placeholder="name@flowbite.com" required />
+                                <input type="email" id="email" readonly disabled class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500" placeholder="name@flowbite.com" required />
                             </div>
                         
                             <!-- Phone Number Field -->
@@ -192,7 +192,7 @@
                                 <label class="cursor-pointer label ">
                                     <span class="label-text mr-1 font-extrabold font-serif text-black">Pickup</span>
                                     <input type="checkbox" id="pickupCheckbox" class="checkbox checkbox-accent " value="Pickup" />
-                                    <span class="label-text mr-1 font-extrabold font-serif text-black">Delivery (Online Pay)</span>
+                                    <span class="label-text mr-1 font-extrabold font-serif text-black">Delivery (Pay Online)</span>
                                     <input type="checkbox" id="deliveryCheckbox" class="checkbox checkbox-accent" value="Delivery" />
                                 </label>
                             </div>
@@ -387,9 +387,9 @@
       >
         <div class="text-white container px-8 mx-auto">
           <div class="grid grid-cols-4 gap-6 md:grid-cols-8 lg:grid-cols-12">
-            <div class="col-span-2 md:col-span-4 lg:col-span-6">
-              © 2024 Gryn Wasabi Sushi Bar. All rights reserved.
-            </div>
+             <div class="col-span-2 md:col-span-4 lg:col-span-6">
+          © <script>document.write(new Date().getFullYear());</script>  Gryn Wasabi Sushi Bar. All rights reserved.
+        </div>
             <nav
               aria-labelledby="footer-social-links-dark"
               class="col-span-2 text-right md:col-span-4 lg:col-span-6"
@@ -514,6 +514,8 @@
         import { geoCodeAddress } from '../js/checkout/mapRelatedFunctions/geoCodeAddress.js'
         import { setNearestBranch } from '../js/checkout/mapRelatedFunctions/setNearestBranch.js'
         import { reverseGeocode } from '../js/checkout/mapRelatedFunctions/reverseGeocode.js'
+        import { resetDeliveryFee } from '../js/checkout/mapRelatedFunctions/resetDeliveryFee.js'
+
 
         document.addEventListener("DOMContentLoaded", function() {
         // Initialize the map and set its view to the Philippines

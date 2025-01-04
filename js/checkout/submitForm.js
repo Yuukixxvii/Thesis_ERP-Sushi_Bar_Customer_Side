@@ -1,6 +1,8 @@
 import { appCheck } from "../firebaseconfig.js";
 import { getToken } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app-check.js";
 import { getCurrentUserInfo } from "../getCurrentUserInfo.js";
+import { fetchRequestComponent } from "../fetchRequestComponent.js";
+import { getCartItems } from "../generateMenu/helpers/getCartItems.js";
 
 function submitForm() {
   const form = document.querySelector("form");
@@ -18,7 +20,7 @@ function submitForm() {
     const region = document.getElementById("region").value;
     const fullAddress = `${streetAddress}, ${barangay}, ${townCity}, ${region}`;
     // const pinAddress = document.getElementById("pinAddress").value;
-    const coordinates = localStorage.getItem("coordinates");
+    const coordinates = JSON.parse(localStorage.getItem("coordinates"));
 
     const orderDateValue = document.getElementById("date-picker").value;
 
@@ -36,7 +38,6 @@ function submitForm() {
 
     const pickupCheckbox = document.getElementById("pickupCheckbox");
     const deliveryCheckbox = document.getElementById("deliveryCheckbox");
-    const useOtherAddressCheckbox = document.getElementById("useOtherAddress");
 
     let selectedOption = "";
 
@@ -53,7 +54,18 @@ function submitForm() {
       parseFloat(localStorage.getItem("voucherDiscount")) || 0;
     let isPercentageDiscount =
       localStorage.getItem("isPercentageDiscount") === "true";
-    let cartTotal = parseFloat(localStorage.getItem("cartTotal")) || 0;
+
+    const user = await getCurrentUserInfo();
+
+    const cartItems = await getCartItems(user);
+
+    let cartTotal = 0;
+    let totalPrice;
+    // iterate through cart items and use the total
+    cartItems.map((item) => {
+      totalPrice = parseInt(item.price) * item.quantity;
+      cartTotal += totalPrice;
+    });
 
     if (isPercentageDiscount) {
       voucherDiscount = cartTotal * voucherDiscount;
@@ -61,70 +73,41 @@ function submitForm() {
     voucherDiscount *= 100; //convert to centavos
 
     const deliveryFee = localStorage.getItem("deliveryFee");
-    const cartItemsJSON = localStorage.getItem("cartItems");
-    const cartItemsConverted = JSON.parse(cartItemsJSON);
-
-    cartItemsConverted.forEach((item) => {
-      item.price *= 100; // Convert to centavos
-    });
 
     let addressToUse = fullAddress;
 
-    let appCheckTokenResponse;
-
     try {
-      appCheckTokenResponse = await getToken(
-        appCheck,
-        /* forceRefresh= */ false
-      );
-    } catch (err) {
-      // Handle any errors if the token was not retrieved.
-      console.log(err);
-      return;
-    }
-
-    const user = await getCurrentUserInfo();
-
-    await fetch("/createCheckoutSession", {
-      method: "POST",
-      body: JSON.stringify({
+      const orderDetails = {
+        fullAddress: addressToUse,
+        branch: selectedBranch,
+        wantedTime: time,
+        wantedDate: date,
+        orderType: selectedOption,
+        landmark,
         firstName,
         lastName,
         email,
         phoneNumber,
         deliveryFee,
-        cartItemsConverted,
         voucherDiscount,
-        fullAddress: addressToUse,
         time,
-        selectedBranch,
         selectedOption,
-        date,
-      }),
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${user.accessToken}`,
-        "X-Firebase-AppCheck": appCheckTokenResponse.token,
-      },
-    })
-      .then((response) => response.json())
-      .then((response) => {
-        localStorage.setItem("paymentIntentID", response.paymentIntentID);
-        localStorage.setItem("fullAddress", addressToUse);
-        localStorage.setItem("branch", selectedBranch);
-        localStorage.setItem("wantedTime", time);
-        localStorage.setItem("wantedDate", date);
-        localStorage.setItem("orderType", selectedOption);
-        localStorage.setItem("referenceNumber", response.referenceNumber);
-        localStorage.setItem("phoneNumber", phoneNumber);
-        localStorage.setItem("landmark", landmark);
+        coordinates,
+      };
 
-        window.location.href = response.checkout_url;
-      })
-      .catch((error) => {
-        console.log(error);
-        return showModal("Error! Something went wrong!", error.message);
-      });
+      const response = await fetchRequestComponent(
+        orderDetails,
+        "POST",
+        "/createCheckoutSession",
+        user
+      );
+
+      window.location.href = response.url;
+    } catch (error) {
+      // Handle any errors if the token was not retrieved.
+      console.log(error);
+      return showModal(`Error! ${error.message}`, "error");
+    }
   });
 }
 

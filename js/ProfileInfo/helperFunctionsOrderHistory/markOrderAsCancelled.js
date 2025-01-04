@@ -1,6 +1,5 @@
 import { fetchOrderHistory } from "./fetchOrderHistory.js";
-import { auth } from "../../firebaseconfig.js";
-import { appCheck } from "./firebaseconfig.js";
+import { auth, appCheck } from "../../firebaseconfig.js";
 import { getToken } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app-check.js";
 
 export async function markOrderAsCancelled(orderId, user) {

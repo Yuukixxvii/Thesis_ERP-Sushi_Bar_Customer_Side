@@ -22,9 +22,28 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import { db, auth, appCheck } from "../firebaseconfig.js";
 import { getToken } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app-check.js";
+import { fetchRequestComponent } from "../fetchRequestComponent.js";
+import { getCurrentUserInfo } from "../getCurrentUserInfo.js";
+import { showModal } from "../showModal.js";
+import { getCustomerCartData } from "../getCustomerCartData.js";
 
+// TODO: process the correct payment here. Make it so that all the details comes from firestore cart
 document.addEventListener("DOMContentLoaded", async () => {
-  const paymentIntentID = localStorage.getItem("paymentIntentID");
+  const user = await getCurrentUserInfo();
+
+  // TODO: paid order almost complete, just need to add loading state when trying to submit form
+  // TODO: just that theres a bit of bug when clicking the button, sometimes it goes through sometimes not.
+  // TODO: cod orders need to fix by fixing the endpoint and some things like paid orders
+  const customerCartData = await getCustomerCartData(user);
+
+  console.log("hello");
+
+  if (!user) {
+    return showModal(`Not logged in!`, "error");
+  }
+
+  const paymentIntentID = customerCartData.paymentIntentID;
+
   const cartItemsJSON = localStorage.getItem("cartItems");
   const fullAddress = localStorage.getItem("fullAddress");
   const branch = localStorage.getItem("branch");
@@ -46,11 +65,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   // delivery locations
   const storedCoordinates = JSON.parse(localStorage.getItem("coordinates"));
   const pinAddress = localStorage.getItem("pinAddress");
-
-  // Function to convert date string to timestamp
-  function convertToTimestamp(dateStr) {
-    return new Date(dateStr).getTime();
-  }
 
   // Function to update the DOM with order data
   function updateDOM(orderData) {
@@ -171,88 +185,22 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
 
   if (paymentIntentID) {
-    let appCheckTokenResponse;
-
     try {
-      appCheckTokenResponse = await getToken(
-        appCheck,
-        /* forceRefresh= */ false
+      const response = await fetchRequestComponent(
+        null,
+        "POST",
+        `/getPaymentIntent/${paymentIntentID}`,
+        user
       );
-    } catch (err) {
+
+      showModal(response.message, "success");
+
+      updateDOM(response.orderData);
+    } catch (error) {
       // Handle any errors if the token was not retrieved.
-      console.log(err);
-      return;
+      console.log(error);
+      return showModal(`Error! ${error.message}`, "error");
     }
-
-    onAuthStateChanged(auth, (user) => {
-      fetch(`/getPaymentIntent/${paymentIntentID}`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${user.accessToken}`,
-          "X-Firebase-AppCheck": appCheckTokenResponse.token,
-        },
-      })
-        .then((response) => response.json())
-        .then((response) => {
-          // Convert date and time strings into a single JavaScript Date object
-          const fullDate = new Date(`${wantedDate} ${wantedTime}`);
-          const fireStoreTimestamp = Timestamp.fromDate(fullDate);
-
-          // Convert Firestore Timestamp to JavaScript Date object
-          const dateObject = fireStoreTimestamp.toDate();
-
-          // THis is for wantedDateString
-          const options = {
-            year: "numeric",
-            month: "long",
-            day: "numeric",
-            hour: "numeric",
-            minute: "numeric",
-            hour12: true, // This will make it 12-hour format with AM/PM
-          };
-
-          const formattedDate = new Intl.DateTimeFormat(
-            "en-US",
-            options
-          ).format(dateObject);
-
-          const orderData = {
-            paymentID: response.paymentID,
-            billingName: response.billingName,
-            billingEmail: response.billingEmail,
-            phoneNumber: phoneNumber,
-            paymentMethod: response.paymentMethod,
-            orderAmount: response.orderAmount,
-            paymentStatus: response.paymentStatus,
-            paidAtDate: response.paidAtDate,
-            cartItems: cartItemsConverted,
-            orderStatus: `Not yet ready for ${orderType}`,
-            assignedDriver: "none",
-            coordinates: storedCoordinates,
-            pinAddress: pinAddress,
-            landmark: landmark,
-            fullAddress: fullAddress,
-            branch: branch,
-            wantedTime: wantedTime,
-            wantedDate: wantedDate,
-            orderType: orderType,
-            referenceNumber: referenceNumber,
-            customerID: user.uid,
-            createdAt: serverTimestamp(),
-            wantedDateTimestamp: fireStoreTimestamp,
-            wantedDateString: formattedDate,
-          };
-          if (user) {
-            saveOrderDataToFirebase(orderData, "paidOrders");
-            updateDOM(orderData);
-            localStorage.clear();
-          }
-        })
-        .catch((error) => {
-          console.log(error);
-        });
-    });
   }
 
   const codTransaction = localStorage.getItem("codTransaction");

@@ -16,7 +16,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     modal.classList.add("hidden");
   });
 
-  await onAuthStateChanged(auth, async (user) => {
+  onAuthStateChanged(auth, (user) => {
     if (user) {
       fetchOrderHistory(user.uid, allOrders, user, currentPage, ordersPerPage);
     } else {
