@@ -1,5 +1,9 @@
 import { getCurrentUserInfo } from "../../getCurrentUserInfo.js";
+import { showModal } from "../../showModal.js";
 import { fetchActivatedVouchers } from "./fetchActivatedVouchers.js";
+import { updateOrderTotal } from "./updateOrderTotal.js";
+import { fetchRequestComponent } from "../../fetchRequestComponent.js";
+import { getCustomerCartData } from "../../getCustomerCartData.js";
 
 const submitVoucher = async () => {
   try {
@@ -9,41 +13,45 @@ const submitVoucher = async () => {
     const userId = user.uid;
     const activatedVouchers = await fetchActivatedVouchers(userId);
 
+    const userCartData = await getCustomerCartData(user);
+
     const appliedVoucher = activatedVouchers.find(
       (v) => v.voucherName === voucherCode
     );
 
     if (!appliedVoucher) {
-      alert("Invalid or unused voucher code. Please try again.");
       document.getElementById("voucher").value = ""; // Reset the input field
-      return;
+      return showModal(
+        "Invalid or unused voucher code. Please try again.",
+        "info"
+      );
     }
+
+    const isVoucherApplied = userCartData?.voucherInfo?.voucherApplied || false;
 
     // Check if voucher is already applied
-    if (localStorage.getItem("voucherApplied") === "true") {
-      alert(
-        "Voucher already applied. Only one voucher is allowed per payment."
-      );
+    if (isVoucherApplied) {
       document.getElementById("voucher").value = ""; // Reset the input field
-      return;
+      return showModal(
+        "Voucher already applied. Only one voucher is allowed per payment.",
+        "info"
+      );
     }
 
-    let voucherDiscount = 0;
-    let isPercentageDiscount = false;
+    const response = await fetchRequestComponent(
+      appliedVoucher,
+      "PUT",
+      "/applyVoucherCode",
+      user
+    );
 
-    if (appliedVoucher.voucherCategory === "Amount") {
-      voucherDiscount = parseFloat(appliedVoucher.amount); // Set voucher discount amount
-      isPercentageDiscount = false;
-    } else if (appliedVoucher.voucherCategory === "Percentage") {
-      voucherDiscount = parseFloat(appliedVoucher.amount) / 100; // Set voucher discount percentage
-      isPercentageDiscount = true;
-    }
-
-    localStorage.setItem("voucherApplied", "true"); // Store voucher status in localStorage
-    localStorage.setItem("voucherDiscount", voucherDiscount); // Store voucher discount in localStorage
-    localStorage.setItem("isPercentageDiscount", isPercentageDiscount); // Store discount type
-    localStorage.setItem("voucherName", appliedVoucher.voucherName); // Store voucher name
     updateOrderTotal(); // Update total with voucher discount applied
+    showModal(response.message, "success");
+
+    // localStorage.setItem("voucherApplied", "true"); // Store voucher status in localStorage
+    // localStorage.setItem("voucherDiscount", voucherDiscount); // Store voucher discount in localStorage
+    // localStorage.setItem("isPercentageDiscount", isPercentageDiscount); // Store discount type
+    // localStorage.setItem("voucherName", appliedVoucher.voucherName); // Store voucher name
 
     document.getElementById("voucher").value = ""; // Reset the input field
   } catch (error) {

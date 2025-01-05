@@ -1,24 +1,35 @@
-import { collection, query, onSnapshot, where } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import {
+  collection,
+  query,
+  onSnapshot,
+  where,
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import { db } from "../firebaseconfig.js";
 
-
 function generateBranchList() {
-    const select = document.getElementById("branch"); // Target the existing select element
+  const grynWasabiSushiBarLocations = [];
 
-    // Query based on category
-    const readQuery = query(collection(db, 'branch'));
-    onSnapshot(readQuery, (querySnapshot) => {
-        querySnapshot.forEach((doc) => {
-            const branchData = doc.data();
-            // let place = branchData.municipality + branchData.region;
+  const select = document.getElementById("branch"); // Target the existing select element
 
-            const option = document.createElement("option");
-            option.value = branchData.municipality;
-            option.textContent = `${branchData.municipality} Branch`;
+  // Query based on category
+  const readQuery = query(collection(db, "branch"));
+  onSnapshot(readQuery, (querySnapshot) => {
+    querySnapshot.forEach((doc) => {
+      const branchData = doc.data();
+      grynWasabiSushiBarLocations.push({
+        name: `${branchData.municipality} Branch`,
+        lat: branchData.latitude,
+        lon: branchData.longitude,
+      });
 
-            select.appendChild(option);
-        });
+      const option = document.createElement("option");
+      option.value = branchData.municipality;
+      option.textContent = `${branchData.municipality} Branch`;
+
+      select.appendChild(option);
     });
+  });
+  return grynWasabiSushiBarLocations;
 }
 
 export { generateBranchList };

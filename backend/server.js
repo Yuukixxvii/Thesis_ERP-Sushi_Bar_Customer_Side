@@ -41,6 +41,22 @@ app.use(
   buyNowCartAction
 );
 
+const applyVoucherCode = require("./cartFunctionality/applyVoucherCode.js");
+app.use(
+  "/applyVoucherCode",
+  appCheckVerification,
+  verifyToken,
+  applyVoucherCode
+);
+
+const updateDeliveryFee = require("./cartFunctionality/updateDeliveryFee.js");
+app.use(
+  "/updateDeliveryFee",
+  appCheckVerification,
+  verifyToken,
+  updateDeliveryFee
+);
+
 // checkout session
 const {
   router: createCheckoutSession,

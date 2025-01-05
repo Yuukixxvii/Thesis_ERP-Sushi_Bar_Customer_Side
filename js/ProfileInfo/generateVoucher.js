@@ -111,6 +111,25 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
   }
 
+  function toggleNoVouchersMessage() {
+    const noVouchersMessageId = "no-vouchers-message";
+    let messageElement = document.getElementById(noVouchersMessageId);
+
+    if (!voucherGrid.children.length) {
+      // If no vouchers, show the message
+      if (!messageElement) {
+        messageElement = document.createElement("div");
+        messageElement.id = noVouchersMessageId;
+        messageElement.className = "text-center text-gray-500 my-4";
+        messageElement.textContent = "No vouchers available";
+        voucherGrid.appendChild(messageElement);
+      }
+    } else if (messageElement) {
+      // Remove the message if vouchers exist
+      messageElement.remove();
+    }
+  }
+
   function addVoucherToGrid(voucher, voucherId, userId, isUsed, isActivated) {
     const voucherCard = document.createElement("div");
     voucherCard.className =
@@ -141,10 +160,13 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     voucherGrid.appendChild(voucherCard);
 
+    // Toggle "No vouchers available" message
+    toggleNoVouchersMessage();
+
     // Remove the voucher card if it is used
-    if (isUsed) {
-      voucherCard.remove();
-    }
+    // if (isUsed) {
+    //   voucherCard.remove();
+    // }
   }
 
   async function useVoucher(voucherId, userId) {
@@ -213,42 +235,44 @@ document.addEventListener("DOMContentLoaded", async function () {
     if (existingModal) {
       existingModal.remove();
     }
-  
+
     // Create modal container
     const modalContainer = document.createElement("div");
     modalContainer.id = "dynamic-modal-container";
-    modalContainer.className = "fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50";
-  
+    modalContainer.className =
+      "fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50";
+
     // Create modal content
     const modalContent = document.createElement("div");
     modalContent.className = "bg-white rounded-lg shadow-lg p-6 w-80";
-  
+
     // Create message element
     const messageParagraph = document.createElement("p");
     messageParagraph.className = "text-center mb-4 text-gray-800";
     messageParagraph.textContent = message;
-  
+
     // Create a container for centering the button
     const buttonContainer = document.createElement("div");
     buttonContainer.className = "flex justify-center mt-4"; // Flexbox for centering
-  
+
     // Create button
     const closeButton = document.createElement("button");
-    closeButton.className = "bg-yellow-500 text-white text-center px-4 py-2 rounded hover:bg-gray-600";
+    closeButton.className =
+      "bg-yellow-500 text-white text-center px-4 py-2 rounded hover:bg-gray-600";
     closeButton.textContent = "OK";
-  
+
     // Close modal on button click
     closeButton.addEventListener("click", () => {
       document.body.removeChild(modalContainer);
     });
-  
+
     // Assemble modal
     buttonContainer.appendChild(closeButton); // Add button to the button container
     modalContent.appendChild(messageParagraph);
     modalContent.appendChild(buttonContainer); // Add button container to the modal content
     modalContainer.appendChild(modalContent);
-  
+
     // Add modal to the document
     document.body.appendChild(modalContainer);
-  }  
+  }
 });

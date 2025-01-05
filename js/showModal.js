@@ -2,7 +2,7 @@ export function showModal(message, type, callback = null) {
   // Modal HTML
   const modalHtml = `
     <div class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
-      <div class="bg-gradient-to-r from-yellow-700 via-yellow-600 to-yellow-500 rounded-3xl p-8 shadow-2xl max-w-sm w-full text-center">
+      <div class="bg-gradient-to-r from-yellow-700 via-yellow-600 to-yellow-500 rounded p-8 shadow-2xl max-w-sm w-full text-center bg-yellow-700">
         <h2 class="text-2xl font-bold text-gray-800 mb-4 ${
           type === "success"
             ? "text-green-500"

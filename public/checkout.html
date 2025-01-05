@@ -160,7 +160,7 @@
                            <h2 class="block text-lg font-medium text-gray-900 dark:text-white">Select Option for Address Here</h2>
                            <p class="block text-sm font-medium text-gray-900 dark:text-white mt-2 mb-2">Select Custom Address if you want to use door to door delivery. Otherwise, use existing address.</p>
                             <select id="addressOption" class="bg-gray-50 border border-gray-300 text-gray-900 mb-6 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500 w-full">
-                              <option selected>Choose which address option</option>
+                              <option disabled hidden selected>Choose which address option</option>
                               <option value="customAddress">Custom Address</option>
                               <option value="existingAddress">Existing Address</option>
                             </select>
@@ -223,13 +223,15 @@
                       </div>
                       <br>
                       <div class="space-y-4 rounded-lg border border-gray-400 bg-transparent sp-4 shadow-sm dark:border-gray-700 dark:bg-gray-800 sm:p-6">
-                        <form class="space-y-4" id="voucher-form">
                             <div>
                                 <label for="voucher" class="mb-2 block text-sm font-medium text-gray-900 dark:text-white"> Do you have a voucher or gift card? </label>
-                                <input type="text" id="voucher" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500" placeholder="Enter voucher code" />
-                            </div>
-                            <button type="submit" class="flex w-full items-center justify-center rounded-lg bg-gray-200 px-5 py-2.5 text-sm font-extrabold font-serif border-2 border-b-4 border-yellow-500 text-black hover:bg-yellow-700 hover:text-white focus:outline-none focus:ring-4 focus:ring-yellow-400 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">Apply Code</button>
-                        </form>
+                                <!-- <input type="text" id="voucher" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500" placeholder="Enter voucher code" /> -->
+                                   <select id="voucher" name="voucher" placeholder="Enter voucher code" class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-primary-500 dark:focus:ring-primary-500">
+                                      <option value="" disabled selected hidden> Select activated voucher </option>
+
+                                  </select>
+                              </div>
+                            <button type="button" id="voucherButton" class="flex w-full items-center justify-center rounded-lg bg-gray-200 px-5 py-2.5 text-sm font-extrabold font-serif border-2 border-b-4 border-yellow-500 text-black hover:bg-yellow-700 hover:text-white focus:outline-none focus:ring-4 focus:ring-yellow-400 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">Apply Code</button>
                     </div>
 
                           <br>
@@ -507,233 +509,4 @@
 <script type="module" src="../js/checkout/datepickerLogic.js"></script>
 <script type="module" src="../js/checkout/mappingLogic.js"></script>
 <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
-      <script type="module">
-        import { grynWasabiSushiBarLocations, map } from '../js/checkout/mappingLogic.js';
-        import { calculateDistances } from '../js/checkout/mapRelatedFunctions/calculateDistances.js'
-        import { showNearestBranches } from '../js/checkout/mapRelatedFunctions/showNearestBranches.js'
-        import { geoCodeAddress } from '../js/checkout/mapRelatedFunctions/geoCodeAddress.js'
-        import { setNearestBranch } from '../js/checkout/mapRelatedFunctions/setNearestBranch.js'
-        import { reverseGeocode } from '../js/checkout/mapRelatedFunctions/reverseGeocode.js'
-        import { resetDeliveryFee } from '../js/checkout/mapRelatedFunctions/resetDeliveryFee.js'
-
-
-        document.addEventListener("DOMContentLoaded", function() {
-        // Initialize the map and set its view to the Philippines
-        grynWasabiSushiBarLocations.forEach(function(branch) {
-            L.marker([branch.lat, branch.lon]).addTo(map)
-                .bindPopup(branch.name);
-        });
-
-        // Function to reset delivery fee
-
-       const checkoutFormContainer = document.getElementById('checkoutFormContainer');
-
-        checkoutFormContainer.addEventListener('click', function(event) {
-          if (event.target && event.target.id === 'pinLocationBtn') {
-                event.preventDefault();
-                if (navigator.geolocation) {
-                    navigator.geolocation.getCurrentPosition(function(position) {
-                        var userLat = position.coords.latitude;
-                        var userLon = position.coords.longitude;
-                        var userLocation = L.marker([userLat, userLon]).addTo(map)
-                            .bindPopup('Pinned location')
-                            .openPopup();
-
-                        map.setView([userLat, userLon], 13);
-
-                        var distances = calculateDistances(userLat, userLon, grynWasabiSushiBarLocations);
-                        userLocation.bindPopup(showNearestBranches(distances)).openPopup();
-                        setNearestBranch(distances);
-
-                        // Reverse geocode to set the address input
-                        reverseGeocode(userLat, userLon, function(data) {
-                                 document.getElementById('pinAddress').value = data.display_name;
-                                const coordinates = {
-                                lat: userLat,
-                                lng: userLon,
-                              };
-
-                              localStorage.setItem('coordinates', JSON.stringify(coordinates));
-                              localStorage.setItem('pinAddress', document.getElementById('pinAddress').value);
-                            document.getElementById('pinAddress').value = data.display_name;
-                        });
-
-                        if (deliveryCheckbox.checked) {
-                            calculateDeliveryFee(userLat, userLon);
-                            updateTotal();
-                        }
-                    }, function(error) {
-                        alert('Geolocation failed: ' + error.message);
-                    });
-                } else {
-                    alert('Geolocation is not supported by this browser.');
-                }
-              }
-        });
-
-        // Add a click event listener to the map
-        let manualPinningEnabled = true; // Flag to enable/disable manual pinning
-       // Add a click event listener to the map
-        map.on('click', function(e) {
-            if (!manualPinningEnabled) return; // Prevent manual pinning if disabled
-
-            var userLat = e.latlng.lat;
-            var userLon = e.latlng.lng;
-
-            // Check if there's a branch within 20 km radius
-            var distances = calculateDistances(userLat, userLon, grynWasabiSushiBarLocations);
-            var withinRadius = distances.some(function(branch) {
-                return branch.distance <= 20; // Check if any branch is within 20 km
-            });
-
-            if (!withinRadius) {
-                alert('No branches are within a 20-kilometer radius of this location. Please select a different location.');
-                return; // Exit the function if no branches are nearby
-            }
-
-            // Proceed with pinning if a branch is within range
-            var userLocation = L.marker([userLat, userLon]).addTo(map)
-                .bindPopup('Pinned location')
-                .openPopup();
-
-            var nearestBranches = distances.filter(function(branch) {
-                return branch.distance <= 20;
-            });
-
-            userLocation.bindPopup(showNearestBranches(nearestBranches)).openPopup();
-            setNearestBranch(distances);
-
-            // Reverse geocode to set the address input
-            reverseGeocode(userLat, userLon, function(data) {
-                document.getElementById('pinAddress').value = data.display_name;
-
-                // Save the coordinates and address to localStorage
-                const coordinates = {
-                    lat: userLat,
-                    lng: userLon,
-                };
-                localStorage.setItem('coordinates', JSON.stringify(coordinates));
-                localStorage.setItem('pinAddress', document.getElementById('pinAddress').value);
-            });
-
-            if (deliveryCheckbox.checked) {
-                calculateDeliveryFee(userLat, userLon);
-                updateTotal();
-            }
-        });
-        const storedTotal = parseFloat(localStorage.getItem('cartTotal')) || 0;
-        let deliveryFee = 0; // Initialize delivery fee
-        let voucherDiscount = 0; // Initialize voucher discount
-        let isPercentageDiscount = false; // Flag to determine if the discount is percentage-based
-        let voucherApplied = false; // Flag to check if a voucher has been applied
-
-        const pickupCheckbox = document.getElementById('pickupCheckbox');
-        const deliveryCheckbox = document.getElementById('deliveryCheckbox');
-        const pickupFields = document.getElementById('pickupFields');
-        const deliveryFeeRow = document.getElementById('deliveryFeeRow');
-        const voucherFeeRow = document.getElementById('voucherFeeRow'); // Added for voucher display
-
-        function calculateDeliveryFee(userLat, userLon) {
-    const branchSelect = document.getElementById('branch');
-    const branchIndex = branchSelect.selectedIndex;
-    if (branchIndex < 0 || branchIndex >= grynWasabiSushiBarLocations.length) {
-        console.error("Invalid branch index or no branch selected");
-        return;
-    }
-
-    const selectedBranch = grynWasabiSushiBarLocations[branchIndex];
-    const branchLocation = L.latLng(selectedBranch.lat, selectedBranch.lon);
-
-    // Calculate distance in kilometers
-    const distance = L.latLng(userLat, userLon).distanceTo(branchLocation) / 1000;
-
-    // Define distance thresholds and fees
-    const baseFee = 50; // Base fee within 10 km
-    const additionalFeePer10Km = 50;
-    const distanceThreshold = 10; // Distance threshold in km
-
-    // Calculate delivery fee based on distance
-    let deliveryFee;
-    if (distance <= distanceThreshold) {
-        deliveryFee = baseFee;
-    } else {
-        const extraDistance = distance - distanceThreshold;
-        const additionalFee = Math.ceil(extraDistance / 10) * additionalFeePer10Km;
-        deliveryFee = baseFee + additionalFee;
-    }
-
-    localStorage.setItem('deliveryFee', deliveryFee);
-    document.getElementById('delivery-fee').textContent = `₱${deliveryFee}`;
-}
-
-        function updateTotal() {
-            let total = storedTotal + (pickupCheckbox.checked ? 0 : deliveryFee);
-
-            if (isPercentageDiscount) {
-                voucherDiscount = total * 0.20; // Apply 20% discount
-            }
-
-            total -= voucherDiscount;
-
-            document.getElementById('subtotal').textContent = `₱${storedTotal.toFixed(2)}`;
-            document.getElementById('total').textContent = `₱${total.toFixed(2)}`;
-
-            // Display voucher row if voucher discount applied
-            if (voucherDiscount > 0) {
-                voucherFeeRow.classList.remove('hidden');
-                document.getElementById('voucher-code').textContent = `-₱${voucherDiscount.toFixed(2)}`;
-            } else {
-                voucherFeeRow.classList.add('hidden');
-            }
-        }
-
-        pickupCheckbox.addEventListener('change', function() {
-            if (pickupCheckbox.checked) {
-                deliveryCheckbox.checked = false;
-                resetDeliveryFee();
-            }
-            updateTotal();
-        });
-
-        deliveryCheckbox.addEventListener('change', function() {
-            if (deliveryCheckbox.checked) {
-                pickupCheckbox.checked = false;
-
-                // Call calculateDeliveryFee with user's location
-                navigator.geolocation.getCurrentPosition(function(position) {
-                    var userLat = position.coords.latitude;
-                    var userLon = position.coords.longitude;
-                    calculateDeliveryFee(userLat, userLon);
-                    updateTotal();
-                }, function(error) {
-                    alert('Geolocation failed: ' + error.message);
-                });
-            } else {
-                resetDeliveryFee();
-                updateTotal();
-            }
-        });
-
-        document.getElementById('branch').addEventListener('change', function() {
-            const branchSelect = document.getElementById('branch');
-            if (branchSelect.selectedIndex < 0) {
-                console.error("No branch selected");
-                return;
-            }
-            resetDeliveryFee();
-            updateTotal();
-        });
-
-        // Initially calculate and update the total
-        updateTotal();
-    });
-
-
-
-    function toggleDrawer() {
-        var drawer = document.getElementById("mega-menu-full-image");
-        drawer.classList.toggle("hidden");
-        drawer.classList.toggle("block");
-    }
-      </script>
 </html>

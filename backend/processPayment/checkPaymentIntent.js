@@ -21,7 +21,6 @@ router.post("/:paymentIntentID", async (req, res) => {
     const customerCartDocSnapshot = await customerCartDocRef.get();
 
     if (customerCartDocSnapshot.exists) {
-      console.log("hello");
       const userCartData = customerCartDocSnapshot.data();
 
       const options = {

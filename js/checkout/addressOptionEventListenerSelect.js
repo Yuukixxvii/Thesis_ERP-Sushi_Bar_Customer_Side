@@ -1,7 +1,9 @@
 import { customAddressHTMLString } from "./helperFunctionRenderForm/customAddressHTMLString.js";
 import { existingAddressHTMLString } from "./helperFunctionRenderForm/existingAddressHTMLString.js";
+import { calculateDeliveryFee } from "./mapRelatedFunctions/calculateDeliveryFee.js";
 import { calculateDistances } from "./mapRelatedFunctions/calculateDistances.js";
 import { setNearestBranch } from "./mapRelatedFunctions/setNearestBranch.js";
+import { showNearestBranches } from "./mapRelatedFunctions/showNearestBranches.js";
 
 const addressOptionEventListenerSelect = (
   listOfAddress,
@@ -9,6 +11,7 @@ const addressOptionEventListenerSelect = (
   grynWasabiSushiBarLocations
 ) => {
   const selectOptionAddress = document.getElementById("addressOption");
+  const branchSelectTag = document.getElementById("branch");
 
   selectOptionAddress.addEventListener("change", () => {
     const checkoutFormContainer = document.getElementById(
@@ -36,6 +39,30 @@ const addressOptionEventListenerSelect = (
         customAddressDivContainer.innerHTML = `${customAddressString}`;
 
         checkoutFormContainer.appendChild(customAddressDivContainer);
+
+        branchSelectTag.addEventListener("change", () => {
+          if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+              async (position) => {
+                let userLat = position.coords.latitude;
+                let userLon = position.coords.longitude;
+
+                await calculateDeliveryFee(
+                  grynWasabiSushiBarLocations,
+                  map,
+                  userLat,
+                  userLon
+                );
+              },
+              (error) => {
+                alert("Geolocation failed: " + error.message);
+              }
+            );
+          } else {
+            alert("Geolocation is not supported by this browser.");
+          }
+        });
+
         console.log("Custom Address Form Rendered");
       } else {
         console.log("Custom Address Form Already Exists");
@@ -73,7 +100,7 @@ const addressOptionEventListenerSelect = (
         const barangayInput =
           existingAddressDivContainer.querySelector("#barangay");
 
-        listOfAddressSelect.addEventListener("change", () => {
+        listOfAddressSelect.addEventListener("change", async () => {
           const selectedOption =
             listOfAddressSelect.options[listOfAddressSelect.selectedIndex];
 
@@ -88,8 +115,6 @@ const addressOptionEventListenerSelect = (
 
           const pinAddress = selectedOption.getAttribute("data-pinAddress");
 
-          console.log(lat, lng);
-
           // Set the input fields
           streetAddressInput.value = streetAddress || "";
           regionInput.value = region || "";
@@ -99,27 +124,49 @@ const addressOptionEventListenerSelect = (
           // Render the selected address on the map
           if (!isNaN(lat) && !isNaN(lng)) {
             // Clear previous markers if needed
-            map.eachLayer((layer) => {
-              if (layer instanceof L.Marker) {
-                map.removeLayer(layer);
-              }
-            });
+            // map.eachLayer((layer) => {
+            //   if (layer instanceof L.Marker) {
+            //     map.removeLayer(layer);
+            //   }
+            // });
 
+            // start of showing nearest branches and their distance
             var selectedLocationMarker = L.marker([lat, lng])
               .addTo(map)
               .bindPopup(pinAddress)
               .openPopup();
 
-            console.log(grynWasabiSushiBarLocations);
-
+            map.setView([lat, lng], 13);
             let distances = calculateDistances(
               lat,
               lng,
               grynWasabiSushiBarLocations
             );
 
+            // when user initalize the existing address form
+            await calculateDeliveryFee(
+              grynWasabiSushiBarLocations,
+              map,
+              lat,
+              lng
+            );
+
+            // whenever branch changes, it calculates delivery fee
+            branchSelectTag.addEventListener("change", async () => {
+              await calculateDeliveryFee(
+                grynWasabiSushiBarLocations,
+                map,
+                lat,
+                lng
+              );
+            });
+
+            selectedLocationMarker
+              .bindPopup(showNearestBranches(distances))
+              .openPopup();
             setNearestBranch(distances);
 
+            // end of showing nearest branches and their distance
             map.setView([lat, lng], 13);
 
             // Store coordinates and address in local storage
@@ -138,7 +185,6 @@ const addressOptionEventListenerSelect = (
             };
 
             localStorage.setItem("coordinates", JSON.stringify(coordinates));
-            console.log("Selected Address Stored:", selectedAddress);
           } else {
             console.error("Invalid coordinates for the selected address.");
           }

@@ -1,3 +1,16 @@
+import {
+  collection,
+  query,
+  onSnapshot,
+  where,
+  getDocs,
+  getDoc,
+  updateDoc,
+  doc,
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+import { db } from "../../firebaseconfig.js";
+
 const fetchActivatedVouchers = async (userId) => {
   try {
     const vouchersRef = collection(db, "vouchers");

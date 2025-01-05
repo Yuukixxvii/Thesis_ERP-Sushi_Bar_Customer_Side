@@ -1,5 +1,3 @@
-import { resetDeliveryFee } from "./resetDeliveryFee.js";
-
 const setNearestBranch = (distances) => {
   if (distances.length === 0) {
     return; // No branches available
@@ -14,7 +12,6 @@ const setNearestBranch = (distances) => {
   }
 
   // Hide delivery form and reset delivery fee
-  resetDeliveryFee();
 };
 
 export { setNearestBranch };

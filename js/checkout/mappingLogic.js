@@ -24,35 +24,21 @@ import { fillCustomerDetails } from "./helpers/fillCustomerDetails.js";
 import { updateOrderTotal } from "./helpers/updateOrderTotal.js";
 import { eventListeners } from "./helpers/eventListeners.js";
 import { submitVoucher } from "./helpers/submitVoucher.js";
-
-let grynWasabiSushiBarLocations = [];
-
-// Fetch branch locations from Firestore
-const readQuery = query(collection(db, "branch"));
-onSnapshot(readQuery, (querySnapshot) => {
-  grynWasabiSushiBarLocations = [];
-  querySnapshot.forEach((doc) => {
-    const branchData = doc.data();
-    grynWasabiSushiBarLocations.push({
-      name: `${branchData.municipality} Branch`,
-      lat: branchData.latitude,
-      lon: branchData.longitude,
-    });
-  });
-});
-
-const map = L.map("map").setView([13.41, 122.56], 6);
-let voucherDiscount = 0;
+import { generateActivatedVouchers } from "./helpers/generateActivatedVouchers.js";
+import { customAddressForm } from "./mapRelatedFunctions/customAddressForm.js";
+import { calculateDeliveryFee } from "./mapRelatedFunctions/calculateDeliveryFee.js";
 
 document.addEventListener("DOMContentLoaded", async function () {
-  let isPercentageDiscount = false;
-  let voucherApplied = false;
-  // Check if the customer is logged in
-  isCustomerLoggedIn();
-  generateBranchList();
-
   try {
+    const map = L.map("map").setView([13.41, 122.56], 6);
+    // Check if the customer is logged in
+    isCustomerLoggedIn();
+    const grynWasabiSushiBarLocations = generateBranchList();
+
     await fillCustomerDetails(map, grynWasabiSushiBarLocations);
+
+    // generate list of available vouchers
+    await generateActivatedVouchers();
 
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: "© OpenStreetMap contributors",
@@ -65,19 +51,18 @@ document.addEventListener("DOMContentLoaded", async function () {
     // call event listeners to activate click and checkbox events
     eventListeners();
     updateOrderTotal();
+
+    await customAddressForm(grynWasabiSushiBarLocations, map);
+
+    // Voucher code application logic
+    const voucherButton = document.getElementById("voucherButton");
+
+    voucherButton.addEventListener("click", async function (event) {
+      event.preventDefault();
+
+      await submitVoucher();
+    });
   } catch (error) {
     console.log("Error!", error.message);
   }
-
-  // Voucher code application logic
-  // //TODO: return here for voucher logic, this is where the voucher logic comes.
-  // document
-  //   .getElementById("voucher-form")
-  //   .addEventListener("submit", async function (event) {
-  //     event.preventDefault();
-
-  //     await submitVoucher();
-  //   });
 });
-
-export { grynWasabiSushiBarLocations, map };
