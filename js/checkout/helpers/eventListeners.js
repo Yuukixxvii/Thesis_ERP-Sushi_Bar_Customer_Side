@@ -1,3 +1,4 @@
+import { showModal } from "../../showModal.js";
 import { submitForm } from "../submitForm.js";
 import { submitFormCOD } from "../submitFormCOD.js";
 import { markVoucherAsUsed } from "./markVoucherAsUsed.js";
@@ -9,14 +10,17 @@ const eventListeners = () => {
     const deliveryCheckbox = document.getElementById("deliveryCheckbox");
     const codCheckBox = document.getElementById("codCheckBox");
     const checkoutBtn = document.getElementById("checkoutBtn");
-    const checkoutBtnCOD = document.getElementById("checkoutBtnCOD");
+
+    // list of fields that needs to be checked
+    const selectAddress = document.getElementById("addressOption");
+
+    const checkBoxTOS = document.getElementById("checked-checkbox");
+    // const selectAddress = document.getElementById("addressOption");
 
     pickupCheckbox.addEventListener("change", function () {
       if (pickupCheckbox.checked) {
         deliveryCheckbox.checked = false;
         document.getElementById("codContainer").classList.add("hidden");
-        checkoutBtnCOD.classList.add("hidden");
-        checkoutBtn.classList.remove("hidden");
       }
       updateOrderTotal();
     });
@@ -26,48 +30,56 @@ const eventListeners = () => {
         pickupCheckbox.checked = false;
         document.getElementById("codContainer").classList.remove("hidden");
         if (codCheckBox.checked) {
-          checkoutBtnCOD.classList.remove("hidden");
-          checkoutBtn.classList.add("hidden");
         } else {
-          checkoutBtnCOD.classList.add("hidden");
-          checkoutBtn.classList.remove("hidden");
         }
       } else {
         document.getElementById("codContainer").classList.add("hidden");
-        checkoutBtnCOD.classList.add("hidden");
-        checkoutBtn.classList.remove("hidden");
       }
       updateOrderTotal();
     });
 
-    codCheckBox.addEventListener("change", function () {
-      if (codCheckBox.checked) {
-        checkoutBtnCOD.classList.remove("hidden");
-        checkoutBtn.classList.add("hidden");
-      } else {
-        checkoutBtnCOD.classList.add("hidden");
-        checkoutBtn.classList.remove("hidden");
-      }
-    });
-
     // checkout button for online payment
-    checkoutBtn.addEventListener("click", async function () {
-      if (deliveryCheckbox.checked) {
+    checkoutBtn.addEventListener("click", async function (event) {
+      if (!checkBoxTOS.checked) {
+        return showModal("Please agree to the terms and conditions!", "error");
+      }
+
+      if (selectAddress.value === "Choose which address option") {
+        return showModal("Please select address option!", "error");
+      }
+
+      if (!pickupCheckbox.checked && !deliveryCheckbox.checked) {
+        return showModal("Please select either pickup or delivery!", "error");
+      }
+
+      if (deliveryCheckbox.checked && codCheckBox.checked) {
+        // await markVoucherAsUsed();
+        console.log("delivery cod pay checkvbiox");
+
+        // submitFormCOD();
+      } else if (deliveryCheckbox.checked) {
+        console.log("delivery online pay checkvbiox");
         await markVoucherAsUsed();
         submitForm();
       } else if (pickupCheckbox.checked) {
-        await markVoucherAsUsed();
-        submitForm();
+        try {
+          console.log("pickup checkvbiox");
+          await markVoucherAsUsed();
+          submitForm();
+        } catch (error) {
+          console.log(error);
+          return showModal(`Error! ${error.message}`, "error");
+        }
       }
     });
 
     // checkout button for cod payment
-    checkoutBtnCOD.addEventListener("click", async function () {
-      if (deliveryCheckbox.checked && codCheckBox.checked) {
-        await markVoucherAsUsed();
-        submitFormCOD();
-      }
-    });
+    // checkoutBtnCOD.addEventListener("click", async function () {
+    //   if (deliveryCheckbox.checked && codCheckBox.checked) {
+    //     await markVoucherAsUsed();
+    //     submitFormCOD();
+    //   }
+    // });
 
     document.getElementById("branch").addEventListener("change", function () {
       updateOrderTotal();

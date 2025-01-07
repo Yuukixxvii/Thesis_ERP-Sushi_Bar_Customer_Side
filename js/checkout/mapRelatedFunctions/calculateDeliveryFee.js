@@ -52,6 +52,10 @@ const calculateDeliveryFee = async (
     document.getElementById(
       "delivery-fee"
     ).textContent = `₱${response.deliveryFee}`;
+
+    console.count("Count ", response);
+
+    return response.deliveryFee;
   } catch (error) {
     console.error("Error!", error.message);
     return showModal(`Error! ${error.message}`, "error");

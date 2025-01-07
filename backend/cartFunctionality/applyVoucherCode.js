@@ -20,8 +20,6 @@ router.put("/", async (req, res) => {
         orderTotal += parseFloat(item.price * item.quantity);
       });
 
-      console.log(orderTotal);
-
       let voucherDiscount = 0;
       let voucherAmount = 0;
       let isPercentageDiscount = false;
@@ -31,7 +29,10 @@ router.put("/", async (req, res) => {
         isPercentageDiscount = false;
       } else if (appliedVoucher.voucherCategory === "Percentage") {
         voucherDiscount = parseFloat(appliedVoucher.amount) / 100; // Set voucher discount percentage
-        voucherAmount = orderTotal * voucherDiscount;
+        voucherAmount =
+          (orderTotal + (parseFloat(customerCartData.deliveryFee) || 0)) *
+          voucherDiscount;
+
         isPercentageDiscount = true;
       }
 

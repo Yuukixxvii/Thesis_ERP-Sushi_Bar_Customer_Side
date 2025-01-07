@@ -18,7 +18,7 @@ router.put("/", async (req, res) => {
 
       res.status(200).json({
         message: "Delivery Fee updated!",
-        deliveryFee: deliveryFee,
+        deliveryFee: parseFloat(deliveryFee),
       });
     } else {
       return res

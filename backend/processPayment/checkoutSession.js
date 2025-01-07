@@ -54,8 +54,6 @@ router.post("/", async (req, res) => {
   try {
     const requestBody = req.body.selectedItem;
 
-    const deliveryFee = parseFloat(requestBody.deliveryFee) || 0;
-
     const customerCartDocRef = db.collection("customerCart").doc(req.user.uid);
 
     const customerCartDocSnapshot = await customerCartDocRef.get();
@@ -63,16 +61,16 @@ router.post("/", async (req, res) => {
     if (customerCartDocSnapshot.exists) {
       const userCartData = customerCartDocSnapshot.data();
 
-      const { cartItems } = userCartData;
+      const { cartItems, voucherInfo, deliveryFee } = userCartData;
 
       // convert each item price to centavos
       cartItems.forEach((item) => {
-        item.price *= 100; // Convert to centavos
+        parseFloat((item.price *= 100)); // Convert to centavos
       });
 
       const cartItemsObject = cartItems;
 
-      const voucherDiscount = parseFloat(requestBody.voucherDiscount) || 0;
+      const voucherDiscount = parseFloat(voucherInfo.voucherAmount * 100) || 0; // convert to centavos
 
       let totalItemAmount = 0;
 
@@ -81,13 +79,12 @@ router.post("/", async (req, res) => {
         totalItemAmount += item.price * item.quantity;
       });
 
-      // Proportionally distribute the discount among the items
-      let discountedAmount = 0;
+      // Update cart items with distributed discounts
       const cartItemsArray = cartItemsObject.map((item) => {
-        const itemAmount = item.price * item.quantity;
+        const itemAmount = parseFloat(item.price * item.quantity);
         const discountProportion =
           (itemAmount / totalItemAmount) * voucherDiscount;
-        discountedAmount = itemAmount - discountProportion;
+        const discountedAmount = itemAmount - discountProportion;
         return {
           currency: "PHP",
           amount: Math.round(discountedAmount / item.quantity), // Divide discounted amount back to item price
@@ -125,7 +122,6 @@ router.post("/", async (req, res) => {
           await customerCartDocRef.update({
             ...requestBody,
             ...paymongoData,
-            discountedAmount,
           });
 
           res.status(200).json({

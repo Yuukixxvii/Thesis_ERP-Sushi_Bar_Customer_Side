@@ -12,17 +12,19 @@ const updateOrderTotal = async () => {
 
     const { voucherAmount, voucherName } = userCartData?.voucherInfo || 0;
 
-    const { deliveryFee } = userCartData;
+    const deliveryFee = userCartData.deliveryFee || 0;
 
-    let totalPrice;
+    let totalPrice = 0;
     let storedTotal = 0;
     // iterate through cart items and use the total
     cartItems.map((item) => {
-      totalPrice = parseInt(item.price) * item.quantity;
+      totalPrice = parseFloat(item.price) * item.quantity;
       storedTotal += totalPrice;
     });
 
-    let total = storedTotal + (pickupCheckbox.checked ? 0 : deliveryFee);
+    let total = parseFloat(
+      storedTotal + (pickupCheckbox.checked ? 0 : deliveryFee)
+    );
 
     total -= voucherAmount || 0;
 

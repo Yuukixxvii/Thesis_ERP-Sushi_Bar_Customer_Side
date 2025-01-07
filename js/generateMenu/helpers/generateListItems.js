@@ -165,8 +165,16 @@ const generateListItems = async (category) => {
               { target: document.getElementById("modal-add-to-cart-button") },
               menuData
             );
-        document.getElementById("modal-buy-now-button").onclick =
-          async () => {};
+        document.getElementById("modal-buy-now-button").onclick = async () => {
+          try {
+            const userInfo = await getCurrentUserInfo();
+            const cartItems = await getCartItems(userInfo);
+            await handleBuyNow(cartItems, menuData, userInfo);
+          } catch (error) {
+            console.log("Error!", error.message);
+            return showModal(`Error! ${error.message}`, "error");
+          }
+        };
       });
     });
   });

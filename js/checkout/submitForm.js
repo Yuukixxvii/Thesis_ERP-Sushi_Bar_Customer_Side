@@ -3,12 +3,12 @@ import { getToken } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-ap
 import { getCurrentUserInfo } from "../getCurrentUserInfo.js";
 import { fetchRequestComponent } from "../fetchRequestComponent.js";
 import { getCartItems } from "../generateMenu/helpers/getCartItems.js";
+import { toggleButtonLoadingState } from "../components/toggleButtonLoadingState.js";
+import { getCustomerCartData } from "../getCustomerCartData.js";
 
-function submitForm() {
-  const form = document.querySelector("form");
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-
+async function submitForm() {
+  let loading = true;
+  try {
     // Form fields
     const firstName = document.getElementById("firstName").value;
     const lastName = document.getElementById("lastName").value;
@@ -24,10 +24,25 @@ function submitForm() {
 
     const orderDateValue = document.getElementById("date-picker").value;
 
+    if (
+      region === "" ||
+      townCity === "" ||
+      barangay === "" ||
+      streetAddress === ""
+    ) {
+      // Trigger the modal if date is not selected
+      return showModal(
+        "Missing Information",
+        "Please complete your address to proceed."
+      );
+    }
+
     if (orderDateValue === "") {
       // Trigger the modal if date is not selected
-      showModal("Missing Information", "Please select a date to proceed.");
-      return;
+      return showModal(
+        "Missing Information",
+        "Please select a date to proceed."
+      );
     }
     // Split the date-time string
     // fullDate: "2025-01-01", time: "3:00", period: "PM"
@@ -55,9 +70,15 @@ function submitForm() {
     let isPercentageDiscount =
       localStorage.getItem("isPercentageDiscount") === "true";
 
+    if (loading) {
+      toggleButtonLoadingState(true);
+    }
+
     const user = await getCurrentUserInfo();
 
-    const cartItems = await getCartItems(user);
+    const userCartData = await getCustomerCartData(user);
+
+    const { cartItems, deliveryFee } = userCartData;
 
     let cartTotal = 0;
     let totalPrice;
@@ -72,43 +93,39 @@ function submitForm() {
     }
     voucherDiscount *= 100; //convert to centavos
 
-    const deliveryFee = localStorage.getItem("deliveryFee");
-
     let addressToUse = fullAddress;
 
-    try {
-      const orderDetails = {
-        fullAddress: addressToUse,
-        branch: selectedBranch,
-        wantedTime: time,
-        wantedDate: date,
-        orderType: selectedOption,
-        landmark,
-        firstName,
-        lastName,
-        email,
-        phoneNumber,
-        deliveryFee,
-        voucherDiscount,
-        time,
-        selectedOption,
-        coordinates,
-      };
+    const orderDetails = {
+      fullAddress: addressToUse,
+      branch: selectedBranch,
+      wantedTime: time,
+      wantedDate: date,
+      orderType: selectedOption,
+      landmark,
+      firstName,
+      lastName,
+      email,
+      phoneNumber,
+      deliveryFee,
+      voucherDiscount,
+      time,
+      selectedOption,
+      coordinates,
+    };
 
-      const response = await fetchRequestComponent(
-        orderDetails,
-        "POST",
-        "/createCheckoutSession",
-        user
-      );
+    const response = await fetchRequestComponent(
+      orderDetails,
+      "POST",
+      "/createCheckoutSession",
+      user
+    );
 
-      window.location.href = response.url;
-    } catch (error) {
-      // Handle any errors if the token was not retrieved.
-      console.log(error);
-      return showModal(`Error! ${error.message}`, "error");
-    }
-  });
+    window.location.href = response.url;
+  } catch (error) {
+    // Handle any errors if the token was not retrieved.
+    console.log(error);
+    return showModal(`Error! ${error.message}`, "error");
+  }
 }
 
 // Modal Function
@@ -125,8 +142,8 @@ const showModal = (title, message) => {
 
   // Set the modal's content
   modalWrapper.innerHTML = `
-    <div class="fixed inset-0 flex items-center text-center justify-center bg-black bg-opacity-75 z-50">
-      <div class="w-1/3 bg-gradient-to-r from-gray-500 via-gray-400 to-gray-400 rounded-lg shadow-lg p-6">
+    <div class="fixed inset-0 flex items-center text-center justify-center bg-black bg-opacity-50 z-50">
+      <div class="w-1/3 bg-gradient-to-r from-gray-500 via-gray-400 to-gray-400 rounded-lg shadow-lg p-6 bg-yellow-700">
         <h3 class="text-xl font-bold text-red-600 mb-4">⚠️ ${title}</h3>
         <p class="text-white mb-6">${message}</p>
         <button id="modalCloseButton" class="px-4 py-2 font-serif font-semibold text-center bg-yellow-500 text-white rounded-lg hover:bg-green-600">

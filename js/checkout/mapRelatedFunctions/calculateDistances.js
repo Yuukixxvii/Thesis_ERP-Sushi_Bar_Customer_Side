@@ -1,5 +1,4 @@
 const calculateDistances = (userLat, userLon, branches) => {
-  console.log(userLat, userLon, branches);
   var userLocation = L.latLng(userLat, userLon);
   var distances = branches.map(function (branch) {
     var branchLocation = L.latLng(branch.lat, branch.lon);
@@ -14,7 +13,6 @@ const calculateDistances = (userLat, userLon, branches) => {
     return a.distance - b.distance;
   });
 
-  console.log(distances);
   return distances;
 };
 

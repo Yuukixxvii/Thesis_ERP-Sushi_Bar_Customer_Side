@@ -13,6 +13,8 @@ const addressOptionEventListenerSelect = (
   const selectOptionAddress = document.getElementById("addressOption");
   const branchSelectTag = document.getElementById("branch");
 
+  const deliveryCheckbox = document.getElementById("deliveryCheckbox");
+
   selectOptionAddress.addEventListener("change", () => {
     const checkoutFormContainer = document.getElementById(
       "checkoutFormContainer"
@@ -47,12 +49,15 @@ const addressOptionEventListenerSelect = (
                 let userLat = position.coords.latitude;
                 let userLon = position.coords.longitude;
 
-                await calculateDeliveryFee(
-                  grynWasabiSushiBarLocations,
-                  map,
-                  userLat,
-                  userLon
-                );
+                // checks if its delivery first
+                if (deliveryCheckbox.checked) {
+                  await calculateDeliveryFee(
+                    grynWasabiSushiBarLocations,
+                    map,
+                    userLat,
+                    userLon
+                  );
+                }
               },
               (error) => {
                 alert("Geolocation failed: " + error.message);
@@ -62,8 +67,6 @@ const addressOptionEventListenerSelect = (
             alert("Geolocation is not supported by this browser.");
           }
         });
-
-        console.log("Custom Address Form Rendered");
       } else {
         console.log("Custom Address Form Already Exists");
       }
@@ -87,7 +90,6 @@ const addressOptionEventListenerSelect = (
         const existingAddressString = existingAddressHTMLString(listOfAddress);
         existingAddressDivContainer.innerHTML = `${existingAddressString}`;
         checkoutFormContainer.appendChild(existingAddressDivContainer);
-        console.log("Existing Address Form Rendered");
 
         const listOfAddressSelect =
           existingAddressDivContainer.querySelector("#listOfAddress");
@@ -130,6 +132,8 @@ const addressOptionEventListenerSelect = (
             //   }
             // });
 
+            // when user initalize the existing address form
+
             // start of showing nearest branches and their distance
             var selectedLocationMarker = L.marker([lat, lng])
               .addTo(map)
@@ -143,22 +147,19 @@ const addressOptionEventListenerSelect = (
               grynWasabiSushiBarLocations
             );
 
-            // when user initalize the existing address form
-            await calculateDeliveryFee(
-              grynWasabiSushiBarLocations,
-              map,
-              lat,
-              lng
-            );
-
+            // TODO: still got a problem here, for example, I use custom address first, tap the pin icon, then when I change to existing address,
+            // TODO: and select address, the delivery fee does not change. Though can easily be fixed by selecting another branch
+            // TODO: then selecting back to nearest branch. MINIMAL ISSUE (JUST UX ISSUE)
             // whenever branch changes, it calculates delivery fee
             branchSelectTag.addEventListener("change", async () => {
-              await calculateDeliveryFee(
-                grynWasabiSushiBarLocations,
-                map,
-                lat,
-                lng
-              );
+              if (deliveryCheckbox.checked) {
+                await calculateDeliveryFee(
+                  grynWasabiSushiBarLocations,
+                  map,
+                  lat,
+                  lng
+                );
+              }
             });
 
             selectedLocationMarker

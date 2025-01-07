@@ -1,38 +1,33 @@
-import { submitForm } from "./submitForm.js";
-import { submitFormCOD } from "./submitFormCOD.js";
-import {
-  isCustomerLoggedIn,
-  isCustomerLoggedOut,
-} from "../userLogin/checkIfLoggedIn.js";
+import { isCustomerLoggedIn } from "../userLogin/checkIfLoggedIn.js";
 import { generateBranchList } from "./generateBranch.js";
-import {
-  collection,
-  query,
-  onSnapshot,
-  where,
-  getDocs,
-  getDoc,
-  updateDoc,
-  doc,
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-import {
-  getAuth,
-  onAuthStateChanged,
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import { db, auth } from "../firebaseconfig.js";
+
 import { fillCustomerDetails } from "./helpers/fillCustomerDetails.js";
 import { updateOrderTotal } from "./helpers/updateOrderTotal.js";
 import { eventListeners } from "./helpers/eventListeners.js";
 import { submitVoucher } from "./helpers/submitVoucher.js";
 import { generateActivatedVouchers } from "./helpers/generateActivatedVouchers.js";
 import { customAddressForm } from "./mapRelatedFunctions/customAddressForm.js";
+import { resetDeliveryFee } from "./mapRelatedFunctions/resetDeliveryFee.js";
 import { calculateDeliveryFee } from "./mapRelatedFunctions/calculateDeliveryFee.js";
+import { getCartItems } from "../generateMenu/helpers/getCartItems.js";
+import { getCurrentUserInfo } from "../getCurrentUserInfo.js";
 
 document.addEventListener("DOMContentLoaded", async function () {
   try {
     const map = L.map("map").setView([13.41, 122.56], 6);
     // Check if the customer is logged in
-    isCustomerLoggedIn();
+    const user = await getCurrentUserInfo();
+
+    if (!user) {
+      window.location.href = "homepage.html";
+    }
+
+    const userCartData = await getCartItems(user);
+
+    if (userCartData.length === 0) {
+      window.location.href = "SpecificUserHomePage.html";
+    }
+
     const grynWasabiSushiBarLocations = generateBranchList();
 
     await fillCustomerDetails(map, grynWasabiSushiBarLocations);
@@ -52,7 +47,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     eventListeners();
     updateOrderTotal();
 
-    await customAddressForm(grynWasabiSushiBarLocations, map);
+    customAddressForm(grynWasabiSushiBarLocations, map);
 
     // Voucher code application logic
     const voucherButton = document.getElementById("voucherButton");
@@ -61,6 +56,34 @@ document.addEventListener("DOMContentLoaded", async function () {
       event.preventDefault();
 
       await submitVoucher();
+    });
+
+    const pickupCheckbox = document.getElementById("pickupCheckbox");
+    const deliveryCheckbox = document.getElementById("deliveryCheckbox");
+
+    pickupCheckbox.addEventListener("change", async () => {
+      if (pickupCheckbox.checked) {
+        // make the delivery fee zero.
+        await resetDeliveryFee();
+      }
+    });
+
+    deliveryCheckbox.addEventListener("change", async () => {
+      if (deliveryCheckbox.checked) {
+        // only execute if there are coordinates in local storage
+        if (localStorage.getItem("coordinates")) {
+          const coordinates = JSON.parse(localStorage.getItem("coordinates"));
+
+          const { lat, lng } = coordinates;
+
+          await calculateDeliveryFee(
+            grynWasabiSushiBarLocations,
+            map,
+            lat,
+            lng
+          );
+        }
+      }
     });
   } catch (error) {
     console.log("Error!", error.message);

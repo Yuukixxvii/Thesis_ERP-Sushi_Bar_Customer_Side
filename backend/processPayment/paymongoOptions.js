@@ -43,7 +43,8 @@ const paymongoOptions = (
             reference_number: generateReference(),
             success_url: successURL,
             statement_descriptor: "Gryn Wasabi Sushi Bar",
-            description: "This is your online receipt.",
+            description:
+              "Gyrn Wasabi Sushi Bar. If you used a voucher, you will not see it from the list of items. The voucher amount is automatically deducted from the item price.",
           },
         },
       },
