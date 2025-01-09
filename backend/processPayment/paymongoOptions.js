@@ -56,4 +56,4 @@ const paymongoOptions = (
   }
 };
 
-export { paymongoOptions };
+module.exports = paymongoOptions;

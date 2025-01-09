@@ -6,7 +6,7 @@ const path = require("path");
 // used for generating unique reference number
 const crypto = require("crypto");
 const { db } = require("../firebaseAdmin.js");
-const { paymongoOptions } = require("./paymongoOptions.js");
+const paymongoOptions = require("./paymongoOptions.js");
 
 // variables for production/development mode
 const successURL =
