@@ -27,4 +27,6 @@ const convertWantedOrderDate = (wantedDate, wantedTime, Timestamp) => {
   }
 };
 
-export { convertWantedOrderDate };
+module.exports = {
+  convertWantedOrderDate,
+};
