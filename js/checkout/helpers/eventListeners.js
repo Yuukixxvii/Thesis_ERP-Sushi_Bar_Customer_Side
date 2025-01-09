@@ -53,17 +53,13 @@ const eventListeners = () => {
       }
 
       if (deliveryCheckbox.checked && codCheckBox.checked) {
-        // await markVoucherAsUsed();
-        console.log("delivery cod pay checkvbiox");
-
-        // submitFormCOD();
+        await markVoucherAsUsed();
+        submitFormCOD();
       } else if (deliveryCheckbox.checked) {
-        console.log("delivery online pay checkvbiox");
         await markVoucherAsUsed();
         submitForm();
       } else if (pickupCheckbox.checked) {
         try {
-          console.log("pickup checkvbiox");
           await markVoucherAsUsed();
           submitForm();
         } catch (error) {

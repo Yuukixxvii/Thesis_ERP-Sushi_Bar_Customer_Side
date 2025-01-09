@@ -65,11 +65,6 @@ async function submitForm() {
     const selectBranch = document.getElementById("branch");
     const selectedBranch = selectBranch.value;
 
-    let voucherDiscount =
-      parseFloat(localStorage.getItem("voucherDiscount")) || 0;
-    let isPercentageDiscount =
-      localStorage.getItem("isPercentageDiscount") === "true";
-
     if (loading) {
       toggleButtonLoadingState(true);
     }
@@ -78,20 +73,7 @@ async function submitForm() {
 
     const userCartData = await getCustomerCartData(user);
 
-    const { cartItems, deliveryFee } = userCartData;
-
-    let cartTotal = 0;
-    let totalPrice;
-    // iterate through cart items and use the total
-    cartItems.map((item) => {
-      totalPrice = parseInt(item.price) * item.quantity;
-      cartTotal += totalPrice;
-    });
-
-    if (isPercentageDiscount) {
-      voucherDiscount = cartTotal * voucherDiscount;
-    }
-    voucherDiscount *= 100; //convert to centavos
+    const { deliveryFee } = userCartData;
 
     let addressToUse = fullAddress;
 
@@ -107,7 +89,6 @@ async function submitForm() {
       email,
       phoneNumber,
       deliveryFee,
-      voucherDiscount,
       time,
       selectedOption,
       coordinates,
@@ -122,9 +103,8 @@ async function submitForm() {
 
     window.location.href = response.url;
   } catch (error) {
-    // Handle any errors if the token was not retrieved.
     console.log(error);
-    return showModal(`Error! ${error.message}`, "error");
+    return showModal(`Error! `, `${error.message}`);
   }
 }
 

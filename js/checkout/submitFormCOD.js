@@ -1,7 +1,8 @@
-import { appCheck } from "../firebaseconfig.js";
 import { formatTimeTo12Hour } from "./submitForm.js";
-import { getToken } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app-check.js";
 import { getCurrentUserInfo } from "../getCurrentUserInfo.js";
+import { getCustomerCartData } from "../getCustomerCartData.js";
+import { fetchRequestComponent } from "../fetchRequestComponent.js";
+import { toggleButtonLoadingState } from "../components/toggleButtonLoadingState.js";
 
 // Reusable Modal Function
 const showModal = (title, message) => {
@@ -33,30 +34,9 @@ const showModal = (title, message) => {
 };
 
 // Main Function
-function submitFormCOD() {
-  const form = document.querySelector("form");
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-
-    // Full total of order
-    const totalAmount = parseFloat(localStorage.getItem("cartTotal")) || 0;
-
-    if (totalAmount <= 0) {
-      showModal(
-        "Empty Cart",
-        "You can't checkout if you did not add anything to the cart!"
-      );
-      return;
-    }
-
-    if (totalAmount >= 999999) {
-      showModal(
-        "Excessive Order Amount",
-        "Order amount exceeded. Please enter a valid amount."
-      );
-      return;
-    }
-
+async function submitFormCOD() {
+  let loading = true;
+  try {
     // Form fields
     const firstName = document.getElementById("firstName").value;
     const lastName = document.getElementById("lastName").value;
@@ -68,104 +48,94 @@ function submitFormCOD() {
     const region = document.getElementById("region").value;
     const fullAddress = `${streetAddress}, ${barangay}, ${townCity}, ${region}`;
     // const pinAddress = document.getElementById("pinAddress").value;
+    const coordinates = JSON.parse(localStorage.getItem("coordinates"));
+
     const orderDateValue = document.getElementById("date-picker").value;
+
+    if (
+      region === "" ||
+      townCity === "" ||
+      barangay === "" ||
+      streetAddress === ""
+    ) {
+      // Trigger the modal if date is not selected
+      return showModal(
+        "Missing Information",
+        "Please complete your address to proceed."
+      );
+    }
 
     if (orderDateValue === "") {
       // Trigger the modal if date is not selected
-      showModal("Missing Information", "Please select a date to proceed.");
-      return;
+      return showModal(
+        "Missing Information",
+        "Please select a date to proceed."
+      );
     }
 
-    // Split the date-time string
     // fullDate: "2025-01-01", time: "3:00", period: "PM"
     const [date, rawTime] = orderDateValue.split(" ");
     const time = formatTimeTo12Hour(rawTime);
+
     const landmark = document.getElementById("landmark").value;
+
+    const pickupCheckbox = document.getElementById("pickupCheckbox");
     const deliveryCheckbox = document.getElementById("deliveryCheckbox");
-    let selectedOption = deliveryCheckbox.checked ? deliveryCheckbox.value : "";
+
+    let selectedOption = "";
+
+    if (pickupCheckbox.checked) {
+      selectedOption = pickupCheckbox.value;
+    } else if (deliveryCheckbox.checked) {
+      selectedOption = deliveryCheckbox.value;
+    }
 
     const selectBranch = document.getElementById("branch");
     const selectedBranch = selectBranch.value;
 
-    let voucherDiscount =
-      parseFloat(localStorage.getItem("voucherDiscount")) || 0;
-    const deliveryFee = parseFloat(localStorage.getItem("deliveryFee")) || 0;
-    const cartItemsJSON = localStorage.getItem("cartItems");
-    const cartItemsConverted = JSON.parse(cartItemsJSON);
-
-    let appCheckTokenResponse;
-
-    try {
-      appCheckTokenResponse = await getToken(
-        appCheck,
-        /* forceRefresh= */ false
-      );
-    } catch (err) {
-      // Handle any errors if the token was not retrieved.
-      console.log(err);
-      return;
+    if (loading) {
+      toggleButtonLoadingState(true);
     }
 
     const user = await getCurrentUserInfo();
 
-    await fetch("/processCOD", {
-      method: "POST",
-      body: JSON.stringify({
-        firstName,
-        lastName,
-        email,
-        phoneNumber,
-        deliveryFee,
-        cartItemsConverted,
-        voucherDiscount,
-        fullAddress,
-        // pinAddress,
-        time,
-        selectedBranch,
-        selectedOption,
-        date,
-        totalAmount,
-      }),
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${user.accessToken}`,
-        "X-Firebase-AppCheck": appCheckTokenResponse.token,
-      },
-    })
-      .then((response) => response.json())
-      .then((data) => {
-        localStorage.setItem("name", data.name);
-        localStorage.setItem("billingEmail", email);
-        localStorage.setItem("phoneNumber", phoneNumber);
-        localStorage.setItem("paymentMethod", data.paymentMethod);
-        localStorage.setItem("paymentStatus", data.paymentStatus);
-        localStorage.setItem("paidAtDate", data.paidAtDate);
-        localStorage.setItem("codTransaction", true);
-        localStorage.setItem("fullAddress", fullAddress);
-        localStorage.setItem("branch", selectedBranch);
-        localStorage.setItem("wantedTime", time);
-        localStorage.setItem("wantedDate", date);
-        localStorage.setItem("orderType", selectedOption);
-        localStorage.setItem("referenceNumber", data.referenceNumber);
-        localStorage.setItem("landmark", landmark);
-        localStorage.removeItem("paymentIntentID");
-        localStorage.removeItem("cartTotal");
+    const userCartData = await getCustomerCartData(user);
 
-        const orderAmount = voucherDiscount
-          ? data.orderAmount * (1 - voucherDiscount)
-          : data.orderAmount;
+    const { deliveryFee } = userCartData;
 
-        localStorage.setItem("cartTotal", orderAmount);
+    let addressToUse = fullAddress;
 
-        setTimeout(() => {
-          window.location.href = "/paymentSuccessful.html";
-        }, 1000);
-      })
-      .catch((error) => {
-        console.log(error);
-        return showModal("Error! Something went wrong!", error.message);
-      });
-  });
+    const orderDetails = {
+      fullAddress: addressToUse,
+      branch: selectedBranch,
+      wantedTime: time,
+      wantedDate: date,
+      orderType: selectedOption,
+      landmark,
+      firstName,
+      lastName,
+      email,
+      phoneNumber,
+      wantedTime: time,
+      wantedDate: date,
+      deliveryFee,
+      time,
+      selectedOption,
+      coordinates,
+    };
+
+    const response = await fetchRequestComponent(
+      orderDetails,
+      "POST",
+      "/processCOD",
+      user
+    );
+
+    window.location.href = "paymentSuccessful.html";
+  } catch (error) {
+    console.log(error);
+    return showModal(`Error! `, `${error.message}`);
+  }
 }
 
 export { submitFormCOD };

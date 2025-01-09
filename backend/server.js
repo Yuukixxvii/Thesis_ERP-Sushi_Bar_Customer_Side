@@ -72,6 +72,10 @@ app.use(
 const manageCODTransaction = require("./processPayment/processCOD");
 app.use("/processCOD", appCheckVerification, verifyToken, manageCODTransaction);
 
+// finish cod transaction
+const addCodOrder = require("./processPayment/addCodOrder.js");
+app.use("/addCodOrder", appCheckVerification, verifyToken, addCodOrder);
+
 // get payment id
 const getPaymentIntent = require("./processPayment/checkPaymentIntent");
 app.use(

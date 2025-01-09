@@ -19,6 +19,8 @@ const submitVoucher = async () => {
       (v) => v.voucherName === voucherCode
     );
 
+    console.log(appliedVoucher);
+
     if (!appliedVoucher) {
       document.getElementById("voucher").value = ""; // Reset the input field
       return showModal(

@@ -13,8 +13,6 @@ const router = Router();
 router.post("/:paymentIntentID", async (req, res) => {
   const paymentIntentID = req.params.paymentIntentID;
 
-  console.log(paymentIntentID);
-
   try {
     const customerCartDocRef = db.collection("customerCart").doc(req.user.uid);
 

@@ -26,6 +26,7 @@ router.put("/", async (req, res) => {
 
       if (appliedVoucher.voucherCategory === "Amount") {
         voucherDiscount = parseFloat(appliedVoucher.amount); // Set voucher discount amount
+        voucherAmount = voucherDiscount;
         isPercentageDiscount = false;
       } else if (appliedVoucher.voucherCategory === "Percentage") {
         voucherDiscount = parseFloat(appliedVoucher.amount) / 100; // Set voucher discount percentage
