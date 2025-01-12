@@ -125,6 +125,14 @@ const generateListItems = async (category) => {
       buyNowButton.addEventListener("click", async () => {
         try {
           const userInfo = await getCurrentUserInfo();
+
+          if (!userInfo) {
+            return showModal(
+              "Please login first to buy this product!",
+              "error"
+            );
+          }
+
           const cartItems = await getCartItems(userInfo);
           await handleBuyNow(cartItems, menuData, userInfo);
         } catch (error) {
@@ -168,6 +176,14 @@ const generateListItems = async (category) => {
         document.getElementById("modal-buy-now-button").onclick = async () => {
           try {
             const userInfo = await getCurrentUserInfo();
+
+            if (!userInfo) {
+              return showModal(
+                "Please login first to buy this product!",
+                "error"
+              );
+            }
+
             const cartItems = await getCartItems(userInfo);
             await handleBuyNow(cartItems, menuData, userInfo);
           } catch (error) {

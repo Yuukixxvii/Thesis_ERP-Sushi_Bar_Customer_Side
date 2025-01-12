@@ -9,8 +9,13 @@ import {
   getDoc,
   doc,
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-import { successNotifCart, successNotifOverview } from "./notifications.js";
+import {
+  showNotification,
+  successNotifCart,
+  successNotifOverview,
+} from "./notifications.js";
 import { getCartItems } from "./getCartItems.js";
+import { showModal } from "../../showModal.js";
 
 export async function addToCartClient(event, menuData) {
   const productName = menuData.menuName;
@@ -30,7 +35,10 @@ export async function addToCartClient(event, menuData) {
 
     const userInfo = await getCurrentUserInfo();
 
-    // TODO: only sync the local storage here, in the view cart html, rely SOLELY on customerCart collections since its bad to rely on localstorage
+    if (!userInfo) {
+      return showModal("Please login first to add this to your cart!", "error");
+    }
+
     const response = await fetchRequestComponent(
       item,
       "PUT",

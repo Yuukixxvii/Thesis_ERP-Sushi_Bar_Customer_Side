@@ -2,20 +2,43 @@ const cron = require("node-cron");
 const { db } = require("./firebaseAdmin.js");
 
 // Run this CRON job every 3 days
-// "0 0 */3 * *", - 3 days interval
+// "0 0 */7 * *", - 7 days interval
 // "*/30 * * * * *" - 30 seconds interval
 
-cron.schedule("0 0 */3 * *", async () => {
+async function processBatch(batchOps) {
+  const BATCH_LIMIT = 500;
+  let currentBatch = db.batch();
+  let counter = 0;
+
+  for (const op of batchOps) {
+    op(currentBatch);
+    counter++;
+
+    if (counter === BATCH_LIMIT) {
+      await currentBatch.commit();
+      currentBatch = db.batch();
+      counter = 0;
+    }
+  }
+
+  if (counter > 0) {
+    await currentBatch.commit();
+  }
+}
+
+cron.schedule("0 0 */7 * *", async () => {
+  console.log("CRON job started at", new Date().toISOString());
+
   const codOrdersRef = db
     .collection("codOrders")
     .where("orderStatus", "==", "Delivered");
 
   const paidOrdersRef = db
     .collection("paidOrders")
-    .where("orderStatus", "==", "Delivered");
+    .where("orderStatus", "in", ["Delivered", "Ready for Pickup"]);
 
   try {
-    const batch = db.batch();
+    const batchOps = [];
 
     // Process COD Orders
     const codOrdersSnapshot = await codOrdersRef.get();
@@ -23,13 +46,17 @@ cron.schedule("0 0 */3 * *", async () => {
       const orderDetails = codOrdersDoc.data();
 
       // Update orderStatus in codOrders
-      batch.update(codOrdersDoc.ref, { orderStatus: "Received" });
+      batchOps.push((batch) =>
+        batch.update(codOrdersDoc.ref, { orderStatus: "Received" })
+      );
 
       // Create a document in receivedOrders
       const receivedOrderData = { ...orderDetails, orderStatus: "Received" };
-      batch.set(
-        db.collection("receivedOrders").doc(codOrdersDoc.id),
-        receivedOrderData
+      batchOps.push((batch) =>
+        batch.set(
+          db.collection("receivedOrders").doc(codOrdersDoc.id),
+          receivedOrderData
+        )
       );
     });
 
@@ -39,17 +66,22 @@ cron.schedule("0 0 */3 * *", async () => {
       const orderDetails = paidOrdersDoc.data();
 
       // Update orderStatus in paidOrders
-      batch.update(paidOrdersDoc.ref, { orderStatus: "Received" });
+      batchOps.push((batch) =>
+        batch.update(paidOrdersDoc.ref, { orderStatus: "Received" })
+      );
 
       // Create a document in receivedOrders
       const receivedOrderData = { ...orderDetails, orderStatus: "Received" };
-      batch.set(
-        db.collection("receivedOrders").doc(paidOrdersDoc.id),
-        receivedOrderData
+      batchOps.push((batch) =>
+        batch.set(
+          db.collection("receivedOrders").doc(paidOrdersDoc.id),
+          receivedOrderData
+        )
       );
     });
 
-    await batch.commit();
+    await processBatch(batchOps);
+
     console.log("Orders updated and logged to receivedOrders successfully.");
   } catch (error) {
     console.error("Error updating orders:", error);
