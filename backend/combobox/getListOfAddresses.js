@@ -72,6 +72,8 @@ router.get("/", async (req, res) => {
     const { input } = req.query;
     const GOOGLE_API_KEY = process.env.VITE_GOOGLE_API_KEY;
 
+    console.log(GOOGLE_API_KEY);
+
     if (!input) {
       return res.status(400).json({ message: "Input query is required." });
     }
