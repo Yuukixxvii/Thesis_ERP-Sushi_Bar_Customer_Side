@@ -72,8 +72,6 @@ router.get("/", async (req, res) => {
     const { input } = req.query;
     const GOOGLE_API_KEY = process.env.VITE_GOOGLE_API_KEY;
 
-    console.log(GOOGLE_API_KEY);
-
     if (!input) {
       return res.status(400).json({ message: "Input query is required." });
     }
@@ -88,9 +86,6 @@ router.get("/", async (req, res) => {
         },
       }
     );
-
-    console.log(response.data.predictions);
-    console.log("Full response:", response.data);
 
     // Filter only locations that match Luzon-based provinces/cities
     const filteredPredictions = response.data.predictions.filter((prediction) =>

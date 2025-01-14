@@ -7,6 +7,7 @@ import {
 import { showModal } from "../../../showModal.js";
 import { auth } from "../../../firebaseconfig.js";
 import { openOTPModal } from "./openOTPModal.js";
+import { fetchRequestComponent } from "../../../fetchRequestComponent.js";
 
 function normalizePhoneNumber(phone) {
   if (phone.startsWith("09")) {
@@ -14,6 +15,22 @@ function normalizePhoneNumber(phone) {
   }
   if (phone.startsWith("+63")) {
     return phone;
+  }
+}
+
+async function incrementPhoneVerificationCount(user) {
+  try {
+    const response = await fetchRequestComponent(
+      null,
+      "PUT",
+      "/incrementPhoneVerificationCount",
+      user
+    );
+
+    return response.canProceed;
+  } catch (error) {
+    console.log(error);
+    return false;
   }
 }
 
@@ -25,6 +42,15 @@ const submitNewPhone = async (user) => {
     event.preventDefault();
 
     const newPhoneNumber = phoneInput.value;
+
+    const canProceed = await incrementPhoneVerificationCount(user);
+
+    if (!canProceed) {
+      return showModal(
+        "Error! You have reached the maximum phone verification attempts for today.",
+        "error"
+      );
+    }
 
     try {
       if (user.emailVerified !== true) {
@@ -41,7 +67,7 @@ const submitNewPhone = async (user) => {
       openOTPModal(verificationId, user);
     } catch (error) {
       console.error("Error during phone number change:", error);
-      showModal(`Error: ${error.message}`, "error");
+      return showModal(`Error: ${error.message}`, "error");
     }
   });
 };

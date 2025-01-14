@@ -23,8 +23,6 @@ export const newAddressAttachItemClickEvents = () => {
 
         comboBoxInput.setAttribute("data-lat", locationData.lat);
         comboBoxInput.setAttribute("data-lng", locationData.lng);
-
-        console.log("Location data (lat, lng):", locationData);
       } catch (error) {
         console.error("Error fetching location data:", error);
       }

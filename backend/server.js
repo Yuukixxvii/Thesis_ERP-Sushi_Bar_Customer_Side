@@ -105,6 +105,15 @@ app.use(
   verifyToken,
   editUserPhoneNumber
 );
+// rate limitation of changing phone number
+const incrementPhoneVerificationCount = require("./createUser/incrementPhoneVerificationCount.js");
+app.use(
+  "/incrementPhoneVerificationCount",
+  appCheckVerification,
+  verifyToken,
+  incrementPhoneVerificationCount
+);
+
 // update username customer
 const editCustomerUsername = require("./createUser/editCustomerUsername.js");
 app.use(
