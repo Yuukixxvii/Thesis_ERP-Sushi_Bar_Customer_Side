@@ -6,7 +6,7 @@ const {
 
 const router = Router();
 
-router.post("/", async (req, res) => {
+router.put("/", async (req, res) => {
   try {
     const customerDocRef = db.collection("customers").doc(req.user.uid);
 
