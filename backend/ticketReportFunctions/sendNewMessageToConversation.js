@@ -67,6 +67,7 @@ router.put("/", async (req, res) => {
       console.log(
         `Document with ID ${ticketDetails.documentID} does not exist.`
       );
+      return res.status(404).send("Ticket does not exist!");
     }
   } catch (error) {
     console.error(error);

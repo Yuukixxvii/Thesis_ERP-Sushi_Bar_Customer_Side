@@ -14,6 +14,8 @@ const activeListeners = new Map();
 // Function to open the chat history modal
 // TODO: this is where chat history page real time render happens
 export async function openViewResponseModal(ticketID, submittedAt, user) {
+  const chatHistoryContainer = document.getElementById("chatHistoryContainer");
+
   // Check if there's already an active listener for this ticketID
   if (activeListeners.has(ticketID)) {
     return; // Exit if listener is already active to prevent duplicates
@@ -42,6 +44,7 @@ export async function openViewResponseModal(ticketID, submittedAt, user) {
 
             // Clear existing chat history
             chatHistoryContainer.innerHTML = "";
+            const placeholderImageForNoProfile = `https://firebasestorage.googleapis.com/v0/b/thesisproject-3b822.appspot.com/o/Gryn_Wasabi_Logo(white)_1500x1125.webp?alt=media&token=9c332478-6024-43f2-849b-5ee4bd971257`;
 
             // Render each message as an <li> element
             chatHistory.forEach((message) => {
@@ -50,8 +53,10 @@ export async function openViewResponseModal(ticketID, submittedAt, user) {
                 <div class="flex flex-col flex-1 gap-2">
                   <a href="#" class="absolute z-10 inline-flex items-center justify-center w-6 h-6 text-white rounded-full -left-3 ring-2 ring-white">
                   <img src="${
-                    message.sender
-                  }" alt="userProfile" width="48" height="48" class="max-w-full h-8 w-16 rounded-full object-cover" />
+                    message.sender === ""
+                      ? placeholderImageForNoProfile
+                      : message.sender
+                  }" alt="senderProfile" width="48" height="48" class="max-w-full h-8 w-16 rounded-full object-cover" />
                   </a>
                   <h4 class="flex flex-col items-start text-base font-medium leading-6 lg:items-center md:flex-row text-slate-700">
                     <span class="flex-1">${
@@ -100,7 +105,7 @@ export async function openViewResponseModal(ticketID, submittedAt, user) {
     const documentDataObject = await getDocumentDataObject();
 
     // Pass the document object to the sendingNewMessage function
-    sendingNewMessage(documentDataObject, user);
+    await sendingNewMessage(documentDataObject, user);
 
     // Add the listener to activeListeners map
     activeListeners.set(ticketID, () => {

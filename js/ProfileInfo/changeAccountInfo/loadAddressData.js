@@ -25,6 +25,8 @@ export const loadAddressData = async (searchTerm) => {
     } else {
       document.getElementById("no-results-message").classList.add("hidden");
 
+      console.log(predictions);
+
       // Populate the combo box with address predictions
       predictions.forEach((prediction) => {
         const itemTemplate = `

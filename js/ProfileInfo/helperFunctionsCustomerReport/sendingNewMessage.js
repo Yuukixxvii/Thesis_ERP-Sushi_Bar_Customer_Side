@@ -1,27 +1,12 @@
 import {
-  collection,
-  getDocs,
-  query,
-  where,
-  orderBy,
-  limit,
-  startAfter,
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-import { db, auth, storage } from "../../firebaseconfig.js";
-import {
-  ref,
-  uploadBytes,
-  getDownloadURL,
-  deleteObject,
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
-
-import { fetchRequestComponent } from "../../fetchRequestComponent.js";
-import {
   eventListenersFileUpload,
   selectedFile,
   setSelectedFile,
 } from "./eventListenersFileUpload.js";
-import { getResizedImageUrl } from "../../getResizedImageUrl.js";
+import { sendMessage } from "./helpers/sendMessage.js";
+
+const sendMsgBtn = document.getElementById("sendNewChatMessage");
+const chatMessage = document.getElementById("chatMessage");
 
 const scrollToBottom = () => {
   const chatHistoryContainer = document.getElementById("chatcontainerdiv");
@@ -57,7 +42,6 @@ const showModal = (message) => {
     "bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded";
   closeButton.addEventListener("click", () => {
     modalBackdrop.remove();
-    id = "chatHistory-modal";
   });
 
   // Append modal elements
@@ -67,129 +51,66 @@ const showModal = (message) => {
   document.getElementById("chatHistory-modal").appendChild(modalBackdrop);
 };
 
-const uploadFileAndGetURL = async (file) => {
-  const uniqueFileName = `${Date.now()}-${Math.random()
-    .toString(36)
-    .substring(2, 15)}`;
-
-  const storageRef = ref(storage, `chatFiles/${uniqueFileName}`);
-  await uploadBytes(storageRef, file); // Upload the file
-  let downloadURL = await getDownloadURL(storageRef); // Get the download URL
-  downloadURL = getResizedImageUrl(downloadURL);
-
-  console.log("hello, ", downloadURL);
-
-  const imageObject = {
-    downloadURL: downloadURL,
-    imageID: uniqueFileName,
-  };
-  return imageObject;
-};
+let currentDocumentData = null; // Singleton to track the current document data
+let isProcessing = false; // Prevent duplicate requests
 
 const sendingNewMessage = async (documentData, user) => {
-  const sendMsgBtn = document.getElementById("sendNewChatMessage");
-  const chatMessage = document.getElementById("chatMessage");
-  isSending = false;
+  currentDocumentData = documentData; // Update the current document data
 
-  eventListenersFileUpload();
-  scrollToBottom();
-
-  const sendMessage = async () => {
-    if (isSending) return;
-    if (chatMessage.value.trim() === "" && !selectedFile) {
-      return;
-    }
-
-    isSending = true;
-
-    chatMessage.disabled = true;
-    sendMsgBtn.disabled = true;
-    sendMsgBtn.innerHTML = "Sending...";
-
-    let fileDownloadURL = null;
-
-    if (selectedFile) {
-      try {
-        fileDownloadURL = await uploadFileAndGetURL(selectedFile);
-      } catch (error) {
-        console.error("Error uploading file:", error);
-        showModal("Failed to upload file. Please try again.");
-        isSending = false;
-        chatMessage.disabled = false;
-        sendMsgBtn.disabled = false;
-        sendMsgBtn.innerHTML = "Send";
-        return;
-      }
-    }
-
-    const newMessage = {
-      documentID: documentData.documentID,
-      imageID: fileDownloadURL ? fileDownloadURL.imageID : null,
-      sender:
-        "https://firebasestorage.googleapis.com/v0/b/thesisproject-3b822.appspot.com/o/customer_1500x1125.webp?alt=media&token=e0ad1d3c-52a8-481f-813d-7359f1248a36",
-      senderName: user.displayName,
-      content: chatMessage.value,
-      isCurrentUser: false,
-      file: fileDownloadURL ? fileDownloadURL.downloadURL : null,
-      fileName: selectedFile ? selectedFile.name : null,
-    };
-
-    try {
-      await fetchRequestComponent(newMessage, "PUT", "/sendNewMessage", user);
-
-      chatMessage.value = "";
-      if (selectedFile) {
-        document.getElementById("file-upload-chat").value = "";
-        document.getElementById("file-preview").src = "";
-        document.getElementById("file-preview").classList.add("hidden");
-        document.getElementById("remove-file-preview").classList.add("hidden");
-        setSelectedFile(null);
-      }
-
-      scrollToBottom();
-    } catch (error) {
-      console.error("Error sending message:", error);
-
-      if (fileDownloadURL && fileDownloadURL.imageID) {
-        const fileRef = ref(
-          storage,
-          "chatFiles/" + `${fileDownloadURL.imageID}_1500x1125`
-        );
-        try {
-          await deleteObject(fileRef);
-        } catch (deleteError) {
-          console.error("Failed to delete uploaded file:", deleteError);
-        }
-      }
-
-      setIsSending(false);
-      showModal(error.message);
-    } finally {
-      chatMessage.disabled = false;
-      sendMsgBtn.disabled = false;
-      sendMsgBtn.innerHTML = `
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5" />
-      </svg>
-        Send
-      `;
-      isSending = false;
-      chatMessage.focus();
-    }
-  };
-
-  const handleKeyDown = (event) => {
+  // Function to handle Enter key press
+  const handleKeyDown = async (event) => {
     if (event.key === "Enter" && !event.shiftKey) {
       event.preventDefault();
-      sendMessage();
+      if (isProcessing) return; // Prevent duplicate requests
+      isProcessing = true;
+
+      try {
+        await sendMessage(
+          currentDocumentData, // Always use the latest document data
+          user,
+          selectedFile,
+          isSending
+        );
+      } finally {
+        isProcessing = false; // Reset processing flag
+      }
     }
   };
 
-  sendMsgBtn.removeEventListener("click", sendMessage);
-  chatMessage.removeEventListener("keydown", handleKeyDown);
+  // Function to handle button click
+  const handleClick = async () => {
+    if (isProcessing) return; // Prevent duplicate requests
+    isProcessing = true;
 
-  sendMsgBtn.addEventListener("click", sendMessage);
+    try {
+      await sendMessage(
+        currentDocumentData, // Always use the latest document data
+        user,
+        selectedFile,
+        isSending
+      );
+    } finally {
+      isProcessing = false; // Reset processing flag
+    }
+  };
+
+  // Ensure we clean up previous listeners
+  chatMessage.removeEventListener("keydown", handleKeyDown);
+  sendMsgBtn.removeEventListener("click", handleClick);
+
+  // Attach updated listeners
   chatMessage.addEventListener("keydown", handleKeyDown);
+  sendMsgBtn.addEventListener("click", handleClick);
+
+  // Initialize other functionalities
+  eventListenersFileUpload();
+  scrollToBottom();
 };
 
-export { sendingNewMessage, scrollToBottom, isSending, setIsSending };
+export {
+  sendingNewMessage,
+  scrollToBottom,
+  isSending,
+  setIsSending,
+  showModal,
+};

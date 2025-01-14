@@ -87,6 +87,9 @@ router.get("/", async (req, res) => {
       }
     );
 
+    console.log(response.data.predictions);
+    console.log("Full response:", response.data);
+
     // Filter only locations that match Luzon-based provinces/cities
     const filteredPredictions = response.data.predictions.filter((prediction) =>
       LUZON_KEYWORDS.some((keyword) =>

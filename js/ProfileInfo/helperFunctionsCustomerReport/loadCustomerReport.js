@@ -20,8 +20,6 @@ export function fetchCustomerReports(
   const previousButton = document.getElementById("previous-page");
   const nextButton = document.getElementById("next-page");
 
-  console.log(pageSize);
-
   try {
     const reportsRef = collection(db, "reports");
     let reportsQuery;
