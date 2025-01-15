@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gryn Wasabi Sushi Bar</title>
- 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet">
     <link href="../css/output.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/allCSS/specificUserHomePage.css">
@@ -510,12 +510,11 @@ position: relative;
         }
     }, 5);
   "
-  class="invisible block pb-2 overflow-hidden text-center text-yellow-500 font-bold custom-font 
+  class="invisible block overflow-hidden text-center text-yellow-500 font-bold custom-font 
     text-xl sm:text-2xl md:text-3xl lg:text-4xl"
 >
   Here are Some of Our Menu
 </h1>
-<br>
 <div class="mx-auto max-w-screen-xl px-1 py-1 sm:px-6 sm:py-24 lg:max-w-7xl lg:px-8">
   <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 xl:gap-8">
 
@@ -620,48 +619,44 @@ position: relative;
 >
   What are you craving today?
 </h3>
-<br>
-
- <div class="mx-auto max-w-screen-md text-center relative opacity-0 translate-x-20 transition-all duration-2000 ease-out reveal-on-scroll">
-
+<div class="flex justify-center items-center mx-auto max-w-screen-md text-center relative min-h-screen">
   <div class="swiper centered-slide-carousel swiper-container relative">
     <div class="swiper-wrapper">
       <div class="swiper-slide">
-        <div class="bg-green-500 rounded-2xl h-96 flex justify-center items-center">
+        <div class="bg-green-500 rounded-2xl h-96 w-96 flex justify-center items-center">
           <img src="../pictures/Maki Fiesta/largeMaki.png" alt="Image 1" class="w-auto h-full object-contain">
         </div>
       </div>
       <div class="swiper-slide">
-        <div class="bg-green-500 rounded-2xl h-96 flex justify-center items-center">
+        <div class="bg-green-500 rounded-2xl h-96 w-96 flex justify-center items-center">
           <img src="../pictures/Sushi Cake Shapes/sushiCStar.png" alt="Image 2" class="w-auto h-full object-contain">
         </div>
       </div>
       <div class="swiper-slide">
-        <div class="bg-green-500 rounded-2xl h-96 flex justify-center items-center">
+        <div class="bg-green-500 rounded-2xl h-96 w-96 flex justify-center items-center">
           <img src="../pictures/Pasta/chapchae.png" alt="Image 3" class="w-auto h-full object-contain">
         </div>
       </div>
       <div class="swiper-slide">
-        <div class="bg-green-500 rounded-2xl h-96 flex justify-center items-center">
+        <div class="bg-green-500 rounded-2xl h-96 w-96 flex justify-center items-center">
           <img src="../pictures/Sashimi/10mixSushi.png" alt="Image 4" class="w-auto h-full object-contain">
         </div>
       </div>
       <div class="swiper-slide">
-        <div class="bg-green-500 rounded-2xl h-96 flex justify-center items-center">
+        <div class="bg-green-500 rounded-2xl h-96 w-96 flex justify-center items-center">
           <img src="../pictures/Siomai/b10BeefSiomai.png" alt="Image 5" class="w-auto h-full object-contain">
         </div>
       </div>
       <div class="swiper-slide">
-        <div class="bg-green-500 rounded-2xl h-96 flex justify-center items-center">
+        <div class="bg-green-500 rounded-2xl h-96 w-96 flex justify-center items-center">
           <img src="../pictures/Pure Cali Maki/largePureCali.png" alt="Image 6" class="w-auto h-full object-contain">
         </div>
       </div>
     </div>
-
+    <!-- Pagination -->
     <div class="swiper-pagination"></div>
   </div>
 </div>
-  <br>
   <div class="text-center">
     <a href="Menu.html#Pasta" class="text-2xl font-extrabold animation-name: fadeInUp font-serif custom-button">Explore Menu</a>
   </div>
@@ -788,7 +783,7 @@ position: relative;
       <div class="text-white container px-8 mx-auto">
         <div class="grid grid-cols-4 gap-6 md:grid-cols-8 lg:grid-cols-12">
           <div class="col-span-2 md:col-span-4 lg:col-span-6">
-             © <script>document.write(new Date().getFullYear());</script>  Gryn Wasabi Sushi Bar. All rights reserved.
+            © 2024 Gryn Wasabi Sushi Bar. All rights reserved.
           </div>
           <nav
             aria-labelledby="footer-social-links-dark"
@@ -903,7 +898,8 @@ position: relative;
     </div>
   </footer>
    <script src="/env.js"></script>
-  <script type="module" src="../js/specificUserHomePageJS/specificUserHomePage.js"></script>
+  <script src="../js/specificUserHomePageJS/specificUserHomePage.js"></script>
+  <script type="module" src="../js/addToCart/noItemToCartModal.js"></script>
   <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
 <script>
   var glide09 = new Glide('.glide-09', {
