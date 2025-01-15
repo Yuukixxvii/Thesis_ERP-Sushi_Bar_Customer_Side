@@ -14,6 +14,9 @@ router.post("/", async (req, res) => {
 
     const userDataFromDB = userSnapshot.data();
 
+    // Ensure listOfAddress is preserved
+    const listOfAddress = userDataFromDB?.listOfAddress || [];
+
     userData = {
       ...req.user,
       firstName: googleDetailsObject._tokenResponse.firstName || "",
@@ -31,6 +34,7 @@ router.post("/", async (req, res) => {
       address: userDataFromDB?.address || "Not yet assigned",
       uid: userData.uid,
       createdAt: Timestamp.now(),
+      listOfAddress,
     };
 
     await userRef.set({

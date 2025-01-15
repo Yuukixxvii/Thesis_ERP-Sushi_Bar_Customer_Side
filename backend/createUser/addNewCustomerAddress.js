@@ -16,8 +16,13 @@ router.post("/", async (req, res) => {
 
     const userRef = db.collection("customers").doc(req.user.uid);
 
-    userRef.update({
-      listOfAddress: FieldValue.arrayUnion({
+    // Fetch current user data to preserve the existing addresses
+    const userSnapshot = await userRef.get();
+    const userData = userSnapshot.data();
+
+    const updatedListOfAddress = [
+      ...userData.listOfAddress,
+      {
         coordinates: {
           lat: parseFloat(coordinates.lat),
           lng: parseFloat(coordinates.lng),
@@ -27,7 +32,12 @@ router.post("/", async (req, res) => {
         barangay,
         streetAddress,
         pinAddress,
-      }),
+      },
+    ];
+
+    // Update the list of addresses
+    await userRef.update({
+      listOfAddress: updatedListOfAddress,
     });
 
     const description = `added another address to ${newAddress}.`;
