@@ -925,6 +925,54 @@ position: relative;
   glide09.mount();
 </script>
 <script>
+  const slides = document.querySelectorAll('.carousel-slide');
+const dots = document.querySelectorAll('[data-carousel-slide]');
+const prevButton = document.querySelector('.carousel-button-prev');
+const nextButton = document.querySelector('.carousel-button-next');
+let currentSlide = 0;
+
+function showSlide(index) {
+  slides.forEach((slide, i) => {
+    slide.classList.remove('active');
+    slide.style.display = i === index ? 'block' : 'none';
+    slide.offsetWidth;
+  });
+
+  slides[index].classList.add('active');
+
+  dots.forEach(dot => dot.classList.remove('bg-white', 'bg-yellow-700')); 
+  dots[index].classList.add('bg-white');  
+}
+
+
+function nextSlide() {
+  currentSlide = (currentSlide + 1) % slides.length;
+  showSlide(currentSlide);
+}
+
+function prevSlide() {
+  currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+  showSlide(currentSlide);
+}
+
+
+dots.forEach((dot, index) => {
+  dot.addEventListener('click', () => {
+    currentSlide = index;
+    showSlide(currentSlide);
+  });
+});
+
+
+prevButton.addEventListener('click', prevSlide);
+nextButton.addEventListener('click', nextSlide);
+
+
+setInterval(nextSlide, 6000);
+
+showSlide(currentSlide);
+</script>
+<script>
   var swiper = new Swiper(".centered-slide-carousel", {
     centeredSlides: true,
     paginationClickable: true,
