@@ -1,7 +1,7 @@
 import { fetchRequestComponent } from "../fetchRequestComponent.js";
 import { showModal } from "../showModal.js";
 import { openOTPEmailSignupModal } from "./openOTPEmailSignupModal.js";
-import { appCheck } from "./firebaseconfig.js";
+import { appCheck } from "../firebaseconfig.js";
 import { getToken } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app-check.js";
 
 async function customerSignup() {

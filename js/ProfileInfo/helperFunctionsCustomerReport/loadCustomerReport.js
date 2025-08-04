@@ -110,7 +110,7 @@ export function fetchCustomerReports(
         });
       } else {
         reportsTbody.innerHTML =
-          '<tr><td colspan="3" class="text-center py-4">No reports found</td></tr>';
+          '<tr><td colspan="6" class="text-center py-4">No reports found</td></tr>';
       }
 
       // Update pagination buttons

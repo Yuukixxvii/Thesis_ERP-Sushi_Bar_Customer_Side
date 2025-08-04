@@ -21,9 +21,13 @@ export const loadAddressData = async (searchTerm) => {
     comboBoxOutput.innerHTML = "";
 
     if (predictions.length === 0) {
-      document.getElementById("no-results-message").classList.remove("hidden");
+      document
+        .getElementById("change-address-no-results-message")
+        .classList.remove("hidden");
     } else {
-      document.getElementById("no-results-message").classList.add("hidden");
+      document
+        .getElementById("change-address-no-results-message")
+        .classList.add("hidden");
 
       console.log(predictions);
 
@@ -47,8 +51,10 @@ export const loadAddressData = async (searchTerm) => {
     }
   } catch (error) {
     console.error("Error loading address data:", error);
-    const noResultsMessage = document.getElementById("no-results-message");
-    noResultsMessage.textContent = "Failed to load data.";
+    const noResultsMessage = document.getElementById(
+      "change-address-no-results-message"
+    );
     noResultsMessage.classList.remove("hidden");
+    noResultsMessage.textContent = "Failed to load data.";
   }
 };

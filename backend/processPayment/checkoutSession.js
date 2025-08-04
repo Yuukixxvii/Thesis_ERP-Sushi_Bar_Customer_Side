@@ -70,7 +70,8 @@ router.post("/", async (req, res) => {
 
       const cartItemsObject = cartItems;
 
-      const voucherDiscount = parseFloat(voucherInfo.voucherAmount * 100) || 0; // convert to centavos
+      const voucherDiscount =
+        parseFloat(voucherInfo?.voucherAmount || 0 * 100) || 0; // convert to centavos
 
       let totalItemAmount = 0;
 

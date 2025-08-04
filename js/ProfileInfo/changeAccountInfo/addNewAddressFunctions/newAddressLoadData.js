@@ -46,7 +46,7 @@ export const newAddressLoadData = async (searchTerm) => {
   } catch (error) {
     console.error("Error loading address data:", error);
     const noResultsMessage = document.getElementById("no-results-message");
-    noResultsMessage.textContent = "Failed to load data.";
     noResultsMessage.classList.remove("hidden");
+    noResultsMessage.textContent = "Failed to load data.";
   }
 };
