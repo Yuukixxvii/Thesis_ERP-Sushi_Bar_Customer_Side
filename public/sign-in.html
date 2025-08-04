@@ -103,7 +103,19 @@
             <label for="remember" class="text-sm font-medium text-gray-900 dark:text-gray-300">I agree with the <a href="termsAndConditions.html" class="text-blue-600 hover:underline dark:text-blue-500">terms and conditions</a>.</label>
             </label>
             <br>
-              <input type="submit" id="registerButton" class="block w-full py-3 mt-1 bg-blue-700 text-white rounded text-center hover:bg-blue-800 cursor-pointer" value="Register" />
+              <div class="flex gap-2 h-full">
+
+                <button type="submit" id="registerButton" 
+                  class="w-full py-3 mt-1 text-white rounded text-center cursor-pointer inline-flex items-center justify-center gap-3
+                        bg-blue-700 hover:bg-blue-800 
+                        disabled:bg-gray-600 disabled:cursor-not-allowed disabled:hover:bg-gray-600">
+                  <svg id="registerSVG" class="w-5 h-5 hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="#1f1f1f">
+                    <path d="M480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 31.5-155.5t86-127Q252-817 325-848.5T480-880q17 0 28.5 11.5T520-840q0 17-11.5 28.5T480-800q-133 0-226.5 93.5T160-480q0 133 93.5 226.5T480-160q133 0 226.5-93.5T800-480q0-17 11.5-28.5T840-520q17 0 28.5 11.5T880-480q0 82-31.5 155t-86 127.5q-54.5 54.5-127 86T480-80Z"/>
+                  </svg>
+                  Register
+                </button>
+
+              </div>
             </form>
             <div class="pt-6 mt-6 text-m font-medium text-black border-t border-gray-200">
                 Already have an account?

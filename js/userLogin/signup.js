@@ -16,7 +16,20 @@ async function customerSignup() {
     return;
   }
 
+  let isLoading = true;
+  document.getElementById("registerButton").disabled = true;
+  const svgIcon = document.getElementById("registerSVG");
+
   try {
+    svgIcon.classList.remove("hidden");
+    svgIcon.classList.add(`${isLoading ? "animate-spin" : ""}`);
+
+    const registerBtn = document.getElementById("registerButton");
+
+    registerBtn.classList.replace("bg-blue-700", "bg-gray-600");
+    registerBtn.classList.replace("cursor-pointer", "cursor-not-allowed");
+    registerBtn.classList.replace("hover:bg-blue-800", "hover:bg-gray-600");
+
     // Request OTP for the email
     const response = await fetchRequestComponent(
       email,
@@ -57,7 +70,6 @@ async function customerSignup() {
         headers: {
           "Content-Type": "application/json",
           "X-Firebase-AppCheck": appCheckTokenResponse.token,
-          Authorization: `Bearer ${user.accessToken}`,
         },
       });
 
@@ -76,6 +88,10 @@ async function customerSignup() {
   } catch (error) {
     console.error("Error creating account:", error);
     return showModal(`Error creating account! ${error.message}`, "error");
+  } finally {
+    isLoading = false;
+    svgIcon.classList.add("hidden");
+    document.getElementById("registerButton").disabled = false;
   }
 }
 
