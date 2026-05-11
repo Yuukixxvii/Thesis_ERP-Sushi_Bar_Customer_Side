@@ -84,7 +84,7 @@
     
             <!-- Logo -->
             <a href="SpecificUserHomePage.html" class="flex items-center mx-auto">
-                <img src="https://e4dmf5ahtyo.exactdn.com/wp-content/uploads/2020/10/site-logo.png?strip=all&lossy=1&ssl=1" class="h-9" alt="Logo" />
+                <img src="https://firebasestorage.googleapis.com/v0/b/thesisproject-3b822.appspot.com/o/logo-full-color.png?alt=media&token=b786f2c5-731e-4054-a6a2-989eb5a26416" class="h-9" alt="Logo" />
             </a>
     
             <!-- Mobile Drawer and Profile Button -->
@@ -418,7 +418,7 @@
           id="modal-title"
         >
           <img
-            src="https://e4dmf5ahtyo.exactdn.com/wp-content/uploads/2020/10/site-logo.png?strip=all&lossy=1&ssl=1"
+            src="https://firebasestorage.googleapis.com/v0/b/thesisproject-3b822.appspot.com/o/logo-full-color.png?alt=media&token=b786f2c5-731e-4054-a6a2-989eb5a26416"
             class="h-9"
             alt=""
           />
@@ -475,7 +475,7 @@
           id="modal-title"
         >
           <img
-            src="https://e4dmf5ahtyo.exactdn.com/wp-content/uploads/2020/10/site-logo.png?strip=all&lossy=1&ssl=1"
+            src="https://firebasestorage.googleapis.com/v0/b/thesisproject-3b822.appspot.com/o/logo-full-color.png?alt=media&token=b786f2c5-731e-4054-a6a2-989eb5a26416"
             class="h-9"
             alt=""
           />
@@ -532,7 +532,7 @@
           id="modal-title"
         >
           <img
-            src="https://e4dmf5ahtyo.exactdn.com/wp-content/uploads/2020/10/site-logo.png?strip=all&lossy=1&ssl=1"
+            src="https://firebasestorage.googleapis.com/v0/b/thesisproject-3b822.appspot.com/o/logo-full-color.png?alt=media&token=b786f2c5-731e-4054-a6a2-989eb5a26416"
             class="h-9"
             alt=""
           />
@@ -545,6 +545,7 @@
         <!-- customer address modal here -->
             <div class="w-full px-4 pt-5 pb-6 bg-white rounded-lg shadow-xl sm:px-6" id="customerAddressContainer">
                     <h1 class="mb-4 mt-4 text-2xl font-extrabold leading-snug tracking-tight text-center text-black-500 md:text-5xl">Change Address</h1>
+                    <h3 class="text-red-500 text-base">Disabled due to inactive billing</h3>
 
                     <label for="listOfAddress" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"> List of Address</label>
 
@@ -558,30 +559,27 @@
                         <div class="grid-cols-1 gap-5">
                           <label class="block">
                               <span class="block mb-1 text-sm font-medium text-gray-700">Province</span>
-                              <input class="form-input w-full border border-gray-300 rounded p-2" id="region" type="text" placeholder="Ex. Cavite"  required />
+                              <input class="form-input w-full border border-gray-300 rounded p-2" disabled id="region" type="text" placeholder="Ex. Cavite"  required />
                           </label>
                             <label class="block mt-2">
                               <span class="block mb-1 text-sm font-medium text-gray-700">City</span>
-                              <input class="form-input w-full border border-gray-300 rounded p-2" id="city" type="text" placeholder="Ex. General Trias"  required />
+                              <input class="form-input w-full border border-gray-300 rounded p-2"  disabled id="city" type="text" placeholder="Ex. Pasig"  required />
                             </label>
                             </div>
 
                           <div class="grid-cols-1 gap-5">
                               <label class="block">
                               <span class="block mb-1 text-sm font-medium text-gray-700">Barangay</span>
-                              <input class="form-input w-full border border-gray-300 rounded p-2" id="barangay" type="text" placeholder="Ex. Sampaloc IV"  required />
+                              <input class="form-input w-full border border-gray-300 rounded p-2" disabled  id="barangay" type="text" placeholder="Ex. San Antonio"  required />
                           </label>
                             <label class="block mt-2">
                               <span class="block mb-1 text-sm font-medium text-gray-700">Street Address</span>
-                              <input class="form-input w-full border border-gray-300 rounded p-2" id="streetAddress" type="text" placeholder="Ex. Blk, Lot, Phase, Subdivision"  required />
+                              <input class="form-input w-full border border-gray-300 rounded p-2" disabled  id="streetAddress" type="text" placeholder="Ex. Blk, Lot, Phase, Subdivision"  required />
                             </label>
                             </div>
 
                         <label class="block" id="addressLabelContainer">
                             <span class="block mb-1 text-sm font-medium text-gray-700">Search your address / nearest place near you</span>
-
-                             <!-- TODO: Production mode: https://gryn-wasabi-sushi-bar-test.onrender.com -->
-                                  <!-- TODO: Development mode: http://localhost:8080 -->
 
                             <div id="hs-combobox-json-example-based-on-api-pathes" 
                                   class="relative" 
@@ -591,6 +589,7 @@
                                   <input class="py-3 ps-4 pe-9 block w-full border-gray-200 rounded-lg text-sm focus:border-blue-500 focus:ring-blue-500 disabled:opacity-50 disabled:pointer-events-none dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-400 dark:placeholder-neutral-500 dark:focus:ring-neutral-600 text-black" 
                                     type="text" 
                                     role="combobox" 
+                                    disabled
                                     aria-expanded="false" 
                                     placeholder="Search for address..." 
                                     data-hs-combo-box-input="">
@@ -608,7 +607,7 @@
                                   <!-- Address data gets loaded here -->
                                 </div>
 
-                                <div class="p-2 text-sm text-gray-500 hidden" id="no-results-message">
+                                <div class="p-2 text-sm text-gray-500 hidden" id="change-address-no-results-message">
                                   Nothing found.
                                 </div>
                               </div>
@@ -657,7 +656,7 @@
           id="modal-title"
         >
           <img
-            src="https://e4dmf5ahtyo.exactdn.com/wp-content/uploads/2020/10/site-logo.png?strip=all&lossy=1&ssl=1"
+            src="https://firebasestorage.googleapis.com/v0/b/thesisproject-3b822.appspot.com/o/logo-full-color.png?alt=media&token=b786f2c5-731e-4054-a6a2-989eb5a26416"
             class="h-9"
             alt=""
           />
@@ -716,7 +715,7 @@
           id="modal-title"
         >
           <img
-            src="https://e4dmf5ahtyo.exactdn.com/wp-content/uploads/2020/10/site-logo.png?strip=all&lossy=1&ssl=1"
+            src="https://firebasestorage.googleapis.com/v0/b/thesisproject-3b822.appspot.com/o/logo-full-color.png?alt=media&token=b786f2c5-731e-4054-a6a2-989eb5a26416"
             class="h-9"
             alt=""
           />
@@ -729,44 +728,43 @@
         <!-- customer address modal here -->
             <div class="w-full px-4 pt-5 pb-6 bg-white rounded-lg shadow-xl sm:px-6" id="customerNewAddressContainer">
                     <h1 class="mb-4 mt-4 text-2xl font-extrabold leading-snug tracking-tight text-center text-black-500 md:text-5xl">Add New Address</h1>
+                    <h3 class="text-red-500 text-base">Disabled due to inactive billing</h3>
                     <form id="submitNewAddressCreateForm" class="mb-8 space-y-4">
                       <div class="grid gap-3">
 
                         <div class="grid-cols-1 gap-5">
                           <label class="block">
                               <span class="block mb-1 text-sm font-medium text-gray-700">Province</span>
-                              <input class="form-input w-full border border-gray-300 rounded p-2" id="newRegion" type="text" placeholder="Ex. Cavite"  required />
+                              <input class="form-input w-full border border-gray-300 rounded p-2" disabled id="newRegion" type="text" placeholder="Ex. Cavite"  required />
                           </label>
                             <label class="block mt-2">
                               <span class="block mb-1 text-sm font-medium text-gray-700">City</span>
-                              <input class="form-input w-full border border-gray-300 rounded p-2" id="newCity" type="text" placeholder="Ex. General Trias"  required />
+                              <input class="form-input w-full border border-gray-300 rounded p-2" disabled id="newCity" type="text" placeholder="Ex. General Trias"  required />
                             </label>
                             </div>
 
                           <div class="grid-cols-1 gap-5">
                               <label class="block">
                               <span class="block mb-1 text-sm font-medium text-gray-700">Barangay</span>
-                              <input class="form-input w-full border border-gray-300 rounded p-2" id="newBarangay" type="text" placeholder="Ex. Sampaloc IV"  required />
+                              <input class="form-input w-full border border-gray-300 rounded p-2" disabled id="newBarangay" type="text" placeholder="Ex. Sampaloc IV"  required />
                           </label>
                             <label class="block mt-2">
                               <span class="block mb-1 text-sm font-medium text-gray-700">Street Address</span>
-                              <input class="form-input w-full border border-gray-300 rounded p-2" id="newStreetAddress" type="text" placeholder="Ex. Blk, Lot, Phase, Subdivision"  required />
+                              <input class="form-input w-full border border-gray-300 rounded p-2" disabled id="newStreetAddress" type="text" placeholder="Ex. Blk, Lot, Phase, Subdivision"  required />
                             </label>
                             </div>
 
                         <label class="block" id="newAddressLabelContainer">
                             <span class="block mb-1 text-sm font-medium text-gray-700">Search your address / nearest place near you</span>
 
-                             <!-- TODO: Production mode: https://gryn-wasabi-sushi-bar-test.onrender.com -->
-                                  <!-- TODO: Development mode: http://localhost:8080 -->
-
                             <div id="hs-combobox-json-example-based-on-api-pathesNewAddress"
                                   class="relative" 
                                   data-hs-combo-box='{
                                   }'>
                                 <div class="relative">
-                                  <input class="py-3 ps-4 pe-9 block w-full border-gray-200 rounded-lg text-sm focus:border-blue-500 focus:ring-blue-500 disabled:opacity-50 disabled:pointer-events-none dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-400 dark:placeholder-neutral-500 dark:focus:ring-neutral-600 text-black"
+                                  <input class="py-3 ps-4 pe-9 block w-full border-gray-200 rounded-lg text-sm focus:border-blue-500 focus:ring-blue-500 disabled:opacity-50 disabled:pointer-events-none dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-400 dark:placeholder-neutral-500 dark:focus:ring-neutral-600 text-black "
                                     type="text" 
+                                    disabled
                                     role="combobox" 
                                     aria-expanded="false" 
                                     placeholder="Search for address..." 
@@ -1128,8 +1126,9 @@
         <center>
           <img
             class="ml-4"
-            src="https://e4dmf5ahtyo.exactdn.com/wp-content/uploads/2020/10/site-logo.png?strip=all&lossy=1&ssl=1"
+            src="https://firebasestorage.googleapis.com/v0/b/thesisproject-3b822.appspot.com/o/logo-full-color.png?alt=media&token=b786f2c5-731e-4054-a6a2-989eb5a26416"
             alt=""
+            width="500"
           />
         </center>
         <br />

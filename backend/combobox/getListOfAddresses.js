@@ -87,6 +87,17 @@ router.get("/", async (req, res) => {
       }
     );
 
+    if (response.data.predictions.length === 0) {
+      const errorMsg = response.data?.error_message || "";
+      const status = response.data?.status || "";
+
+      console.log("List of address error msg: ", errorMsg);
+
+      return res.status(403).json({
+        message: `${status}. Billing is not enabled so you cannot use this feature...`,
+      });
+    }
+
     // Filter only locations that match Luzon-based provinces/cities
     const filteredPredictions = response.data.predictions.filter((prediction) =>
       LUZON_KEYWORDS.some((keyword) =>

@@ -1,8 +1,5 @@
 const { initializeApp, applicationDefault } = require("firebase-admin/app");
-const {
-  getFirestore,
-  Timestamp,
-} = require("firebase-admin/firestore");
+const { getFirestore, Timestamp } = require("firebase-admin/firestore");
 const { getAuth } = require("firebase-admin/auth");
 
 const db = getFirestore();
